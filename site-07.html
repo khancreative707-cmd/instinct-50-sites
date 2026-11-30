@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Small Sounds Archive | Edinburgh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--w:#fff;--k:#111;--g:#8c8c8c;--l:#e6e6e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Spectral,serif;background:var(--w);color:var(--k);font-size:19px;line-height:1.65}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+.col{max-width:640px;margin:0 auto;padding:0 24px}
+header{padding:34px 0 0;display:flex;justify-content:space-between;font:500 13px 'Work Sans';letter-spacing:.08em;text-transform:uppercase}
+header nav{display:flex;gap:24px}
+header a{text-decoration:none;color:var(--g)}
+header a:hover{color:var(--k)}
+.mb{display:none;background:none;border:0;font:500 13px 'Work Sans';letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.title{padding:18vh 0 10vh}
+h1{font:300 clamp(44px,8vw,84px)/1.02 Spectral;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--g)}
+.dek{margin-top:28px;font-size:21px;font-style:italic;color:#444}
+.count{font:400 13px 'Work Sans';letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-top:36px}
+.tools{position:sticky;top:0;background:var(--w);padding:16px 0;border-top:1px solid var(--k);border-bottom:1px solid var(--l);z-index:5}
+.tools input{width:100%;font:400 17px 'Work Sans';border:0;border-bottom:1px solid var(--k);padding:8px 0;margin-bottom:12px;background:none;border-radius:0}
+.tools input:focus{outline:none;border-color:var(--k);border-bottom-width:2px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags button{font:400 12px 'Work Sans';letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--k);background:var(--w);padding:5px 11px;cursor:pointer}
+.tags button:hover{background:var(--l)}
+.tags button.on{background:var(--k);color:var(--w)}
+.rec{padding:36px 0;border-bottom:1px solid var(--l);display:grid;grid-template-columns:54px 1fr;gap:6px 20px}
+.rec .no{font:400 13px 'Work Sans';color:var(--g);padding-top:9px}
+.rec h2{font:400 30px/1.15 Spectral}
+.rec .meta{font:400 13px 'Work Sans';color:var(--g);letter-spacing:.04em;margin:6px 0 10px}
+.rec p{max-width:52ch}
+.play{display:flex;align-items:center;gap:14px;margin-top:16px}
+.play button{width:46px;height:46px;border-radius:50%;border:1px solid var(--k);background:var(--w);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.play button:hover{background:var(--k);color:var(--w)}
+.play button svg{width:16px;height:16px;fill:currentColor}
+.prog{flex:1;height:1px;background:var(--l);position:relative}
+.prog i{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--k)}
+.dur{font:400 12px 'Work Sans';color:var(--g);width:40px;text-align:right}
+.empty{padding:50px 0;color:var(--g);font-style:italic}
+.about{padding:90px 0 30px}
+.about h2,.sub h2{font:400 13px 'Work Sans';letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:16px}
+.about p{margin-bottom:16px}
+.sub{padding:40px 0 100px}
+.sub form{display:flex;gap:0;margin-top:8px}
+.sub input{flex:1;min-width:0;font:400 17px 'Work Sans';padding:12px 14px;border:1px solid var(--k);border-right:0;background:var(--w);border-radius:0}
+.sub input:focus{outline:2px solid var(--k);outline-offset:-2px}
+.sub button{font:500 13px 'Work Sans';letter-spacing:.1em;text-transform:uppercase;background:var(--k);color:var(--w);border:1px solid var(--k);padding:0 22px;cursor:pointer}
+.sub button:hover{background:var(--w);color:var(--k)}
+.sub .m{font:400 15px 'Work Sans';margin-top:10px;min-height:24px}
+footer{border-top:1px solid var(--k);padding:22px 0 50px;font:400 12px 'Work Sans';color:var(--g);letter-spacing:.04em}
+@media(max-width:640px){
+ header nav{display:none;position:absolute;right:24px;top:70px;background:var(--w);border:1px solid var(--k);padding:14px 20px;flex-direction:column;gap:12px;z-index:10}
+ header nav.open{display:flex}
+ .mb{display:block}
+ .title{padding:12vh 0 8vh}
+ .rec{grid-template-columns:1fr}
+ .rec .no{padding:0}
+ .rec h2{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="col">
+<header><a href="#top" style="color:var(--k)">S.S.A.</a><button class="mb" id="mb" aria-expanded="false" aria-controls="nav">Index</button><nav id="nav"><a href="#recordings">Recordings</a><a href="#about">About</a><a href="#submit">Submit</a></nav></header>
+<div class="title" id="top">
+ <h1>The Small Sounds <em>Archive</em></h1>
+ <p class="dek">Recordings of things nobody was meant to listen to. Kettles, cattle grids, the last bus. Held at 14 Candlemaker Row, Edinburgh, and kept open to anyone with ears.</p>
+ <p class="count" id="count"></p>
+</div>
+<div class="tools" id="recordings">
+ <input id="q" type="search" placeholder="Search the archive" aria-label="Search the archive">
+ <div class="tags" id="tags"></div>
+</div>
+<div id="list"></div>
+<section class="about" id="about">
+ <h2>About</h2>
+ <p>Founded in 2014 by the sound archivist Agnes Muirhead, the archive holds 1,812 field recordings under ten minutes. Each is catalogued by place, hour and weather. We do not edit, enhance or loop.</p>
+ <p>The recordings you hear above are short reconstructions, rendered in your browser from our spectral notes. The originals are on tape in the reading room, open Tuesday to Saturday, 11:00 to 17:00.</p>
+</section>
+<section class="sub" id="submit">
+ <h2>Submit a recording</h2>
+ <p>Send us an address for the place and we will send a recording kit and a return label.</p>
+ <form id="sf" novalidate><input id="se" type="email" placeholder="Your email" aria-label="Your email"><button type="submit">Request kit</button></form>
+ <div class="m" id="sm" role="status"></div>
+</section>
+<footer>The Small Sounds Archive. Registered Scottish charity SC048213. Candlemaker Row, Edinburgh EH1 2QA.</footer>
+</div>
+<script>
+(function(){
+ var R=[
+  {t:"Rain on a tin roof",p:"Dalry Allotments, 6:40 a.m.",tag:["weather","city"],d:"A shed roof, steady rain, one dropped trowel at the eleventh second.",k:"rain",n:12},
+  {t:"Foghorn at Leith",p:"Leith Docks, 4:15 a.m.",tag:["water","weather"],d:"Two blasts a minute across the Forth. The recordist's thermos can be heard on the second.",k:"horn",n:12},
+  {t:"Kettle, third floor",p:"Marchmont tenement, 7:02 a.m.",tag:["domestic"],d:"A kettle comes to the boil in a kitchen with a bad extractor fan.",k:"kettle",n:12},
+  {t:"Starlings, Waverley",p:"Waverley Station roof, 4:50 p.m.",tag:["birds","city"],d:"Several hundred starlings arguing over the same girder.",k:"birds",n:12},
+  {t:"Cattle grid, A702",p:"Pentland Hills, 1:12 p.m.",tag:["road","weather"],d:"A van crosses a cattle grid. Then another van. Then a very patient sheep.",k:"grid",n:12},
+  {t:"St Giles' bell, half past",p:"High Street, 12:30 p.m.",tag:["city","bells"],d:"One strike of the half hour bell and the lunchtime crowd below it.",k:"bell",n:12}
+ ];
+ var tags=["all","weather","city","domestic","birds","water","road","bells"],cur="all",q="";
+ var list=document.getElementById("list"),ac=null,playing=null;
+ function ctx(){if(!ac){var C=window.AudioContext||window.webkitAudioContext;ac=new C()}if(ac.state==="suspended")ac.resume();return ac}
+ function noise(a,dur){var b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;var s=a.createBufferSource();s.buffer=b;return s}
+ function env(a,g,t0,at,pk,dc){g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(pk,t0+at);g.gain.exponentialRampToValueAtTime(.0001,t0+at+dc)}
+ function synth(k,n){var a=ctx(),t=a.currentTime+.05,out=a.createGain();out.gain.value=.5;out.connect(a.destination);var nodes=[out];
+  if(k==="rain"){var s=noise(a,n),f=a.createBiquadFilter();f.type="highpass";f.frequency.value=2500;var g=a.createGain();g.gain.value=.25;s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+n);nodes.push(s);
+   for(var i=0;i<60;i++){var o=a.createOscillator(),og=a.createGain();o.frequency.value=900+Math.random()*1800;o.connect(og);og.connect(out);var tt=t+Math.random()*n;env(a,og,tt,.002,.06,.05);o.start(tt);o.stop(tt+.1);nodes.push(o)}}
+  if(k==="horn"){for(var j=0;j<4;j++){var tt2=t+j*3;[98,99.2,196].forEach(function(fr,ix){var o=a.createOscillator();o.type=ix===2?"sine":"sawtooth";o.frequency.value=fr;var f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=380;var g=a.createGain();env(a,g,tt2,.5,ix===2?.1:.25,1.9);o.connect(f);f.connect(g);g.connect(out);o.start(tt2);o.stop(tt2+3);nodes.push(o)})}}
+  if(k==="kettle"){var s2=noise(a,n),f2=a.createBiquadFilter();f2.type="bandpass";f2.Q.value=3;f2.frequency.setValueAtTime(400,t);f2.frequency.exponentialRampToValueAtTime(3200,t+8);var g2=a.createGain();g2.gain.setValueAtTime(.02,t);g2.gain.linearRampToValueAtTime(.7,t+8);g2.gain.linearRampToValueAtTime(.0001,t+n);s2.connect(f2);f2.connect(g2);g2.connect(out);s2.start(t);s2.stop(t+n);nodes.push(s2)}
+  if(k==="birds"){for(var b=0;b<80;b++){var tb=t+Math.random()*n,o2=a.createOscillator(),g3=a.createGain(),f0=2600+Math.random()*2400;o2.frequency.setValueAtTime(f0,tb);o2.frequency.exponentialRampToValueAtTime(f0*(.6+Math.random()*.8),tb+.08);o2.connect(g3);g3.connect(out);env(a,g3,tb,.01,.08,.09);o2.start(tb);o2.stop(tb+.15);nodes.push(o2)}}
+  if(k==="grid"){[1.5,2.0,2.2,2.4,2.6,2.8,3.0,6.5,6.7,6.9,7.1,7.3].forEach(function(dt){var o=a.createOscillator();o.type="triangle";o.frequency.setValueAtTime(95,t+dt);o.frequency.exponentialRampToValueAtTime(48,t+dt+.12);var g=a.createGain();env(a,g,t+dt,.005,.7,.16);o.connect(g);g.connect(out);o.start(t+dt);o.stop(t+dt+.3);nodes.push(o)});
+   var s3=noise(a,n),f3=a.createBiquadFilter();f3.type="lowpass";f3.frequency.value=300;var g4=a.createGain();g4.gain.value=.1;s3.connect(f3);f3.connect(g4);g4.connect(out);s3.start(t);s3.stop(t+n);nodes.push(s3)}
+  if(k==="bell"){[[220,1],[440,.5],[550,.35],[660,.3],[1100,.12]].forEach(function(pr){var o=a.createOscillator();o.frequency.value=pr[0]*(1+Math.random()*.003);var g=a.createGain();env(a,g,t+.3,.004,pr[1]*.4,5);o.connect(g);g.connect(out);o.start(t+.3);o.stop(t+6);nodes.push(o)});
+   var s4=noise(a,n),f4=a.createBiquadFilter();f4.type="lowpass";f4.frequency.value=700;var g5=a.createGain();g5.gain.value=.05;s4.connect(f4);f4.connect(g5);g5.connect(out);s4.start(t);s4.stop(t+n);nodes.push(s4)}
+  return nodes}
+ function stop(){if(!playing)return;try{playing.nodes.forEach(function(n){if(n.stop)try{n.stop()}catch(e){}if(n.disconnect)try{n.disconnect()}catch(e){}})}catch(e){}clearInterval(playing.iv);playing.reset();playing=null}
+ var PL="<svg viewBox='0 0 16 16'><path d='M3 1v14l12-7z'/></svg>",ST="<svg viewBox='0 0 16 16'><rect x='2' y='2' width='12' height='12'/></svg>";
+ function row(r,i){var d=document.createElement("article");d.className="rec";d.innerHTML="<div class='no'>"+String(i+1).padStart(3,"0")+"</div><div><h2></h2><div class='meta'></div><p></p><div class='play'><button type='button' aria-label='Play'>"+PL+"</button><div class='prog'><i></i></div><div class='dur'>0:"+r.n+"</div></div></div>";
+  d.querySelector("h2").textContent=r.t;d.querySelector(".meta").textContent=r.p+" / "+r.tag.join(", ");d.querySelector("p").textContent=r.d;
+  var btn=d.querySelector("button"),bar=d.querySelector(".prog i"),dur=d.querySelector(".dur");
+  btn.onclick=function(){if(playing&&playing.btn===btn){stop();return}stop();var nodes=synth(r.k,r.n),t0=Date.now();btn.innerHTML=ST;btn.setAttribute("aria-label","Stop");
+   var reset=function(){btn.innerHTML=PL;btn.setAttribute("aria-label","Play");bar.style.width="0";dur.textContent="0:"+r.n};
+   playing={btn:btn,nodes:nodes,reset:reset,iv:setInterval(function(){var e=(Date.now()-t0)/1000;if(e>=r.n){stop();return}bar.style.width=e/r.n*100+"%";dur.textContent="0:"+String(Math.ceil(r.n-e)).padStart(2,"0")},100)}};
+  return d}
+ function draw(){stop();list.innerHTML="";var n=0;R.forEach(function(r,i){var hay=(r.t+r.p+r.d+r.tag.join(" ")).toLowerCase();if((cur==="all"||r.tag.indexOf(cur)>-1)&&(!q||hay.indexOf(q)>-1)){list.appendChild(row(r,i));n++}});
+  if(!n){var e=document.createElement("p");e.className="empty";e.textContent="Nothing in the archive matches that. Try \u201Cbell\u201D or \u201Crain\u201D.";list.appendChild(e)}
+  document.getElementById("count").textContent="Showing "+n+" of 1,812 catalogued recordings. Six are playable here."}
+ var tg=document.getElementById("tags");tags.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;if(t==="all")b.className="on";b.onclick=function(){cur=t;[].forEach.call(tg.children,function(x){x.classList.toggle("on",x===b)});draw()};tg.appendChild(b)});
+ document.getElementById("q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();draw()});
+ draw();
+ var nav=document.getElementById("nav"),mb=document.getElementById("mb");mb.onclick=function(){mb.setAttribute("aria-expanded",nav.classList.toggle("open"))};[].forEach.call(nav.querySelectorAll("a"),function(a){a.onclick=function(){nav.classList.remove("open")}});
+ document.getElementById("sf").addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("se").value.trim(),m=document.getElementById("sm");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){m.textContent="That does not look like an email address.";return}
+  m.textContent="Kit requested. We will email "+v+" for a postal address, and the recorder ships within ten days.";this.reset()});
+})();
+</script>
+</body>
+</html>

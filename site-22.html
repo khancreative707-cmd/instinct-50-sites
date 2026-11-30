@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quiet Hour | Meditation studio, Kyoto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--m:#e6e9e6;--s:#b9bdb5;--i:#1e2321}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--m);color:var(--i);font:300 16px/1.6 Sora,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+header{display:flex;justify-content:space-between;padding:22px 6vw;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+header button{background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;color:var(--i);padding:4px 0;border-bottom:1px solid transparent}
+header button:hover,header button[aria-pressed=true]{border-color:var(--i)}
+header div{display:flex;gap:26px}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 6vw 60px}
+.pane{display:none;width:100%;max-width:520px;text-align:left}.pane.on{display:block}
+.pane h1{font:400 clamp(34px,5vw,54px)/1.1 Newsreader,serif;margin-bottom:14px}
+.pane h1 i{color:#5d665f}
+.pane p{color:#4c534e}
+.dur{display:flex;gap:8px;margin:22px 0 10px}
+.dur button{flex:1;padding:10px;border:1px solid var(--s);background:none;font:400 14px Sora;cursor:pointer;color:var(--i)}
+.dur button[aria-pressed=true]{background:var(--i);color:var(--m);border-color:var(--i)}
+.circ{width:min(64vw,260px);aspect-ratio:1;border-radius:50%;margin:18px auto;border:1px solid var(--i);display:flex;align-items:center;justify-content:center;position:relative}
+.circ::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--s);transform:scale(.45);transition:transform 4s ease-in-out}
+.circ.in::before{transform:scale(1)}
+.circ.out::before{transform:scale(.45)}
+.circ span{position:relative;font:italic 400 24px Newsreader,serif}
+.tm{text-align:center;font-size:13px;letter-spacing:.14em;color:#4c534e;min-height:22px}
+.ctrl{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.ctrl button,.go{padding:11px 28px;border:1px solid var(--i);background:var(--i);color:var(--m);font:400 14px Sora;letter-spacing:.08em;cursor:pointer}
+.ctrl button.o{background:none;color:var(--i)}
+.ctrl button:hover,.go:hover{opacity:.8}
+.cl{border-top:1px solid var(--s);padding:14px 0;display:grid;grid-template-columns:90px 1fr;gap:10px}
+.cl b{font-weight:600}
+form{display:grid;gap:14px;margin-top:18px}
+label{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+input,select{width:100%;min-width:0;padding:10px 0;background:none;border:0;border-bottom:1px solid var(--i);font:300 17px Sora;color:var(--i);border-radius:0}
+input:focus,select:focus{outline:2px solid var(--s);outline-offset:2px}
+input.bad,select.bad{border-bottom-color:#a33}
+.er{font-size:12px;color:#a33;min-height:15px}
+#ok{display:none;border-left:2px solid var(--i);padding:6px 14px;margin-top:14px}#ok.show{display:block}
+footer{padding:18px 6vw;font-size:12px;color:#5d665f}
+@media(max-width:480px){header{flex-direction:column;gap:10px}.cl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.circ::before{transition:none}}
+</style>
+</head>
+<body>
+<header><span>The Quiet Hour</span><div role="tablist"><button data-p="breathe" aria-pressed="true">Breathe</button><button data-p="sit" aria-pressed="false">Sessions</button><button data-p="join" aria-pressed="false">Visit</button></div></header>
+<main>
+<section class="pane on" id="p-breathe"><h1>Take <i>one minute.</i></h1><p>Breathe in for four. Out for four. Pick how long.</p>
+<div class="dur" id="dur"><button aria-pressed="true" data-s="60">1 min</button><button aria-pressed="false" data-s="180">3 min</button><button aria-pressed="false" data-s="300">5 min</button></div>
+<div class="circ" id="circ"><span id="lb">Ready</span></div><div class="tm" id="tm">1:00</div>
+<div class="ctrl"><button id="st">Begin</button><button class="o" id="rs">Reset</button></div></section>
+<section class="pane" id="p-sit"><h1>Sessions at <i>Gion.</i></h1><p>A quiet room in a former tea house, six minutes from Gion-Shijo station.</p>
+<div class="cl"><b>Dawn sit</b><span>Mon to Sat, 6:00 to 6:45. Silent, on cushions.</span></div><div class="cl"><b>Noon pause</b><span>Weekdays, 12:15 to 12:45. Guided, English and Japanese.</span></div><div class="cl"><b>Evening tea</b><span>Fri and Sat, 18:30 to 19:30. Sitting, then matcha.</span></div></section>
+<section class="pane" id="p-join"><h1>Come <i>and sit.</i></h1><p>First visit is free. Reserve a cushion.</p>
+<form id="vf" novalidate><div><label for="nm">Name</label><input id="nm" autocomplete="name"><div class="er" id="e-nm"></div></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email"><div class="er" id="e-em"></div></div><div><label for="ss">Session</label><select id="ss"><option value="">Choose</option><option>Dawn sit</option><option>Noon pause</option><option>Evening tea</option></select><div class="er" id="e-ss"></div></div><button class="go" type="submit">Reserve</button></form><div id="ok" role="status" tabindex="-1"></div></section>
+</main>
+<footer>The Quiet Hour, 570 Gionmachi Minamigawa, Higashiyama-ku, Kyoto 605-0074</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var hb=[].slice.call(document.querySelectorAll("header button"));hb.forEach(function(b){b.onclick=function(){hb.forEach(function(x){x.setAttribute("aria-pressed",x===b)});[].forEach.call(document.querySelectorAll(".pane"),function(p){p.classList.toggle("on",p.id==="p-"+b.dataset.p)})}});
+var tot=60,left=60,run=null,ph=0,tick=0;
+function fm(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function show(){$("tm").textContent=fm(left)}
+var db=[].slice.call($("dur").children);db.forEach(function(b){b.onclick=function(){stop();db.forEach(function(x){x.setAttribute("aria-pressed",x===b)});tot=left=+b.dataset.s;show()}});
+function cycle(){var c=$("circ");if(ph===0){c.className="circ in";$("lb").textContent="In"}else{c.className="circ out";$("lb").textContent="Out"}ph=1-ph}
+function stop(){clearInterval(run);run=null;$("st").textContent="Begin";$("circ").className="circ";$("lb").textContent="Ready";ph=0;left=tot;show()}
+$("st").onclick=function(){if(run){clearInterval(run);run=null;$("st").textContent="Resume";return}$("st").textContent="Pause";if(left===tot||left<=0){left=tot;ph=0;cycle()}
+ run=setInterval(function(){left--;tick++;if(left<=0){clearInterval(run);run=null;$("st").textContent="Begin";$("circ").className="circ";$("lb").textContent="Done";$("tm").textContent="Well done.";left=tot;return}if(tick%4===0)cycle();show()},1000)};
+$("rs").onclick=stop;show();
+$("vf").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,m){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":m;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Enter your name.");c("em",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("em").value),"Enter a valid email.");c("ss",!!$("ss").value,"Choose a session.");
+if(bad){document.querySelector("#vf .bad").focus();return}
+var o=$("ok");o.textContent="A cushion is held for you at "+$("ss").value+", "+$("nm").value.trim().split(" ")[0]+". Details sent to "+$("em").value+".";o.classList.add("show");o.focus();this.reset()});
+})();
+</script>
+</body>
+</html>

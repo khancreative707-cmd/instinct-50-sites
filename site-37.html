@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernel Kids | Coding school for children, Hyderabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fira+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#1647d9;--y:#ffd51f;--k:#111;--w:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--y);color:var(--k);font:400 17px/1.5 'Fira Sans',sans-serif}
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+aside{background:var(--b);color:var(--w);padding:24px;border-right:5px solid var(--k);position:sticky;top:0;height:100vh;overflow:auto}
+.lg{font:400 30px 'Lilita One';color:var(--y);text-shadow:3px 3px 0 var(--k);line-height:1}
+.q{margin-top:26px;background:var(--w);color:var(--k);border:4px solid var(--k);box-shadow:6px 6px 0 var(--k);padding:16px}
+.q h2{font:400 22px 'Lilita One';margin-bottom:6px}
+.q .pr{font-size:13px;font-weight:700;margin-bottom:8px}
+.q .bar{height:10px;border:2px solid var(--k);background:#eee;margin-bottom:10px}.q .bar i{display:block;height:100%;background:var(--b);transition:width .3s}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;background:var(--y);border:3px solid var(--k);font:500 15px 'Fira Sans';cursor:pointer;color:var(--k)}
+.opt:hover{background:#fff}
+.opt.ok{background:#4be07a}.opt.no{background:#ff7a66}
+.fb{margin-top:8px;font-weight:700;min-height:22px;font-size:15px}
+.nx{margin-top:8px;background:var(--k);color:var(--y);border:0;padding:8px 18px;font:400 17px 'Lilita One';cursor:pointer}
+main{padding:30px 5vw 60px}
+header{display:flex;justify-content:flex-end;gap:10px;margin-bottom:20px}
+nav{display:flex;gap:10px}nav a{background:var(--w);color:var(--k);border:3px solid var(--k);padding:6px 14px;font:400 17px 'Lilita One';text-decoration:none}nav a:hover{background:var(--b);color:var(--w)}
+.mb{display:none;background:var(--k);color:var(--y);border:0;padding:8px 16px;font:400 17px 'Lilita One';cursor:pointer}
+h1{font:400 clamp(44px,8vw,110px)/.92 'Lilita One';text-shadow:5px 5px 0 var(--w)}
+.lead{max-width:560px;font-size:20px;font-weight:500;margin:18px 0 26px}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:30px}
+.cl article{background:var(--w);border:4px solid var(--k);box-shadow:6px 6px 0 var(--k);padding:16px}
+.cl h3{font:400 24px 'Lilita One'}
+.cl small{font-weight:700;color:var(--b)}
+h2.t{font:400 clamp(30px,4vw,44px) 'Lilita One';margin:10px 0}
+form{background:var(--w);border:4px solid var(--k);box-shadow:8px 8px 0 var(--k);padding:22px;max-width:620px;display:grid;gap:12px}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:2px}
+input,select{width:100%;min-width:0;padding:11px;border:3px solid var(--k);font:500 16px 'Fira Sans';background:var(--w)}
+input:focus,select:focus{outline:4px solid var(--b)}
+.bad{border-color:#d11 !important}
+.er{color:#c00;font-weight:700;font-size:13px;min-height:16px}
+.go{background:var(--b);color:var(--w);border:3px solid var(--k);padding:12px 26px;font:400 22px 'Lilita One';cursor:pointer;justify-self:start;box-shadow:4px 4px 0 var(--k)}
+.go:hover{background:var(--k)}
+#ok{display:none;background:#4be07a;border:3px solid var(--k);padding:12px;font-weight:700}#ok.show{display:block}
+footer{padding:20px 5vw;background:var(--k);color:#ccc;font-size:14px}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:5px solid var(--k)}.mb{display:block}
+ header{position:relative;justify-content:space-between}
+ nav{display:none;position:absolute;top:100%;right:0;flex-direction:column;background:var(--y);padding:10px;border:3px solid var(--k);z-index:5}nav.open{display:flex}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="lg">Kernel Kids</div><p style="margin-top:8px;font-size:14px">Coding for ages 7 to 14. Hyderabad.</p>
+<div class="q" id="qz" aria-live="polite"></div></aside>
+<div><main>
+<header><button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#cl">Classes</a><a href="#trial">Free trial</a></nav></header>
+<h1>Kids who build, not just watch.</h1><p class="lead">After-school coding classes in Madhapur, Hyderabad. Scratch for 7 to 9, Python for 10 to 14. Eight children per class, one mentor per four. Try the quiz on the left.</p>
+<h2 class="t" id="cl">Classes</h2>
+<div class="cl"><article><h3>Scratch Makers</h3><small>Ages 7 to 9 | Sat 10 am</small><p>Build a game in week three. Finish with your own.</p></article><article><h3>Python Pilots</h3><small>Ages 10 to 12 | Sun 10 am</small><p>Turtle art, quizzes, and a chat bot that tells jokes in Telugu.</p></article><article><h3>Web Wizards</h3><small>Ages 12 to 14 | Wed 5 pm</small><p>HTML, CSS and a first site on the web.</p></article></div>
+<h2 class="t" id="trial">Free trial class</h2>
+<form id="tf" novalidate><div><label for="pn">Parent's name</label><input id="pn" autocomplete="name"><div class="er" id="e-pn"></div></div><div><label for="ph">Mobile</label><input id="ph" type="tel" placeholder="10 digit number"><div class="er" id="e-ph"></div></div><div><label for="ag">Child's age</label><select id="ag"><option value="">Choose</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select><div class="er" id="e-ag"></div></div><button class="go" type="submit">Book free trial</button><div id="ok" role="status" tabindex="-1"></div></form>
+</main><footer>Kernel Kids Learning Pvt Ltd, 4th Floor, Mindspace Road, Madhapur, Hyderabad 500081 | hello@kernelkids.example</footer></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var Q=[["What does a loop do?",["Repeats steps","Deletes a file","Turns off the screen"],0],["Which of these is a variable?",["score = 10","print hello","if then"],0],["A bug in code is...",["A mistake","An insect on the keyboard","A new feature always"],0],["What is 'True' called in code?",["A boolean","A string","A fruit"],0],["Which makes a sprite move in Scratch?",["Motion blocks","Sound blocks","Pen blocks"],0]];
+var i=0,sc=0;
+function show(){var q=Q[i];$("qz").innerHTML="<h2></h2><div class='pr'></div><div class='bar'><i></i></div><div id='os'></div><div class='fb' id='fb'></div>";$("qz").querySelector("h2").textContent=q[0];$("qz").querySelector(".pr").textContent="Question "+(i+1)+" of "+Q.length;$("qz").querySelector(".bar i").style.width=(i/Q.length*100)+"%";
+ var ord=q[1].map(function(t,k){return[t,k]}).sort(function(a,b){return(a[0].length*7+i)%5-(b[0].length*7+i)%5});
+ ord.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o[0];b.onclick=function(){var ok=o[1]===q[2];if(ok)sc++;[].forEach.call($("os").children,function(x){x.disabled=true;if(x.textContent===q[1][q[2]])x.classList.add("ok")});if(!ok)b.classList.add("no");$("fb").textContent=ok?"Correct!":"Not quite. The answer is: "+q[1][q[2]];var n=document.createElement("button");n.type="button";n.className="nx";n.textContent=i<Q.length-1?"Next":"See score";n.onclick=function(){i++;if(i<Q.length)show();else done()};$("qz").appendChild(n);n.focus()};$("os").appendChild(b)})}
+function done(){$("qz").innerHTML="<h2>You scored "+sc+" of "+Q.length+"</h2><div class='fb'>"+(sc>=4?"Ready for Python Pilots.":sc>=2?"Scratch Makers is a good start.":"Come to a free trial. Everyone starts somewhere.")+"</div>";var b=document.createElement("button");b.type="button";b.className="nx";b.textContent="Try again";b.onclick=function(){i=0;sc=0;show()};$("qz").appendChild(b)}
+show();
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+$("tf").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,x){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":x;if(!ok)bad=true}
+c("pn",$("pn").value.trim().length>1,"Enter your name.");c("ph",/^[6-9]\d{9}$/.test($("ph").value.replace(/\s/g,"")),"Enter a 10 digit mobile.");c("ag",!!$("ag").value,"Choose an age.");
+if(bad){document.querySelector("#tf .bad").focus();return}
+var a=+$("ag").value,cl=a<=9?"Scratch Makers, Saturday 10 am":a<=12?"Python Pilots, Sunday 10 am":"Web Wizards, Wednesday 5 pm";var o=$("ok");o.textContent="Booked, "+$("pn").value.trim().split(" ")[0]+". Your child joins "+cl+". We will call "+$("ph").value+" to confirm.";o.classList.add("show");o.focus();this.reset()});
+})();
+</script>
+</body>
+</html>

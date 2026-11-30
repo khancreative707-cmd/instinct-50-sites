@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobalt &amp; Co | Bookkeeping for small business, Toronto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f7a4a;--c:#f6f1df;--i:#1b241f;--r:#cfe4d6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--c);color:var(--i);font:400 17px/1.6 'Public Sans',sans-serif;
+background-image:repeating-linear-gradient(transparent 0 31px,#dcd7bf 31px 32px)}
+.pg{max-width:1100px;margin:0 auto;padding:0 5vw;background:var(--c);border-left:4px double var(--g);border-right:4px double var(--g);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:4px solid var(--g)}
+.lg{font:800 26px Archivo,sans-serif}.lg i{font-style:normal;color:var(--g)}
+nav{display:flex;gap:24px;font-weight:500}nav a{color:var(--i);text-decoration:none;border-bottom:2px solid transparent}nav a:hover{border-color:var(--g)}
+.mb{display:none;border:2px solid var(--i);background:none;padding:6px 14px;font:600 14px Archivo;cursor:pointer}
+.hero{padding:60px 0 40px;border-bottom:1px solid var(--i)}
+h1{font:800 clamp(36px,5.6vw,70px)/1.04 Archivo,sans-serif;max-width:820px}h1 em{font-style:normal;color:var(--g);border-bottom:6px solid var(--g)}
+.hero p{margin-top:18px;max-width:560px;background:var(--c)}
+section{padding:46px 0;border-bottom:1px solid var(--i)}
+h2{font:800 clamp(26px,3.4vw,38px) Archivo,sans-serif;margin-bottom:14px;background:var(--c);display:inline-block}
+.led{width:100%;border-collapse:collapse;background:var(--c);margin-top:10px}
+.led th{text-align:left;font:600 13px Archivo;text-transform:uppercase;letter-spacing:.1em;border-bottom:3px solid var(--g);padding:8px}
+.led td{padding:10px 8px;border-bottom:1px solid #b9b49c;vertical-align:top}.led td:last-child,.led th:last-child{text-align:right}
+.cg{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;margin-top:10px}
+.ctl{background:var(--c);padding:6px 0}
+.ctl label{display:block;font:600 14px Archivo;margin:14px 0 5px}
+.ctl select,.ctl input[type=number]{width:100%;min-width:0;padding:11px;border:2px solid var(--i);background:#fff;font:400 17px 'Public Sans'}
+.ck{display:flex;gap:10px;align-items:center;margin:10px 0;font-size:16px}.ck input{width:20px;height:20px;accent-color:var(--g)}
+.qt{background:var(--i);color:var(--c);padding:26px;align-self:start}
+.qt small{font:600 12px Archivo;letter-spacing:.14em;text-transform:uppercase;color:var(--r)}
+.qt .n{font:800 clamp(40px,5vw,60px)/1.1 Archivo;color:#fff}.qt p{font-size:15px;margin-top:6px;color:#cdd8cf}
+.qt ul{list-style:none;margin-top:12px;border-top:1px solid #4d5a52;font-size:15px}.qt li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #4d5a52}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:700px;background:var(--c);padding:4px 0}form .w{grid-column:1/3}
+label.f{font:600 14px Archivo;display:block;margin-bottom:4px}
+input[type=text],input[type=email],textarea{width:100%;min-width:0;padding:11px;border:2px solid var(--i);background:#fff;font:400 17px 'Public Sans'}
+textarea{height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--g)}
+.bad{border-color:#c00!important}.er{color:#b00;font-size:14px;min-height:18px}
+.go{background:var(--g);color:#fff;border:0;padding:13px 30px;font:600 16px Archivo;cursor:pointer}.go:hover{background:var(--i)}
+#ok{display:none;margin-top:14px;background:var(--r);border-left:6px solid var(--g);padding:12px 16px;max-width:700px}#ok.show{display:block}
+footer{padding:22px 0;font-size:14px;background:var(--c)}
+@media(max-width:760px){.mb{display:block}header{position:relative}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--c);border-bottom:3px solid var(--g);flex-direction:column;padding:12px 0 16px;z-index:5}nav.open{display:flex}
+ .cg{grid-template-columns:1fr}form{grid-template-columns:1fr}form .w{grid-column:auto}.pg{padding:0 4vw}.led{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="pg">
+<header><span class="lg">Cobalt <i>&amp;</i> Co</span><button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#svc">Services</a><a href="#quote">Quote</a><a href="#talk">Talk to us</a></nav></header>
+<div class="hero"><h1>Books that <em>balance</em> before the CRA asks.</h1><p>Cobalt &amp; Co keeps the books for Toronto shops, studios and trades. Monthly bookkeeping, HST filing and payroll, by two chartered professional accountants on King Street West. Fixed fees, no hourly surprises.</p></div>
+<section id="svc"><h2>What we keep</h2>
+<table class="led"><thead><tr><th>Service</th><th>What you get</th><th>From</th></tr></thead><tbody>
+<tr><td>Monthly bookkeeping</td><td>Bank feeds reconciled, statements by the 10th</td><td>$320 / mo</td></tr>
+<tr><td>HST filing</td><td>Quarterly or monthly returns to the CRA</td><td>$90 / filing</td></tr>
+<tr><td>Payroll</td><td>Pay runs, T4s and remittances</td><td>$40 / employee</td></tr>
+<tr><td>Year-end</td><td>T2 or T1 with schedules</td><td>$900</td></tr></tbody></table></section>
+<section id="quote"><h2>Get a quote in a minute</h2><p>Pick what fits. The estimate updates as you go. Prices are in Canadian dollars before HST.</p>
+<div class="cg"><div class="ctl"><label for="tx">Transactions a month</label><select id="tx"><option value="0">Up to 50</option><option value="1" selected>51 to 150</option><option value="2">151 to 400</option><option value="3">More than 400</option></select>
+<label for="em">Employees on payroll</label><input type="number" id="em" min="0" max="50" value="0">
+<div class="ck"><input type="checkbox" id="hs" checked><label for="hs" style="margin:0;font-weight:400">HST filing, quarterly</label></div><div class="ck"><input type="checkbox" id="ye"><label for="ye" style="margin:0;font-weight:400">Year-end corporate return</label></div></div>
+<div class="qt" aria-live="polite"><small>Estimated monthly fee</small><div class="n" id="tot"></div><p>Billed on the 1st. Cancel with 30 days notice.</p><ul id="ln"></ul></div></div></section>
+<section id="talk"><h2>Talk to us</h2><form id="fm" novalidate><div><label class="f" for="nm">Name</label><input type="text" id="nm"><div class="er" id="e-nm"></div></div><div><label class="f" for="ea">Email</label><input type="email" id="ea"><div class="er" id="e-ea"></div></div><div class="w"><label class="f" for="ms">About your business</label><textarea id="ms"></textarea><div class="er" id="e-ms"></div></div><div class="w"><button class="go" type="submit">Request a call</button></div></form><div id="ok" role="status" tabindex="-1"></div></section>
+<footer>Cobalt &amp; Co Professional Corporation, 410 King Street West, Suite 300, Toronto ON M5V 1K1 | 416 555 0142 | hello@cobaltandco.example</footer>
+</div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var B=[320,480,720,1050];
+function f(n){return "$"+n.toLocaleString("en-CA",{minimumFractionDigits:0,maximumFractionDigits:2})}
+function u(){var l=[],t=B[+$("tx").value];l.push(["Bookkeeping",t]);
+var e=Math.max(0,Math.min(50,parseInt($("em").value,10)||0));if(e>0){l.push(["Payroll, "+e+" staff",e*40+60]);t+=e*40+60}
+if($("hs").checked){l.push(["HST filing",30]);t+=30}
+if($("ye").checked){var y=Math.round(900/12);l.push(["Year-end, spread",y]);t+=y}
+$("tot").textContent=f(t);$("ln").innerHTML=l.map(function(x){return "<li><span>"+x[0]+"</span><span>"+f(x[1])+"</span></li>"}).join("")}
+["tx","em","hs","ye"].forEach(function(i){$(i).addEventListener("input",u);$(i).addEventListener("change",u)});u();
+$("fm").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,x){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":x;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Enter your name.");c("ea",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("ea").value.trim()),"Enter a valid email.");c("ms",$("ms").value.trim().length>=10,"Tell us a little more, at least 10 characters.");
+if(bad){document.querySelector("#fm .bad").focus();return}
+var o=$("ok");o.textContent="Thanks, "+$("nm").value.trim()+". One of our accountants will email "+$("ea").value.trim()+" within one business day. Your estimate was "+$("tot").textContent+" a month.";o.classList.add("show");o.focus();this.reset()});
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+})();</script>
+</body>
+</html>

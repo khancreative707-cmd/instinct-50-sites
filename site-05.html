@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Okonkwo | Poster designer, Lagos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cobalt:#1a3cff;--orange:#ff5a1a;--bone:#f2ede2;--ink:#0c0c14}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}body{font-family:"Libre Franklin",sans-serif;background:var(--bone);color:var(--ink);line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 28px;z-index:20;mix-blend-mode:difference;color:#fff;font-weight:700;font-size:14px;letter-spacing:.04em}
+header nav{display:flex;gap:26px}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline;text-underline-offset:4px}
+.mt{display:none;background:none;border:0;color:#fff;font:700 14px 'Libre Franklin';cursor:pointer;letter-spacing:.04em}
+.hero{min-height:100vh;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(8,1fr);position:relative;overflow:hidden;background:var(--cobalt)}
+.hero h1{grid-column:1/10;grid-row:5/9;align-self:end;font:800 clamp(70px,12.5vw,230px)/.78 Syne;color:var(--bone);letter-spacing:-.05em;padding:0 0 3vh 2vw;position:relative;z-index:2;pointer-events:none}
+.hero h1 span{color:var(--orange)}
+#bigposter{position:absolute;right:5vw;top:11vh;width:min(36vw,420px);aspect-ratio:3/4;background:var(--bone);box-shadow:16px 16px 0 var(--ink);cursor:pointer;transform:rotate(3deg);transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#bigposter:hover{transform:rotate(-1.5deg) scale(1.02)}
+#bigposter svg,.card svg{display:block;width:100%;height:100%}
+.hint{position:absolute;right:5vw;top:calc(11vh + min(36vw,420px)*4/3 + 22px);color:var(--bone);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;z-index:3}
+.hint button{margin-left:10px;background:var(--orange);color:var(--ink);border:0;font:700 13px 'Libre Franklin';padding:9px 14px;cursor:pointer;text-transform:uppercase;letter-spacing:.08em}
+.hint button:hover{background:var(--bone)}
+.about{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:120px 4vw 80px;position:relative}
+.about h2{grid-column:2/7;font:800 clamp(32px,5vw,76px)/.95 Syne;letter-spacing:-.03em}
+.about p{grid-column:8/12;align-self:end;max-width:38ch}
+.about .num{grid-column:1/3;font:700 13px 'Libre Franklin';text-transform:uppercase;letter-spacing:.1em;color:var(--cobalt)}
+.work{padding:20px 4vw 120px}
+.filters{display:flex;gap:10px;margin-bottom:34px;flex-wrap:wrap}
+.filters button{font:700 13px 'Libre Franklin';text-transform:uppercase;letter-spacing:.08em;background:none;border:2px solid var(--ink);padding:9px 16px;cursor:pointer}
+.filters button:hover{background:var(--ink);color:var(--bone)}
+.filters button.on{background:var(--orange);border-color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:30px 20px;align-items:start}
+.card{cursor:pointer;background:none;border:0;text-align:left;font:inherit;color:inherit;transition:transform .3s}
+.card .poster{aspect-ratio:3/4;background:#fff;box-shadow:8px 8px 0 var(--ink);transition:box-shadow .3s,transform .3s}
+.card:hover .poster{box-shadow:14px 14px 0 var(--cobalt);transform:translate(-4px,-4px)}
+.card b{display:block;font:700 18px Syne;margin-top:16px}
+.card small{color:#555}
+.card:nth-child(1){grid-column:1/6}.card:nth-child(2){grid-column:7/10;margin-top:90px}.card:nth-child(3){grid-column:10/13}
+.card:nth-child(4){grid-column:2/5}.card:nth-child(5){grid-column:6/10;margin-top:-60px}.card:nth-child(6){grid-column:10/13;margin-top:60px}
+.card.hide{display:none}
+.modal{position:fixed;inset:0;background:rgba(12,12,20,.82);display:none;place-items:center;z-index:50;padding:20px}
+.modal.open{display:grid}
+.mbox{background:var(--bone);display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:30px;max-width:860px;width:100%;padding:30px;max-height:92vh;overflow:auto}
+.mbox .poster{aspect-ratio:3/4;background:#fff;border:2px solid var(--ink)}
+.mbox h3{font:800 34px/1 Syne;margin-bottom:10px}
+.mbox dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:16px 0}
+.mbox dt{font-weight:700}
+.mbox .x{margin-top:10px;background:var(--ink);color:var(--bone);border:0;padding:11px 20px;font:700 13px 'Libre Franklin';cursor:pointer;text-transform:uppercase;letter-spacing:.08em}
+.mbox .x:hover{background:var(--cobalt)}
+.contact{background:var(--orange);padding:100px 4vw;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.contact h2{grid-column:1/7;font:800 clamp(40px,7vw,110px)/.85 Syne;letter-spacing:-.04em}
+.contact form{grid-column:8/13;display:grid;gap:16px;align-content:start}
+.contact input,.contact textarea{width:100%;background:transparent;border:0;border-bottom:3px solid var(--ink);font:500 18px 'Libre Franklin';padding:10px 0;color:var(--ink)}
+.contact input::placeholder,.contact textarea::placeholder{color:rgba(12,12,20,.6)}
+.contact input:focus,.contact textarea:focus{outline:none;border-color:var(--bone)}
+.contact button{background:var(--ink);color:var(--bone);border:0;padding:16px;font:700 14px 'Libre Franklin';letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.contact button:hover{background:var(--cobalt)}
+.fm{font-weight:700;min-height:24px}
+footer{padding:20px 4vw;display:flex;justify-content:space-between;font-size:13px;background:var(--ink);color:var(--bone)}
+@media(max-width:860px){
+ header{padding:14px 18px}
+ header nav{display:none;position:absolute;top:44px;right:18px;flex-direction:column;gap:12px;background:var(--ink);padding:16px 22px;mix-blend-mode:normal}
+ header nav.open{display:flex}
+ .mt{display:block}
+ .hero{min-height:112vh}
+ #bigposter{width:62vw;top:12vh;right:6vw}
+ .hint{top:calc(12vh + 62vw*4/3 + 18px);right:6vw}
+ .hero h1{grid-column:1/13;font-size:19vw}
+ .about{padding:70px 18px 40px}
+ .about h2,.about p,.about .num{grid-column:1/13}
+ .work{padding:10px 18px 70px}
+ .card:nth-child(n){grid-column:span 6;margin-top:0}
+ .card:nth-child(even){margin-top:34px}
+ .grid{grid-template-columns:repeat(12,1fr)}
+ .mbox{grid-template-columns:1fr;padding:20px}
+ .contact{padding:60px 18px}
+ .contact h2,.contact form{grid-column:1/13}
+ footer{flex-direction:column;gap:4px}
+}
+@media(max-width:520px){.card:nth-child(n){grid-column:span 12}.card:nth-child(n) .poster{max-width:78%}}
+</style>
+</head>
+<body>
+<header><a href="#top">MIRA OKONKWO</a><button class="mt" id="mt" aria-expanded="false" aria-controls="nav">MENU</button><nav id="nav"><a href="#about">About</a><a href="#work">Posters</a><a href="#contact">Commission</a></nav></header>
+<div id="top" class="hero">
+ <h1>Mira<br><span>Ok</span>onkwo</h1>
+ <div id="bigposter" role="img" aria-label="A generative poster, recomposed on click"></div>
+ <div class="hint">Click the poster<button id="re" type="button">Recompose</button></div>
+</div>
+<section class="about" id="about">
+ <span class="num">Lagos / since 2016</span>
+ <h2>Posters that say it before you read it.</h2>
+ <p>I design posters for theatres, record labels and the occasional bank that wants to be braver. Three colours, one idea, no apology. Printed by Ojo Press on Victoria Island, 300gsm uncoated, in runs of 50 to 500.</p>
+</section>
+<section class="work" id="work">
+ <div class="filters" id="fl" role="group" aria-label="Filter posters"></div>
+ <div class="grid" id="grid"></div>
+</section>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Poster detail"><div class="mbox"><div class="poster" id="mp"></div><div><h3 id="mt2"></h3><p id="md"></p><dl id="mdl"></dl><button class="x" id="mx" type="button">Close</button></div></div></div>
+<section class="contact" id="contact">
+ <h2>Commission a poster</h2>
+ <form id="cf" novalidate>
+  <input id="cn" placeholder="Your name" aria-label="Your name" autocomplete="name">
+  <input id="ce" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+  <input id="cb" placeholder="Budget in naira, e.g. 450000" aria-label="Budget in naira" inputmode="numeric">
+  <textarea id="cm" rows="3" placeholder="What is it for, and when is it on?" aria-label="Brief"></textarea>
+  <button type="submit">Send brief</button>
+  <div class="fm" id="fm" role="status"></div>
+ </form>
+</section>
+<footer><span>Studio 3, Akin Adesola Street, Victoria Island, Lagos</span><span>hello@miraokonkwo.example. Booking from February 2027</span></footer>
+<script>
+(function(){
+ var COL=["#1a3cff","#ff5a1a","#f2ede2","#0c0c14"];
+ function rng(s){return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+ function poster(seed,word){var r=rng(seed*9973+17),bg=COL[Math.floor(r()*3)],o="<svg viewBox='0 0 300 400' preserveAspectRatio='xMidYMid slice'><rect width='300' height='400' fill='"+bg+"'/>";
+  var n=4+Math.floor(r()*4);for(var i=0;i<n;i++){var c=COL[Math.floor(r()*4)];if(c===bg)c=COL[(COL.indexOf(c)+1)%4];var t=r(),x=r()*260,y=r()*340,w=30+r()*190,h=30+r()*190;
+   if(t<.33)o+="<circle cx='"+(x+w/2)+"' cy='"+(y+h/2)+"' r='"+w/2+"' fill='"+c+"'/>";else if(t<.66)o+="<rect x='"+x+"' y='"+y+"' width='"+w+"' height='"+h*.6+"' fill='"+c+"'/>";else o+="<path d='M"+x+" "+(y+h)+"L"+(x+w/2)+" "+y+"L"+(x+w)+" "+(y+h)+"Z' fill='"+c+"'/>"}
+  var tc=bg===COL[3]?COL[2]:COL[3];o+="<text x='16' y='380' font-family='Syne,sans-serif' font-weight='800' font-size='"+(word.length>5?30:42)+"' fill='"+tc+"' letter-spacing='-1'>"+word+"</text><rect x='16' y='22' width='"+(40+r()*80)+"' height='6' fill='"+tc+"'/></svg>";return o}
+ var big=document.getElementById("bigposter"),seed=7,words=["ENCORE","LAGOS","NO.9","SOLD","NIGHT","AKARA","FELA"],wi=0;
+ function re(){seed=Math.floor(Math.random()*9999);wi=(wi+1)%words.length;big.innerHTML=poster(seed,words[wi])}
+ big.innerHTML=poster(seed,words[0]);big.onclick=re;document.getElementById("re").onclick=re;
+ var P=[["Ìgbà Theatre, Season 9","Theatre",31,"IGBA","Season campaign for a 400-seat house on the Island. Cobalt field, one orange mistake on purpose.","Screenprint, 3 colours","500","2024"],
+  ["Mainland Sessions Vol. 2","Music",52,"SESSIONS","Cover and tour poster for a live-recording label. The shapes are the sound waves of one kick drum.","Risograph, 2 colours","200","2023"],
+  ["Eko Bank: Save Louder","Commercial",14,"SAVE","A bank asked for friendly. We gave them loud. Ran across 60 branch windows.","Offset litho, 3 colours","2000","2023"],
+  ["Lagos Book Fair 2025","Culture",76,"READ","Poster and wayfinding for the Tafawa Balewa Square fair.","Screenprint, 3 colours","350","2025"],
+  ["Night Market","Music",88,"NIGHT","Single-night event for the Ikoyi market. Lowest budget, favourite result.","Risograph, 2 colours","120","2022"],
+  ["Fela 85","Culture",63,"FELA","Commemorative poster for the Kalakuta Museum. Numbered edition.","Letterpress, 2 colours","85","2024"]];
+ var fl=document.getElementById("fl"),grid=document.getElementById("grid"),cats=["All","Theatre","Music","Culture","Commercial"];
+ cats.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;if(c==="All")b.className="on";b.onclick=function(){[].forEach.call(fl.children,function(x){x.classList.toggle("on",x===b)});[].forEach.call(grid.children,function(g){g.classList.toggle("hide",c!=="All"&&g.dataset.c!==c)})};fl.appendChild(b)});
+ var modal=document.getElementById("modal");
+ P.forEach(function(p){var b=document.createElement("button");b.className="card";b.type="button";b.dataset.c=p[1];b.innerHTML="<div class='poster'>"+poster(p[2],p[3])+"</div><b></b><small>"+p[1]+", "+p[7]+"</small>";b.querySelector("b").textContent=p[0];
+  b.onclick=function(){document.getElementById("mp").innerHTML=poster(p[2],p[3]);document.getElementById("mt2").textContent=p[0];document.getElementById("md").textContent=p[4];document.getElementById("mdl").innerHTML="<dt>Print</dt><dd>"+p[5]+"</dd><dt>Run</dt><dd>"+p[6]+" copies</dd><dt>Year</dt><dd>"+p[7]+"</dd>";modal.classList.add("open");document.getElementById("mx").focus()};grid.appendChild(b)});
+ function close(){modal.classList.remove("open")}
+ document.getElementById("mx").onclick=close;modal.onclick=function(e){if(e.target===modal)close()};document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+ var nav=document.getElementById("nav"),mt=document.getElementById("mt");mt.onclick=function(){mt.setAttribute("aria-expanded",nav.classList.toggle("open"))};[].forEach.call(nav.querySelectorAll("a"),function(a){a.onclick=function(){nav.classList.remove("open")}});
+ var fm=document.getElementById("fm");
+ document.getElementById("cf").addEventListener("submit",function(e){e.preventDefault();var n=cn.value.trim(),em=ce.value.trim(),b=parseInt(cb.value.replace(/[^\d]/g,"")||"0",10),m=cm.value.trim();
+  if(n.length<2){fm.textContent="Tell me your name.";return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){fm.textContent="That email will bounce. Check it.";return}
+  if(b<150000){fm.textContent="Posters start at \u20A6150,000. Raise the budget or ask for a print-only job.";return}
+  if(m.length<15){fm.textContent="Give me one more sentence about the event.";return}
+  fm.textContent="Received, "+n.split(" ")[0]+". Budget \u20A6"+b.toLocaleString("en-NG")+" noted. I reply within a week.";this.reset()});
+})();
+</script>
+</body>
+</html>

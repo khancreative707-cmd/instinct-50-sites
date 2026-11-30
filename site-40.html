@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonar Pharma | Biotech research, Boston</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--w:#fff;--r:#d6202f;--k:#1a1a1a;--g:#f3f3f3;--l:#d9d9d9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--w);color:var(--k);font:400 16px/1.6 'Red Hat Display',sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;border-bottom:1px solid var(--l)}
+.lg{font:900 22px 'Red Hat Display';letter-spacing:-.02em}.lg i{color:var(--r);font-style:normal}
+nav{display:flex;gap:26px;font-size:14px;font-weight:500}nav a{color:var(--k);text-decoration:none}nav a:hover{color:var(--r)}
+.mb{display:none;border:1px solid var(--k);background:none;padding:6px 14px;font:500 13px 'Red Hat Display';cursor:pointer}
+.in{padding:44px 4vw 24px;display:grid;grid-template-columns:3fr 2fr;gap:5vw;align-items:end}
+h1{font:900 clamp(34px,5vw,68px)/1 'Red Hat Display';letter-spacing:-.04em}
+h1 em{color:var(--r);font-style:normal}
+.in p{color:#444}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
+.cols div{padding:24px 4vw;border-right:1px solid var(--l)}.cols div:last-child{border-right:0}
+.cols b{font:500 40px 'Red Hat Mono';display:block;color:var(--r)}
+.cols span{font-size:14px;color:#555}
+.ex{padding:40px 4vw}
+h2{font:900 clamp(26px,3.4vw,40px) 'Red Hat Display';letter-spacing:-.03em;margin-bottom:6px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.ctl button{border:1px solid var(--k);background:var(--w);padding:7px 16px;font:500 13px 'Red Hat Mono';cursor:pointer;color:var(--k)}
+.ctl button[aria-pressed=true]{background:var(--k);color:var(--w)}
+.ch{display:grid;grid-template-columns:2fr 1fr;gap:26px;align-items:start}
+.pl{border:1px solid var(--l);padding:16px}
+.pl svg{width:100%;height:auto;display:block}
+.rd{border:1px solid var(--l);padding:16px;background:var(--g);font:400 14px 'Red Hat Mono'}
+.rd b{display:block;font:900 28px 'Red Hat Display';color:var(--r)}
+.rd dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:10px}.rd dt{color:#666}
+.bar{cursor:pointer}.bar:hover{opacity:.8}
+.bar:focus{outline:3px solid var(--k)}
+.ct{padding:30px 4vw 50px;background:var(--g)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin-top:14px}form .w{grid-column:1/3}
+label{font:500 12px 'Red Hat Mono';text-transform:uppercase;display:block;margin-bottom:3px}
+input,select,textarea{width:100%;min-width:0;padding:11px;border:1px solid var(--k);background:#fff;font:400 16px 'Red Hat Display'}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--r);outline-offset:0}
+.bad{border-color:var(--r)!important}
+.er{color:var(--r);font-size:13px;font-weight:500;min-height:16px}
+.go{background:var(--r);color:var(--w);border:0;padding:13px 28px;font:700 15px 'Red Hat Display';cursor:pointer}
+.go:hover{background:var(--k)}
+#ok{display:none;margin-top:14px;border-left:4px solid var(--r);background:#fff;padding:12px 16px;max-width:720px}#ok.show{display:block}
+footer{padding:22px 4vw;font-size:13px;color:#555;border-top:1px solid var(--l)}
+@media(max-width:820px){.mb{display:block}header{position:relative}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:14px 4vw;border-bottom:1px solid var(--l);z-index:5}nav.open{display:flex}
+ .in,.ch{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.cols div{border-right:0;border-bottom:1px solid var(--l)}form{grid-template-columns:1fr}form .w{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><span class="lg">Sonar<i>.</i>Pharma</span><button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#data">Data explorer</a><a href="#contact">Collaborate</a></nav></header>
+<section class="in"><h1>Early data on <em>a new antibiotic class.</em></h1><p>Sonar Pharma is a 60 person biotech at 200 Binney Street, Cambridge, Massachusetts. Our lead compound, SP-214, targets resistant gram-negative infections. Explore the preclinical data below. All values are from our internal studies and are not clinical results.</p></section>
+<section class="cols"><div><b>SP-214</b><span>lead compound, preclinical</span></div><div><b>8</b><span>bacterial strains tested</span></div><div><b>2027</b><span>planned phase 1 start</span></div></section>
+<section class="ex" id="data"><h2>Data explorer</h2><p style="color:#555">Choose a measurement. Select a bar for the number.</p>
+<div class="ctl" id="ct" role="group" aria-label="Measurement"><button aria-pressed="true" data-m="mic">MIC (lower is better)</button><button aria-pressed="false" data-m="kill">Kill at 24 h (%)</button><button aria-pressed="false" data-m="half">Half-life in mouse (h)</button></div>
+<div class="ch"><div class="pl"><svg id="sv" viewBox="0 0 640 300" role="img" aria-label="Bar chart of selected measurement by strain"></svg></div><div class="rd" id="rd" aria-live="polite"></div></div></section>
+<section class="ct" id="contact"><h2>Research collaboration</h2><p style="max-width:540px;color:#444">We work with academic and industry labs. Tell us about your program.</p>
+<form id="cf" novalidate><div><label for="nm">Name</label><input id="nm" autocomplete="name"><div class="er" id="e-nm"></div></div><div><label for="em">Institutional email</label><input id="em" type="email" autocomplete="email"><div class="er" id="e-em"></div></div><div><label for="og">Organization</label><input id="og" autocomplete="organization"><div class="er" id="e-og"></div></div><div><label for="ty">Interest</label><select id="ty"><option value="">Choose</option><option>Joint preclinical study</option><option>Compound licensing</option><option>Clinical site partnership</option></select><div class="er" id="e-ty"></div></div><div class="w"><label for="ms">Message</label><textarea id="ms" rows="4"></textarea><div class="er" id="e-ms"></div></div><div class="w"><button class="go" type="submit">Send</button></div></form><div id="ok" role="status" tabindex="-1"></div></section>
+<footer>Sonar Pharma Inc., 200 Binney Street, Cambridge, MA 02142 | partners@sonarpharma.example. Preclinical data only. SP-214 is not approved for any use.</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var S=["E. coli","K. pneumoniae","P. aeruginosa","A. baumannii","E. cloacae","S. maltophilia","C. freundii","S. marcescens"];
+var D={mic:{u:"ug/mL",v:[0.5,1,2,4,1,2,0.5,1],t:"Minimum inhibitory concentration"},kill:{u:"%",v:[99.9,99.5,98,96,99.2,97.5,99.8,99],t:"Kill after 24 hours at 4x MIC"},half:{u:"h",v:[3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.2],t:"Plasma half-life in mouse, single dose"}};
+var m="mic",sel=0;
+function r(){var d=D[m],mx=Math.max.apply(null,d.v)*(m==="kill"?1:1.2),bw=56,s="";
+ for(var i=0;i<=4;i++){var y=20+240-240*i/4;s+="<line x1='50' x2='630' y1='"+y+"' y2='"+y+"' stroke='#d9d9d9'/><text x='44' y='"+(y+4)+"' text-anchor='end' font-family='Red Hat Mono' font-size='11' fill='#666'>"+(mx*i/4).toFixed(m==="kill"?0:1)+"</text>"}
+ d.v.forEach(function(v,k){var h=240*v/mx,x=60+k*72;s+="<rect class='bar' tabindex='0' role='button' aria-label='"+S[k]+" "+v+" "+d.u+"' x='"+x+"' y='"+(260-h)+"' width='"+bw+"' height='"+h+"' fill='"+(k===sel?"#d6202f":"#1a1a1a")+"' data-k='"+k+"'/><text x='"+(x+bw/2)+"' y='284' text-anchor='middle' font-family='Red Hat Mono' font-size='10' fill='#333'>"+S[k].split(" ")[0].slice(0,6)+"</text>"});
+ $("sv").innerHTML=s;[].forEach.call($("sv").querySelectorAll(".bar"),function(b){var go=function(){sel=+b.dataset.k;r()};b.onclick=go;b.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+ $("rd").innerHTML="<span>"+d.t+"</span><b></b><dl><dt>Strain</dt><dd></dd><dt>Unit</dt><dd>"+d.u+"</dd><dt>n</dt><dd>6 replicates</dd></dl>";$("rd").querySelector("b").textContent=d.v[sel]+" "+d.u;$("rd").querySelector("dd").textContent=S[sel]}
+var bs=[].slice.call($("ct").children);bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.setAttribute("aria-pressed",x===b)});m=b.dataset.m;r()}});r();
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+$("cf").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,x){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":x;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Enter your name.");c("em",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("em").value),"Enter a valid email.");c("og",$("og").value.trim().length>1,"Enter your organization.");c("ty",!!$("ty").value,"Choose an interest.");c("ms",$("ms").value.trim().length>=30,"Write at least 30 characters.");
+if(bad){document.querySelector("#cf .bad").focus();return}
+var o=$("ok");o.textContent="Thank you, "+$("nm").value.trim().split(" ")[0]+". Our partnerships team will reply to "+$("em").value+" within five working days.";o.classList.add("show");o.focus();this.reset()});
+})();
+</script>
+</body>
+</html>

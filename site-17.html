@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moth &amp; Marrow | Natural wine and small plates, Copenhagen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1a19;--wine:#8e2a3a;--bone:#ece4d4;--dim:#9b9486}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--bone);font:300 17px/1.65 'Hanken Grotesk',sans-serif}
+.rail{position:fixed;left:0;top:0;bottom:0;width:64px;border-right:1px solid #35322f;display:flex;align-items:center;justify-content:center;z-index:10;background:var(--bg)}
+.rail span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 12px 'Hanken Grotesk';letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.mbtn{display:none}
+.col{max-width:640px;margin:0 0 0 max(104px,12vw);padding:0 24px}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:70px}
+h1{font:400 clamp(54px,9vw,120px)/.95 Gloock,serif;letter-spacing:-.02em}
+h1 em{color:var(--wine);font-style:normal}
+.hero p{margin-top:26px;color:var(--dim);max-width:420px}
+.hero .meta{margin-top:30px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone)}
+h2{font:400 36px Gloock,serif;margin:70px 0 6px}
+.lab{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--wine);font-weight:600}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:20px 0;border-bottom:1px solid #35322f}
+.it b{font:400 22px Gloock,serif;font-weight:400}
+.it span.pr{font-weight:600}
+.it p{grid-column:1/3;color:var(--dim);font-size:15px}
+.find{margin:26px 0;padding:26px;border:1px solid var(--wine)}
+.find h3{font:400 24px Gloock,serif;margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.opts button{background:none;color:var(--bone);border:1px solid #5c5750;padding:7px 16px;font:400 14px 'Hanken Grotesk';cursor:pointer;border-radius:99px}
+.opts button:hover{border-color:var(--bone)}
+.opts button[aria-pressed=true]{background:var(--wine);border-color:var(--wine)}
+.res{min-height:110px;border-top:1px solid #35322f;padding-top:16px}
+.res b{font:400 22px Gloock,serif;font-weight:400;display:block}
+.res small{color:var(--dim)}
+form{display:grid;gap:14px;margin-top:18px}
+form .r{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:3px}
+input,select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid #5c5750;color:var(--bone);font:300 18px 'Hanken Grotesk';padding:8px 0;border-radius:0}
+select option{background:var(--bg)}
+input:focus,select:focus{outline:0;border-bottom-color:var(--bone)}
+input.bad,select.bad{border-bottom-color:#e0707f}
+.er{font-size:12px;color:#e0707f;min-height:16px}
+.go{justify-self:start;background:var(--bone);color:var(--bg);border:0;padding:13px 30px;font:600 13px 'Hanken Grotesk';letter-spacing:.2em;text-transform:uppercase;cursor:pointer;margin-top:6px}
+.go:hover{background:var(--wine);color:var(--bone)}
+#ok{display:none;margin-top:18px;border-left:3px solid var(--wine);padding:6px 16px}
+#ok.show{display:block}
+footer{margin-top:90px;padding:30px 0 50px;border-top:1px solid #35322f;color:var(--dim);font-size:14px}
+@media(max-width:700px){
+ .rail{width:100%;height:52px;bottom:auto;border-right:0;border-bottom:1px solid #35322f;justify-content:space-between;padding:0 18px}
+ .rail span{writing-mode:horizontal-tb;transform:none}
+ .mbtn{display:block;background:none;border:1px solid #5c5750;color:var(--bone);padding:5px 12px;font:400 12px 'Hanken Grotesk';cursor:pointer}
+ .mnav{display:none;position:fixed;top:52px;left:0;right:0;background:var(--bg);border-bottom:1px solid #35322f;z-index:9;padding:10px 18px 18px;flex-direction:column;gap:12px}
+ .mnav.open{display:flex}
+ .mnav a{color:var(--bone);text-decoration:none;font-size:18px;font-family:Gloock,serif}
+ .col{margin:0;padding:0 20px}
+ .hero{padding-top:90px;min-height:88vh}
+ form .r{grid-template-columns:1fr}
+}
+@media(min-width:701px){.mnav{position:fixed;right:28px;top:22px;display:flex;gap:26px;z-index:10}.mnav a{color:var(--bone);text-decoration:none;font-size:13px;letter-spacing:.2em;text-transform:uppercase}.mnav a:hover{color:var(--wine)}}
+</style>
+</head>
+<body>
+<div class="rail"><span>Moth &amp; Marrow</span><button class="mbtn" id="mb" aria-expanded="false" aria-controls="mn">Menu</button></div>
+<nav class="mnav" id="mn"><a href="#menu">Menu</a><a href="#pair">Pairing</a><a href="#book">Book</a></nav>
+<div class="col">
+<section class="hero"><h1>Wine,<br>left <em>alone.</em></h1><p>A small room on Jægersborggade in Nørrebro. Thirty natural wines by the glass, and a short menu cooked over one fire.</p><div class="meta">Wed to Sat, from 5 pm | 28 seats</div></section>
+<section id="menu"><div class="lab">Tonight</div><h2>Small plates</h2>
+<div class="it"><b>Bread and cultured butter</b><span class="pr">65 kr</span><p>Rye from the bakery next door, butter churned on Tuesdays.</p></div>
+<div class="it"><b>Grilled leeks, hazelnut, brown butter</b><span class="pr">110 kr</span><p>Leeks from Lammefjord, charred hard and rested.</p></div>
+<div class="it"><b>Cured mackerel, apple, dill oil</b><span class="pr">130 kr</span><p>Salted for a day, served cold.</p></div>
+<div class="it"><b>Celeriac baked in hay</b><span class="pr">145 kr</span><p>Four hours in embers, with smoked cream and rye crumb.</p></div>
+<div class="it"><b>Duck heart skewer, plum</b><span class="pr">150 kr</span><p>Danish duck, pickled plum, black garlic.</p></div>
+<div class="it"><b>Burnt cheesecake, rhubarb</b><span class="pr">95 kr</span><p>Made with cream from Himmelev.</p></div></section>
+<section id="pair"><div class="lab">Pairing finder</div><h2>What should I pour?</h2>
+<div class="find"><h3>Pick a plate and a mood</h3>
+<div class="lab" style="color:var(--dim)">Plate</div><div class="opts" id="o1"><button aria-pressed="true" data-v="0">Leeks</button><button aria-pressed="false" data-v="1">Mackerel</button><button aria-pressed="false" data-v="2">Celeriac</button><button aria-pressed="false" data-v="3">Duck heart</button></div>
+<div class="lab" style="color:var(--dim)">Mood</div><div class="opts" id="o2"><button aria-pressed="true" data-v="0">Light and bright</button><button aria-pressed="false" data-v="1">Deep and savoury</button></div>
+<div class="res" id="res" aria-live="polite"></div></div></section>
+<section id="book"><div class="lab">Reservations</div><h2>Book a table</h2><p style="color:var(--dim)">Tables of up to six. We hold a booking for 15 minutes.</p>
+<form id="bf" novalidate>
+<div class="r"><div><label for="nm">Name</label><input id="nm" autocomplete="name"><div class="er" id="e-nm"></div></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email"><div class="er" id="e-em"></div></div></div>
+<div class="r"><div><label for="dt">Date</label><input id="dt" type="date"><div class="er" id="e-dt"></div></div><div><label for="tm">Time</label><select id="tm"><option value="">Choose</option><option>17:30</option><option>18:00</option><option>19:00</option><option>20:30</option></select><div class="er" id="e-tm"></div></div></div>
+<div><label for="gs">Guests</label><select id="gs"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><div class="er" id="e-gs"></div></div>
+<button class="go" type="submit">Request table</button></form><div id="ok" role="status" tabindex="-1"></div></section>
+<footer>Moth &amp; Marrow, Jægersborggade 41, 2200 København N<br>+45 31 55 01 77 | hej@mothmarrow.example</footer></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var P=[[["Jura Savagnin, Domaine des Ronces","Sharp and nutty. It cuts the brown butter and picks up the hazelnut."],["Etna Carricante, Frank Cornelissen style","Salt and stone fruit. Lifts the char without hiding the leek."]],
+[["Mosel Riesling, kabinett, dry","Lime and slate. Cleans the oil, brings out the apple."],["Skin-contact Pinot Gris, Alsace","Amber and herbal. Holds up to the cure and the dill."]],
+[["Beaujolais, Gamay, carbonic","Cherry and pepper. Plays with the smoke."],["Savoie Mondeuse, aged","Dark fruit and iron. Matches the hay and the embers."]],
+[["Loire Cabernet Franc, light","Raspberry and leaf. Soft enough for the heart, bright enough for the plum."],["Northern Rhone Syrah, natural","Olive and blood orange. Meets the black garlic head on."]]];
+var a=0,b=0;
+function show(){var r=P[a][b];$("res").innerHTML="<small>Pour</small><b></b><p></p>";$("res").querySelector("b").textContent=r[0];$("res").querySelector("p").textContent=r[1]}
+function wire(id,set){var bs=[].slice.call($(id).children);bs.forEach(function(x){x.onclick=function(){bs.forEach(function(y){y.setAttribute("aria-pressed",y===x)});set(+x.dataset.v);show()}})}
+wire("o1",function(v){a=v});wire("o2",function(v){b=v});show();
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("mn").classList.toggle("open"))};
+[].forEach.call($("mn").children,function(l){l.onclick=function(){$("mn").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+var t=new Date();t.setDate(t.getDate()+1);$("dt").min=t.toISOString().slice(0,10);
+$("bf").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,m){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":m;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Your name, please.");c("em",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("em").value),"A valid email, please.");
+var d=$("dt").value?new Date($("dt").value):null;c("dt",!!d&&d>=new Date(new Date().toDateString())&&[3,4,5,6].indexOf(d.getDay())>-1,"Pick a Wednesday to Saturday in the future.");
+c("tm",!!$("tm").value,"Choose a time.");c("gs",!!$("gs").value,"How many guests?");
+if(bad){document.querySelector("#bf .bad").focus();return}
+var o=$("ok");o.textContent="Thank you, "+$("nm").value.trim().split(" ")[0]+". A table for "+$("gs").value+" on "+$("dt").value+" at "+$("tm").value+" is requested. We will confirm by email.";o.classList.add("show");o.focus();this.reset()});
+})();
+</script>
+</body>
+</html>

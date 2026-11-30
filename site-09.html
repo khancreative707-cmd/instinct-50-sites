@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Aurelia | Lake Como</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0d0b;--br:#b8935a;--iv:#efe8d8;--mu:#8d8571}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{font-family:Jost,sans-serif;font-weight:300;background:var(--bg);color:var(--iv);font-size:17px;line-height:1.65}
+a{color:inherit}
+.hd{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px 4vw;z-index:30;mix-blend-mode:normal;background:linear-gradient(var(--bg),transparent)}
+.hd .lg{font:400 22px 'Bodoni Moda';letter-spacing:.28em;text-transform:uppercase;text-decoration:none}
+.hd nav{display:flex;gap:34px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.hd nav a{text-decoration:none;color:var(--mu);transition:color .3s}
+.hd nav a:hover,.hd nav a.on{color:var(--br)}
+.mb{display:none;background:none;border:1px solid var(--br);color:var(--br);font:400 12px Jost;letter-spacing:.24em;padding:8px 14px;cursor:pointer;text-transform:uppercase}
+.ch{min-height:100vh;position:relative;display:grid;align-items:center;padding:120px 4vw 80px;scroll-snap-align:start;overflow:hidden;border-bottom:1px solid rgba(184,147,90,.25)}
+.num{position:absolute;right:3vw;bottom:-4vw;font:400 clamp(160px,30vw,460px)/1 'Bodoni Moda';color:transparent;-webkit-text-stroke:1px rgba(184,147,90,.25);pointer-events:none;user-select:none}
+.in{position:relative;z-index:2;max-width:560px}
+.k{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--br);display:block;margin-bottom:24px}
+h1,h2{font:400 clamp(44px,7vw,108px)/.98 'Bodoni Moda';letter-spacing:-.01em}
+h1 em,h2 em{color:var(--br);font-style:italic}
+.in p{margin-top:26px;color:#cfc7b4}
+.btn{display:inline-block;margin-top:34px;border:1px solid var(--br);color:var(--br);padding:15px 36px;text-decoration:none;font-size:12px;letter-spacing:.26em;text-transform:uppercase;background:transparent;cursor:pointer;font-family:Jost;transition:background .3s,color .3s}
+.btn:hover{background:var(--br);color:var(--bg)}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.rooms .rt{display:flex;gap:0;margin:34px 0 24px;border-bottom:1px solid rgba(184,147,90,.4)}
+.rt button{background:none;border:0;color:var(--mu);font:400 12px Jost;letter-spacing:.22em;text-transform:uppercase;padding:12px 18px 12px 0;margin-right:18px;cursor:pointer;position:relative}
+.rt button[aria-selected=true]{color:var(--br)}
+.rt button[aria-selected=true]::after{content:"";position:absolute;left:0;right:18px;bottom:-1px;height:1px;background:var(--br)}
+.rd h3{font:400 38px/1.1 'Bodoni Moda'}
+.rd ul{list-style:none;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:15px;color:#cfc7b4}
+.rd ul li::before{content:"\2014\00a0";color:var(--br)}
+.rd .pr{margin-top:20px;font:400 28px 'Bodoni Moda';color:var(--br)}
+.rd .pr small{font:300 13px Jost;color:var(--mu);letter-spacing:.1em}
+.menu{display:grid;grid-template-columns:1fr;gap:0;margin-top:30px}
+.menu div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(239,232,216,.15)}
+.menu div span:first-child{font:400 20px 'Bodoni Moda'}
+.menu small{display:block;font-size:13px;color:var(--mu)}
+.stay{grid-template-columns:1fr 1fr;gap:6vw}
+.stay form{background:rgba(14,13,11,.7);border:1px solid var(--br);padding:34px;position:relative;z-index:2;backdrop-filter:none}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stay label{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--br);margin-bottom:6px}
+.stay input,.stay select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--mu);color:var(--iv);font:300 18px Jost;padding:8px 0;margin-bottom:20px;border-radius:0;color-scheme:dark}
+.stay select option{background:var(--bg)}
+.stay input:focus,.stay select:focus{outline:none;border-color:var(--br)}
+.quote{border-top:1px solid var(--br);padding-top:16px;min-height:130px}
+.quote div{display:flex;justify-content:space-between;padding:3px 0;color:#cfc7b4}
+.quote .t{font:400 30px 'Bodoni Moda';color:var(--br);padding-top:10px;margin-top:6px;border-top:1px solid rgba(184,147,90,.4)}
+.msg{min-height:26px;margin-top:6px;color:var(--br)}
+.msg.e{color:#e08a6a}
+footer{padding:44px 4vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mu);letter-spacing:.08em}
+@media(max-width:900px){
+ html{scroll-snap-type:none}
+ .hd{padding:18px 20px}
+ .hd nav{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px;gap:16px;border-bottom:1px solid var(--br)}
+ .hd nav.open{display:flex}
+ .mb{display:block}
+ .ch{padding:110px 20px 70px}
+ .stay{grid-template-columns:1fr}
+ .stay form{padding:22px}
+ .rd ul{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="hd"><a class="lg" href="#arrival">Aurelia</a><button class="mb" id="mb" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#arrival">Arrival</a><a href="#rooms">Rooms</a><a href="#table">Table</a><a href="#stay">Stay</a></nav></div>
+<main>
+<section class="ch" id="arrival">
+ <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0d0b"/><stop offset="1" stop-color="#2a2218"/></linearGradient><linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2f20"/><stop offset="1" stop-color="#0e0d0b"/></linearGradient></defs><rect width="1600" height="900" fill="url(#sk)"/><circle cx="1180" cy="270" r="70" fill="#b8935a" opacity=".85"/><path d="M0 560 L220 380 L380 500 L620 300 L860 520 L1100 400 L1340 540 L1600 360 V620 H0Z" fill="#17130e"/><path d="M0 620 L300 520 L560 600 L900 500 L1250 610 L1600 520 V900 H0Z" fill="url(#lk)"/><g stroke="#b8935a" stroke-opacity=".35" stroke-width="2"><path d="M1090 640 H1270"/><path d="M1110 670 H1250"/><path d="M1130 700 H1230"/></g></svg>
+ <div class="in"><span class="k">Cernobbio, Lake Como. Since 1887</span><h1>A lake that <em>keeps</em> its voice down.</h1><p>Fifty-two rooms in a villa built for a silk merchant, restored over three winters. Terraced gardens, a boathouse, a kitchen that cooks what the lake gave up that morning.</p><a class="btn" href="#stay">Check dates</a></div>
+ <span class="num">I</span>
+</section>
+<section class="ch rooms" id="rooms">
+ <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="900" fill="#14110d"/><g fill="none" stroke="#b8935a" stroke-opacity=".3" stroke-width="2"><rect x="880" y="160" width="540" height="620"/><path d="M880 480 H1420 M1150 160 V780"/><circle cx="1015" cy="320" r="70"/><rect x="960" y="560" width="150" height="150"/><path d="M1220 260 q60 -60 120 0"/></g></svg>
+ <div class="in" style="max-width:640px"><span class="k">II / Rooms</span><h2>Sleep above <em>the water.</em></h2><div class="rt" id="rt" role="tablist"></div><div class="rd" id="rd"></div><a class="btn" href="#stay">Book this room</a></div>
+ <span class="num">II</span>
+</section>
+<section class="ch" id="table">
+ <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="900" fill="#100e0a"/><g fill="none" stroke="#b8935a" stroke-opacity=".28" stroke-width="2"><circle cx="1150" cy="450" r="260"/><circle cx="1150" cy="450" r="190"/><circle cx="1150" cy="450" r="12" fill="#b8935a"/></g></svg>
+ <div class="in" style="max-width:640px"><span class="k">III / Table. Dinner 19:30 to 22:00</span><h2>Menu <em>del lago.</em></h2><div class="menu" id="menu"></div><p style="font-size:14px;color:var(--mu)">Five courses, 135 euro. Wine pairing 70 euro. Closed Mondays in winter.</p></div>
+ <span class="num">III</span>
+</section>
+<section class="ch stay" id="stay">
+ <div class="in"><span class="k">IV / Stay</span><h2>Choose your <em>nights.</em></h2><p>Rates include breakfast on the terrace, boathouse access and the 17:00 aperitivo. City tax of 5 euro per guest per night is added.</p></div>
+ <form id="sf" novalidate>
+  <div class="fr"><div><label for="ci">Arrival</label><input type="date" id="ci" min="2026-12-01"></div><div><label for="co">Departure</label><input type="date" id="co" min="2026-12-02"></div></div>
+  <div class="fr"><div><label for="rm">Room</label><select id="rm"></select></div><div><label for="gs">Guests</label><select id="gs"><option>1</option><option selected>2</option><option>3</option></select></div></div>
+  <div class="quote" id="qt"></div>
+  <div class="fr"><div><label for="nm">Name</label><input id="nm" autocomplete="name"></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div></div>
+  <button class="btn" type="submit" style="margin-top:6px">Request this stay</button>
+  <div class="msg" id="msg" role="status"></div>
+ </form>
+ <span class="num">IV</span>
+</section>
+</main>
+<footer><span>Hotel Aurelia, Via Regina 41, 22012 Cernobbio CO, Italy</span><span>+39 031 512 009. stay@aurelia-como.example</span></footer>
+<script>
+(function(){
+ var R=[["Giardino",420,"Garden room","28 m2, terrace over the lower garden, bath and rain shower, early morning sun.",["King bed","Marble bath","Private terrace","Espresso machine"]],["Lago",590,"Lake room","36 m2, balcony over the water, freestanding tub, the best light at dusk.",["King bed","Freestanding tub","Lake balcony","Honesty bar"]],["Boathouse",880,"Boathouse suite","64 m2 across two floors, private dock, wood stove, a mahogany launch on request.",["Two bedrooms","Private dock","Wood stove","Launch at 10:00"]]];
+ var rt=document.getElementById("rt"),rd=document.getElementById("rd"),rm=document.getElementById("rm"),cur=0;
+ function eur(n){return "\u20AC"+n.toLocaleString("en-IE")}
+ function draw(){[].forEach.call(rt.children,function(b,i){b.setAttribute("aria-selected",i===cur)});var r=R[cur];rd.innerHTML="<h3>"+r[2]+"</h3><p style='margin-top:10px;color:#cfc7b4'>"+r[3]+"</p><ul>"+r[4].map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul><div class='pr'>"+eur(r[1])+" <small>PER NIGHT, 2 GUESTS</small></div>"}
+ R.forEach(function(r,i){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.textContent=r[0];b.onclick=function(){cur=i;draw()};rt.appendChild(b);var o=document.createElement("option");o.value=i;o.textContent=r[2]+" ("+eur(r[1])+")";rm.appendChild(o)});
+ draw();
+ var M=[["Lavarello","Whitefish from Dongo, brown butter, lemon thyme"],["Risotto al Pesce Persico","Perch, saffron from Cernobbio's terraces"],["Missoltino","Dried shad, polenta taragna, pickled radicchio"],["Agnello","Valtellina lamb, wild garlic, black olive"],["Torta Aurelia","Almond, Amaretto, burnt honey ice cream"]];
+ var mn=document.getElementById("menu");M.forEach(function(m,i){var d=document.createElement("div");d.innerHTML="<span>"+(i+1)+". "+m[0]+"<small>"+m[1]+"</small></span><span style='color:var(--br)'>"+["Antipasto","Primo","Secondo","Secondo","Dolce"][i]+"</span>";mn.appendChild(d)});
+ var ci=document.getElementById("ci"),co=document.getElementById("co"),gs=document.getElementById("gs"),qt=document.getElementById("qt"),msg=document.getElementById("msg");
+ function nights(){if(!ci.value||!co.value)return 0;return Math.round((new Date(co.value)-new Date(ci.value))/864e5)}
+ function season(d){var m=new Date(d).getMonth();return (m>=5&&m<=8)?1.35:(m===11||m===0)?1.1:1}
+ function quote(){var n=nights();if(!ci.value||!co.value){qt.innerHTML="<div style='color:var(--mu)'>Pick your dates to see the rate.</div>";return null}
+  if(n<=0){qt.innerHTML="<div style='color:#e08a6a'>Departure must be after arrival.</div>";return null}
+  var r=R[+rm.value],g=+gs.value,sf=season(ci.value),rate=Math.round(r[1]*sf),ex=g>2?60*(g-2):0,room=(rate+ex)*n,tax=5*g*n;
+  qt.innerHTML="<div><span>"+r[2]+", "+n+" night"+(n>1?"s":"")+"</span><span>"+eur(rate*n)+"</span></div>"+(sf>1?"<div><span style='color:var(--mu)'>Season rate x"+sf+" applied</span><span></span></div>":"")+(ex?"<div><span>Extra guest</span><span>"+eur(ex*n)+"</span></div>":"")+"<div><span>City tax</span><span>"+eur(tax)+"</span></div><div class='t'><span>Total</span><span>"+eur(room+tax)+"</span></div>";return {n:n,total:room+tax}}
+ ["change","input"].forEach(function(ev){document.getElementById("sf").addEventListener(ev,function(e){if(e.target===ci&&ci.value){var d=new Date(ci.value);d.setDate(d.getDate()+1);co.min=d.toISOString().slice(0,10)}quote()})});quote();
+ document.getElementById("sf").addEventListener("submit",function(e){e.preventDefault();msg.className="msg e";var q=quote(),nm=document.getElementById("nm").value.trim(),em=document.getElementById("em").value.trim();
+  if(!q){msg.textContent="Choose valid dates first.";return}
+  if(nm.length<2){msg.textContent="Please add your name.";return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){msg.textContent="Please add a valid email.";return}
+  msg.className="msg";msg.textContent="Thank you, "+nm.split(" ")[0]+". We hold "+R[+rm.value][2]+" for "+q.n+" nights ("+eur(q.total)+") and will write to "+em+" within the day.";this.reset();quote()});
+ var nav=document.getElementById("nav"),mb=document.getElementById("mb");mb.onclick=function(){mb.setAttribute("aria-expanded",nav.classList.toggle("open"))};
+ var ls=[].slice.call(nav.querySelectorAll("a"));ls.forEach(function(a){a.onclick=function(){nav.classList.remove("open")}});
+ var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ls.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})})},{threshold:.5});
+ [].forEach.call(document.querySelectorAll(".ch"),function(s){ob.observe(s)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plate No. 9 | Letterpress printers, Bristol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--p:#efe4c8;--o:#c88a1e;--k:#161310}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--o);color:var(--k);font:400 17px/1.5 'Old Standard TT',serif;padding:24px 4vw 40px}
+.bill{max-width:760px;margin:0 auto 26px;background:var(--p);border:6px double var(--k);padding:34px 5vw;text-align:center;position:relative}
+.bill.b{background:var(--k);color:var(--p);border-color:var(--p)}
+h1{font:400 clamp(46px,9vw,100px)/.95 'Abril Fatface',serif;text-transform:uppercase}
+h2{font:400 clamp(30px,5vw,52px)/1 'Abril Fatface',serif;text-transform:uppercase;margin-bottom:10px}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:12px 0;font-size:13px;letter-spacing:.3em;text-transform:uppercase;font-weight:700}
+.rule::before,.rule::after{content:"";flex:1;border-top:3px double currentColor}
+em{font-style:italic}
+nav{display:flex;justify-content:center;gap:24px;margin-top:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}nav a:hover{border-color:currentColor}
+.mb{display:none;background:var(--k);color:var(--p);border:0;padding:8px 18px;font:700 13px 'Old Standard TT';letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin:12px auto 0}
+.prev{background:#fff9e8;border:3px solid var(--k);padding:26px 14px;margin:16px 0;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden}
+.prev .l1{font-size:15px;letter-spacing:.3em;text-transform:uppercase;font-weight:700}
+.prev .l2{line-height:1;overflow-wrap:anywhere}
+.prev .l3{font-style:italic}
+form{display:grid;gap:12px;text-align:left}
+label{font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:3px}
+input,select{width:100%;min-width:0;padding:10px;border:2px solid var(--k);background:var(--p);font:400 17px 'Old Standard TT';color:var(--k)}
+input:focus,select:focus{outline:3px solid var(--o)}
+.bad{border-color:#b00!important}
+.er{color:#a00;font-size:13px;font-weight:700;min-height:16px}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.opt button{border:2px solid var(--k);background:var(--p);padding:6px 12px;font:700 13px 'Old Standard TT';cursor:pointer;text-transform:uppercase;letter-spacing:.08em;color:var(--k)}
+.opt button[aria-pressed=true]{background:var(--k);color:var(--p)}
+.go{background:var(--k);color:var(--p);border:0;padding:13px 30px;font:400 20px 'Abril Fatface';text-transform:uppercase;cursor:pointer;justify-self:start}
+.go:hover{background:#3a332a}
+.price{font:400 28px 'Abril Fatface';margin-top:6px}
+#ok{display:none;margin-top:14px;border:3px double var(--k);padding:12px;font-weight:700;text-align:left}#ok.show{display:block}
+table{width:100%;border-collapse:collapse;text-align:left;margin-top:8px}
+td{padding:7px 0;border-bottom:1px dotted var(--p)}td:last-child{text-align:right;font-weight:700}
+@media(max-width:560px){.mb{display:block}nav{display:none;flex-direction:column;gap:10px}nav.open{display:flex}.bill{padding:26px 16px}}
+</style>
+</head>
+<body>
+<section class="bill"><div class="rule">Established 1962</div><h1>Plate No. 9</h1><div class="rule">Letterpress printers</div><p><em>Cards, invitations and posters, set in metal type and printed one at a time at 14 Redcliff Hill, Bristol.</em></p>
+<button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#set">Set your card</a><a href="#prices">Prices</a></nav></section>
+<section class="bill b" id="prices"><h2>Prices</h2><div class="rule">Per run of 50</div><table><tr><td>Business card, one colour</td><td>GBP 85</td></tr><tr><td>Wedding invitation, A6</td><td>GBP 140</td></tr><tr><td>Poster, A3, two colours</td><td>GBP 210</td></tr></table><p style="margin-top:12px"><em>Second colour adds GBP 40. Allow ten working days.</em></p></section>
+<section class="bill" id="set"><h2>Set your card</h2><div class="rule">Live proof</div>
+<div class="prev" id="pv" aria-live="polite"><div class="l1" id="p1"></div><div class="l2" id="p2"></div><div class="l3" id="p3"></div></div>
+<form id="of" novalidate>
+<div><label for="a">Name or business</label><input id="a" maxlength="28" value="Harbour Bakery"><div class="er" id="e-a"></div></div>
+<div><label for="b">Main line</label><input id="b" maxlength="34" value="Bread at dawn"><div class="er" id="e-b"></div></div>
+<div><label for="c">Small line</label><input id="c" maxlength="40" value="Cumberland Road, Bristol BS1"><div class="er" id="e-c"></div></div>
+<div><label>Type style</label><div class="opt" id="st"><button type="button" aria-pressed="true" data-f="'Abril Fatface',serif">Fat face</button><button type="button" aria-pressed="false" data-f="'Old Standard TT',serif">Old standard</button></div></div>
+<div><label>Ink</label><div class="opt" id="ik"><button type="button" aria-pressed="true" data-c="#161310">Black</button><button type="button" aria-pressed="false" data-c="#9b1b1b">Red</button><button type="button" aria-pressed="false" data-c="#14407a">Blue</button></div></div>
+<div><label for="q">Run</label><select id="q"><option value="50">50 cards</option><option value="100">100 cards</option><option value="250">250 cards</option></select></div>
+<div class="price" id="pr"></div>
+<div><label for="em">Email for the proof</label><input id="em" type="email" autocomplete="email"><div class="er" id="e-em"></div></div>
+<button class="go" type="submit">Order</button></form><div id="ok" role="status" tabindex="-1"></div></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var f="'Abril Fatface',serif",ink="#161310",P={50:85,100:150,250:320};
+function r(){$("p1").textContent=$("a").value||" ";$("p2").textContent=$("b").value||" ";$("p3").textContent=$("c").value||" ";
+ $("pv").style.color=ink;$("p2").style.fontFamily=f;$("p2").style.fontSize=Math.max(24,Math.min(54,360/Math.max(8,$("b").value.length)*1.4))+"px";$("p2").style.textTransform=f.indexOf("Abril")>-1?"uppercase":"none";
+ var pc=P[$("q").value]+(ink!=="#161310"?0:0);$("pr").textContent="GBP "+pc}
+["a","b","c"].forEach(function(i){$(i).oninput=r});$("q").onchange=r;
+function g(id,fn){var bs=[].slice.call($(id).children);bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.setAttribute("aria-pressed",x===b)});fn(b);r()}})}
+g("st",function(b){f=b.dataset.f});g("ik",function(b){ink=b.dataset.c});r();
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+$("of").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,m){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":m;if(!ok)bad=true}
+c("a",$("a").value.trim().length>1,"Enter a name.");c("b",$("b").value.trim().length>1,"Enter a main line.");c("c",$("c").value.trim().length>1,"Enter a small line.");c("em",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("em").value),"Enter a valid email.");
+if(bad){document.querySelector("#of .bad").focus();return}
+var o=$("ok");o.textContent="Order taken: "+$("q").value+" cards for "+$("a").value.trim()+", "+$("pr").textContent+". A photographed proof goes to "+$("em").value+" within three working days.";o.classList.add("show");o.focus()});
+})();
+</script>
+</body>
+</html>

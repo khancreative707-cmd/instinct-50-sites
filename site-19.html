@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grain &amp; Co | Brand strategy, London</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,800;1,9..144,400&family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#f6efe0;--k:#111;--o:#ff5b14}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--c);color:var(--k);font:400 17px/1.55 'Instrument Sans',sans-serif}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:18px 4vw;border-bottom:3px solid var(--k)}
+.lg{font:800 28px Fraunces,serif;text-decoration:none;color:var(--k);letter-spacing:-.03em}
+.lg i{color:var(--o);font-style:normal}
+nav{display:flex;gap:28px;font-weight:500;font-size:15px}
+nav a{color:var(--k);text-decoration:none;border-bottom:2px solid transparent}nav a:hover{border-color:var(--o)}
+.mb{display:none;background:var(--k);color:var(--c);border:0;padding:7px 16px;font:500 14px 'Instrument Sans';cursor:pointer}
+.spread{display:grid;grid-template-columns:5fr 7fr;border-bottom:3px solid var(--k)}
+.spread.rev{grid-template-columns:7fr 5fr}
+.spread>div{padding:44px 4vw}
+.side{border-right:3px solid var(--k);background:var(--o);color:var(--k)}
+.spread.rev .side{border-right:0;border-left:3px solid var(--k);order:2;background:var(--k);color:var(--c)}
+h1{font:800 clamp(52px,8.4vw,130px)/.88 Fraunces,serif;letter-spacing:-.04em}
+h1 i{font-weight:400}
+.side p{font-size:19px;max-width:360px;margin-top:20px;font-weight:500}
+.kick{font:700 12px 'Instrument Sans';letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;display:block}
+h2{font:800 clamp(34px,4.4vw,62px)/.95 Fraunces,serif;letter-spacing:-.03em;margin-bottom:18px}
+.cs{border-top:3px solid var(--k)}
+.cs:first-of-type{border-top:0}
+.cs button{width:100%;display:grid;grid-template-columns:50px 1fr auto;gap:12px;align-items:baseline;text-align:left;background:none;border:0;padding:20px 0;font:inherit;color:inherit;cursor:pointer}
+.cs button b{font:800 26px Fraunces,serif;letter-spacing:-.02em}
+.cs button small{font-size:13px;color:#555}
+.cs .pl{font:800 30px Fraunces;transition:transform .2s}
+.cs button[aria-expanded=true] .pl{transform:rotate(45deg);color:var(--o)}
+.cs .bd{display:none;padding:0 0 24px 62px}
+.cs .bd.open{display:block}
+.cs .bd .n{display:flex;gap:30px;margin-top:14px}
+.cs .bd .n div b{font:800 40px Fraunces;color:var(--o);display:block;line-height:1}
+.cs .bd .n span{font-size:13px}
+.side.ink2 h2{color:var(--c)}
+.team div{display:grid;grid-template-columns:140px 1fr;gap:6px 20px;padding:12px 0;border-bottom:1px solid #555}
+.team b{font:400 20px Fraunces;font-style:italic}
+form{display:grid;gap:14px;margin-top:6px}
+label{font:700 12px 'Instrument Sans';letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:3px}
+input,textarea,select{width:100%;min-width:0;background:transparent;border:0;border-bottom:3px solid var(--k);padding:8px 0;font:400 19px 'Instrument Sans';color:var(--k);border-radius:0}
+input:focus,textarea:focus,select:focus{outline:0;border-bottom-color:var(--o)}
+input.bad,textarea.bad,select.bad{border-bottom-color:#c4160a;background:#ffe3d6}
+.er{font-size:13px;color:#a30f05;min-height:17px;font-weight:500}
+.go{justify-self:start;background:var(--k);color:var(--c);border:0;padding:14px 32px;font:700 14px 'Instrument Sans';letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.go:hover{background:var(--o);color:var(--k)}
+#ok{display:none;background:var(--o);padding:14px 18px;margin-top:14px;font-weight:700}
+#ok.show{display:block}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:22px 4vw;font-size:14px}
+@media(max-width:820px){
+ .mb{display:block}
+ header{position:relative;align-items:center}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--c);flex-direction:column;padding:14px 4vw;gap:12px;border-bottom:3px solid var(--k);z-index:5}
+ nav.open{display:flex}
+ .spread,.spread.rev{grid-template-columns:1fr}
+ .side,.spread.rev .side{border:0;border-bottom:3px solid var(--k);order:0}
+ .cs button{grid-template-columns:34px 1fr auto}.cs .bd{padding-left:46px}
+ .team div{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header><a class="lg" href="#top">Grain<i>&amp;</i>Co</a><button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#work">Work</a><a href="#people">People</a><a href="#talk">Talk to us</a></nav></header>
+<section class="spread" id="top"><div class="side"><span class="kick">Brand strategy, London</span><p>We help food, craft and consumer companies work out what they are for, then say it in a way people repeat.</p></div>
+<div><h1>Brands that<br><i>earn</i> their<br>shelf space.</h1></div></section>
+<section class="spread rev" id="work"><div><span class="kick">Selected work, 2024 to 2026</span><h2>Three companies, three problems.</h2>
+<div class="cs"><button aria-expanded="false" aria-controls="c1"><small>01</small><b>Oakhurst Dairy</b><span class="pl">+</span></button><div class="bd" id="c1"><p>A 90-year-old Somerset dairy was losing to supermarket own label. We found the thing no one else could claim: cream from one herd, named cow by cow. Packaging, voice and a refill scheme followed.</p><div class="n"><div><b>+31%</b><span>sales in 14 months</span></div><div><b>212</b><span>independent stockists</span></div></div></div></div>
+<div class="cs"><button aria-expanded="false" aria-controls="c2"><small>02</small><b>Tidewater Coffee</b><span class="pl">+</span></button><div class="bd" id="c2"><p>Three cafes in Margate, one big idea: a coffee shop that closes when the tide comes in. We built the name, the opening hours and a tide-table menu board.</p><div class="n"><div><b>4.9</b><span>Google rating</span></div><div><b>2</b><span>new sites opened</span></div></div></div></div>
+<div class="cs"><button aria-expanded="false" aria-controls="c3"><small>03</small><b>Penny &amp; Plough</b><span class="pl">+</span></button><div class="bd" id="c3"><p>A garden-tool maker that sold only through a catalogue. We repositioned it for people who inherit a garden and have no idea what to do with it.</p><div class="n"><div><b>-40%</b><span>cost per new customer</span></div><div><b>18k</b><span>newsletter readers</span></div></div></div></div></div>
+<div class="side ink2"><span class="kick">How we work</span><h2>Four weeks to a position, not a deck.</h2><p>Week one we listen. Week two we interview your customers. Week three we argue. Week four we hand you one page that says what you stand for.</p></div></section>
+<section class="spread" id="people"><div class="side"><span class="kick">People</span><h2>Seven of us, one table.</h2></div><div class="team">
+<div><b>Isla Brennan</b><span>Founder. Ex-Wieden, twelve years in food brands.</span></div>
+<div><b>Tomasz Nowak</b><span>Strategy. Used to run research at a supermarket.</span></div>
+<div><b>Amara Okafor</b><span>Writing. Wrote the Tidewater menu in one afternoon.</span></div>
+<div><b>Dev Malhotra</b><span>Design. Draws every logo by hand first.</span></div></div></section>
+<section class="spread rev" id="talk"><div><span class="kick">Talk to us</span><h2>Tell us what you sell.</h2>
+<form id="tf" novalidate>
+<div><label for="nm">Your name</label><input id="nm" autocomplete="name"><div class="er" id="e-nm"></div></div>
+<div><label for="em">Work email</label><input id="em" type="email" autocomplete="email"><div class="er" id="e-em"></div></div>
+<div><label for="bd">Budget</label><select id="bd"><option value="">Choose</option><option>Under 15,000 GBP</option><option>15,000 to 40,000 GBP</option><option>Over 40,000 GBP</option></select><div class="er" id="e-bd"></div></div>
+<div><label for="ms">What is the problem?</label><textarea id="ms" rows="3"></textarea><div class="er" id="e-ms"></div></div>
+<button class="go" type="submit">Send</button></form><div id="ok" role="status" tabindex="-1"></div></div>
+<div class="side ink2"><span class="kick">Find us</span><p>Unit 4, 12 Redchurch Street<br>London E2 7DP</p><p>hello@grainand.example<br>020 7946 0310</p></div></section>
+<footer><span>Grain &amp; Co Ltd. Registered in England.</span><span>Open Monday to Friday, 9 to 6.</span></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+[].forEach.call(document.querySelectorAll(".cs button"),function(b){b.onclick=function(){var o=b.getAttribute("aria-expanded")==="true";[].forEach.call(document.querySelectorAll(".cs button"),function(x){x.setAttribute("aria-expanded","false");$(x.getAttribute("aria-controls")).classList.remove("open")});if(!o){b.setAttribute("aria-expanded","true");$(b.getAttribute("aria-controls")).classList.add("open")}}});
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+$("tf").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,m){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":m;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Enter your name.");c("em",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("em").value),"Enter a valid email.");c("bd",!!$("bd").value,"Choose a range.");c("ms",$("ms").value.trim().length>=20,"Give us at least 20 characters.");
+if(bad){document.querySelector("#tf .bad").focus();return}
+var o=$("ok");o.textContent="Thanks, "+$("nm").value.trim().split(" ")[0]+". Isla will reply to "+$("em").value+" within two working days.";o.classList.add("show");o.focus();this.reset()});
+})();
+</script>
+</body>
+</html>

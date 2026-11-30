@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerline | Plan your money in rupees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14161a;--lime:#c6f432;--g1:#f2f2ef;--g2:#d9d9d4;--g3:#7b7d78}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,sans-serif;background:var(--g1);color:var(--ink);font-size:15px;line-height:1.5}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--ink);color:var(--g1);padding:24px 18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+aside .b{font:800 22px Manrope;letter-spacing:-.02em;margin-bottom:22px}
+aside .b span{color:var(--lime)}
+aside button.nv{text-align:left;background:none;border:0;color:#b4b6b0;font:600 14px Manrope;padding:10px 12px;cursor:pointer;border-left:3px solid transparent}
+aside button.nv:hover{color:#fff;background:#1f2228}
+aside button.nv.on{color:var(--ink);background:var(--lime);border-left-color:#fff}
+aside .ft{margin-top:auto;font:400 11px 'Martian Mono';color:#7e8078}
+.mt{display:none}
+main{padding:34px 40px 60px;max-width:1180px}
+h1{font:800 clamp(28px,3.4vw,44px)/1.05 Manrope;letter-spacing:-.03em;margin-bottom:6px}
+.sub{color:var(--g3);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.card{background:#fff;border:1px solid var(--g2);padding:22px}
+.card h2{font:700 13px 'Martian Mono';letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;color:var(--g3)}
+.fld{margin-bottom:18px}
+.fld label{display:flex;justify-content:space-between;font-weight:700;font-size:13px;margin-bottom:6px}
+.fld label output{font:500 13px 'Martian Mono';background:var(--ink);color:var(--lime);padding:1px 8px}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--g2);margin-bottom:18px;background:#fff}
+.kpis div{padding:16px;border-right:1px solid var(--g2)}
+.kpis div:last-child{border-right:0;background:var(--lime)}
+.kpis span{font:500 11px 'Martian Mono';text-transform:uppercase;letter-spacing:.06em;color:var(--g3);display:block}
+.kpis div:last-child span{color:#3b4510}
+.kpis b{font:500 clamp(16px,2vw,24px) 'Martian Mono';display:block;margin-top:4px;word-break:break-all}
+.chart svg{width:100%;height:auto;display:block}
+.tb{width:100%;border-collapse:collapse;font:400 13px 'Martian Mono';margin-top:14px}
+.tb th,.tb td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--g2)}
+.tb th:first-child,.tb td:first-child{text-align:left}
+.tb th{color:var(--g3);font-weight:500}
+.tb tr:hover td{background:var(--g1)}
+.seg{display:flex;border:2px solid var(--ink);margin-bottom:18px}
+.seg button{flex:1;background:#fff;border:0;font:700 13px Manrope;padding:9px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--lime)}
+.view{display:none}.view.on{display:block}
+.save{margin-top:6px;background:var(--ink);color:var(--lime);border:0;padding:12px 18px;font:700 14px Manrope;cursor:pointer;width:100%}
+.save:hover{background:#2a2e36}
+.sm{margin-top:10px;min-height:20px;font-weight:700}
+.goal{display:grid;gap:12px}
+.goal input[type=text],.goal input[type=number]{width:100%;padding:10px;border:2px solid var(--ink);font:500 15px Manrope;background:#fff}
+.goal input:focus{outline:3px solid var(--lime)}
+.plist{margin-top:16px;display:grid;gap:8px}
+.plist div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 12px;background:var(--g1);border-left:4px solid var(--ink)}
+.plist .bar{grid-column:1/3;height:6px;background:var(--g2)}
+.plist .bar i{display:block;height:100%;background:var(--ink)}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ aside{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;z-index:20;padding:12px 16px;flex-wrap:wrap}
+ aside .b{margin:0}
+ aside .ft{display:none}
+ .mt{display:block;margin-left:auto;background:none;border:1px solid #555;color:#fff;padding:6px 12px;font:600 12px Manrope;cursor:pointer}
+ aside .nvs{display:none;width:100%;flex-direction:column;gap:4px;margin-top:8px}
+ aside .nvs.open{display:flex}
+ main{padding:22px 16px 50px}
+ .grid{grid-template-columns:1fr}
+ .kpis{grid-template-columns:1fr}.kpis div{border-right:0;border-bottom:1px solid var(--g2)}
+}
+@media(min-width:901px){aside .nvs{display:flex;flex-direction:column;gap:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="b">Ledger<span>line</span></div><button class="mt" id="mt" aria-expanded="false" aria-controls="nvs">Menu</button>
+<div class="nvs" id="nvs"><button class="nv on" data-v="sip">SIP calculator</button><button class="nv" data-v="loan">Loan and EMI</button><button class="nv" data-v="goal">Goals</button></div>
+<div class="ft">Illustrative. Not advice.<br>Ledgerline Labs, Pune</div></aside>
+<main>
+<section class="view on" id="v-sip">
+ <h1>What does Rs 10,000 a month become?</h1><p class="sub">Monthly SIP into an equity fund, compounded monthly.</p>
+ <div class="grid"><div class="card"><h2>Inputs</h2>
+  <div class="fld"><label for="s1">Monthly SIP <output id="o1"></output></label><input type="range" id="s1" min="500" max="100000" step="500" value="10000"></div>
+  <div class="fld"><label for="s2">Expected return <output id="o2"></output></label><input type="range" id="s2" min="4" max="18" step="0.5" value="12"></div>
+  <div class="fld"><label for="s3">Years <output id="o3"></output></label><input type="range" id="s3" min="1" max="40" step="1" value="15"></div>
+  <div class="fld"><label for="s4">Yearly step-up <output id="o4"></output></label><input type="range" id="s4" min="0" max="20" step="1" value="5"></div></div>
+ <div><div class="kpis" id="k1"></div><div class="card chart"><h2>Invested vs value</h2><svg id="c1" viewBox="0 0 640 260" role="img" aria-label="Chart of invested amount and projected value by year"></svg><table class="tb" id="t1"></table></div></div></div>
+</section>
+<section class="view" id="v-loan">
+ <h1>The real cost of a loan</h1><p class="sub">Fixed rate, monthly reducing balance.</p>
+ <div class="grid"><div class="card"><h2>Inputs</h2>
+  <div class="seg" id="lt"><button class="on" data-p="2500000" data-r="8.7" data-y="20" type="button">Home</button><button data-p="800000" data-r="9.5" data-y="5" type="button">Car</button><button data-p="400000" data-r="12.5" data-y="4" type="button">Personal</button></div>
+  <div class="fld"><label for="l1">Amount <output id="p1"></output></label><input type="range" id="l1" min="100000" max="10000000" step="50000" value="2500000"></div>
+  <div class="fld"><label for="l2">Interest rate <output id="p2"></output></label><input type="range" id="l2" min="6" max="20" step="0.1" value="8.7"></div>
+  <div class="fld"><label for="l3">Tenure, years <output id="p3"></output></label><input type="range" id="l3" min="1" max="30" step="1" value="20"></div></div>
+ <div><div class="kpis" id="k2"></div><div class="card chart"><h2>Principal vs interest paid per year</h2><svg id="c2" viewBox="0 0 640 260" role="img" aria-label="Chart of principal and interest paid each year"></svg></div></div></div>
+</section>
+<section class="view" id="v-goal">
+ <h1>Goals, with a date</h1><p class="sub">Add a goal and see the monthly amount needed at 10% a year.</p>
+ <div class="grid"><div class="card"><h2>New goal</h2><form class="goal" id="gf" novalidate>
+  <div><label for="gn" style="font-weight:700;font-size:13px">Name</label><input type="text" id="gn"></div>
+  <div><label for="ga" style="font-weight:700;font-size:13px">Target in Rs</label><input type="number" id="ga" min="1000"></div>
+  <div><label for="gy" style="font-weight:700;font-size:13px">Years from now</label><input type="number" id="gy" min="1" max="40"></div>
+  <button class="save" type="submit">Add goal</button><div class="sm" id="gm" role="status"></div></form></div>
+ <div class="card"><h2>Your goals</h2><div class="plist" id="pl"></div></div></div>
+</section>
+</main></div>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ function inr(n){n=Math.round(n);var s=String(Math.abs(n)),l=s.slice(-3),r=s.slice(0,-3);if(r)l=","+l;r=r.replace(/\B(?=(\d{2})+(?!\d))/g,",");return (n<0?"-":"")+"Rs "+r+l}
+ function short(n){return n>=1e7?(n/1e7).toFixed(2)+" Cr":n>=1e5?(n/1e5).toFixed(2)+" L":Math.round(n).toLocaleString("en-IN")}
+ function axis(svg,maxv,n,series){var W=640,H=260,pl=60,pb=26,pw=W-pl-10,ph=H-pb-10,s="";for(var i=0;i<=4;i++){var y=10+ph-ph*i/4;s+="<line x1='"+pl+"' x2='"+(W-10)+"' y1='"+y+"' y2='"+y+"' stroke='#d9d9d4'/><text x='"+(pl-6)+"' y='"+(y+4)+"' text-anchor='end' font-family='Martian Mono' font-size='10' fill='#7b7d78'>"+short(maxv*i/4)+"</text>"}
+  series.forEach(function(se){var d="";se.v.forEach(function(v,k){var x=pl+pw*k/(n-1||1),y=10+ph-ph*v/maxv;d+=(k?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)});if(se.fill)s+="<path d='"+d+"L"+(pl+pw)+" "+(10+ph)+"L"+pl+" "+(10+ph)+"Z' fill='"+se.fill+"'/>";s+="<path d='"+d+"' fill='none' stroke='"+se.c+"' stroke-width='3'/>"});
+  for(var k=0;k<n;k+=Math.ceil(n/8)){s+="<text x='"+(pl+pw*k/(n-1||1))+"' y='"+(H-6)+"' text-anchor='middle' font-family='Martian Mono' font-size='10' fill='#7b7d78'>Y"+(k+1)+"</text>"}svg.innerHTML=s}
+ function sip(){var P=+$("s1").value,R=+$("s2").value,Y=+$("s3").value,S=+$("s4").value;$("o1").textContent=inr(P);$("o2").textContent=R+"%";$("o3").textContent=Y+" yrs";$("o4").textContent=S+"%";
+  var m=R/1200,bal=0,inv=0,cur=P,I=[],V=[],rows="";for(var y=1;y<=Y;y++){for(var k=0;k<12;k++){bal=(bal+cur)*(1+m);inv+=cur}I.push(inv);V.push(bal);cur=cur*(1+S/100)}
+  $("k1").innerHTML="<div><span>Invested</span><b>"+inr(inv)+"</b></div><div><span>Gains</span><b>"+inr(bal-inv)+"</b></div><div><span>Final value</span><b>"+inr(bal)+"</b></div>";
+  axis($("c1"),bal,Y,[{v:V,c:"#14161a",fill:"rgba(198,244,50,.45)"},{v:I,c:"#7b7d78"}]);
+  var pick=[];for(var y2=Y;y2>=1&&pick.length<4;y2-=Math.max(1,Math.floor(Y/4)))pick.unshift(y2);
+  $("t1").innerHTML="<tr><th>Year</th><th>Invested</th><th>Value</th></tr>"+pick.map(function(y){return "<tr><td>"+y+"</td><td>"+short(I[y-1])+"</td><td>"+short(V[y-1])+"</td></tr>"}).join("")}
+ function loan(){var P=+$("l1").value,R=+$("l2").value,Y=+$("l3").value;$("p1").textContent=inr(P);$("p2").textContent=R.toFixed(1)+"%";$("p3").textContent=Y+" yrs";
+  var m=R/1200,n=Y*12,emi=P*m*Math.pow(1+m,n)/(Math.pow(1+m,n)-1),tot=emi*n,bal=P,pr=[],it=[];
+  for(var y=0;y<Y;y++){var p=0,i=0;for(var k=0;k<12;k++){var ii=bal*m,pp=emi-ii;bal-=pp;p+=pp;i+=ii}pr.push(p);it.push(i)}
+  $("k2").innerHTML="<div><span>Monthly EMI</span><b>"+inr(emi)+"</b></div><div><span>Total interest</span><b>"+inr(tot-P)+"</b></div><div><span>Total paid</span><b>"+inr(tot)+"</b></div>";
+  var mx=Math.max.apply(null,pr.map(function(v,i){return v+it[i]})),W=640,H=260,pl=60,pb=26,pw=W-pl-10,ph=H-pb-10,bw=pw/Y*.7,s="";
+  for(var q=0;q<=4;q++){var y0=10+ph-ph*q/4;s+="<line x1='"+pl+"' x2='"+(W-10)+"' y1='"+y0+"' y2='"+y0+"' stroke='#d9d9d4'/><text x='"+(pl-6)+"' y='"+(y0+4)+"' text-anchor='end' font-family='Martian Mono' font-size='10' fill='#7b7d78'>"+short(mx*q/4)+"</text>"}
+  for(var y3=0;y3<Y;y3++){var x=pl+pw*y3/Y+(pw/Y-bw)/2,hp=ph*pr[y3]/mx,hi=ph*it[y3]/mx;s+="<rect x='"+x+"' y='"+(10+ph-hp)+"' width='"+bw+"' height='"+hp+"' fill='#14161a'/><rect x='"+x+"' y='"+(10+ph-hp-hi)+"' width='"+bw+"' height='"+hi+"' fill='#c6f432'/>"}
+  s+="<text x='"+pl+"' y='"+(H-6)+"' font-family='Martian Mono' font-size='10' fill='#7b7d78'>Year 1</text><text x='"+(W-10)+"' y='"+(H-6)+"' text-anchor='end' font-family='Martian Mono' font-size='10' fill='#7b7d78'>Year "+Y+"</text>";$("c2").innerHTML=s}
+ ["s1","s2","s3","s4"].forEach(function(i){$(i).oninput=sip});["l1","l2","l3"].forEach(function(i){$(i).oninput=loan});
+ [].forEach.call($("lt").children,function(b){b.onclick=function(){$("l1").value=b.dataset.p;$("l2").value=b.dataset.r;$("l3").value=b.dataset.y;[].forEach.call($("lt").children,function(x){x.classList.toggle("on",x===b)});loan()}});
+ sip();loan();
+ var G=[["Emergency fund",300000,2],["Europe trip",450000,3]];
+ function goals(){$("pl").innerHTML="";G.forEach(function(g){var m=0.1/12,n=g[2]*12,pm=g[1]*m/(Math.pow(1+m,n)-1)/(1+m),d=document.createElement("div");d.innerHTML="<b></b><span style='font:500 13px Martian Mono'>"+inr(pm)+"/mo</span><span style='color:#7b7d78;font-size:12px;grid-column:1/3'>Target "+inr(g[1])+" in "+g[2]+" year"+(g[2]>1?"s":"")+"</span>";d.querySelector("b").textContent=g[0];$("pl").appendChild(d)})}
+ goals();
+ $("gf").addEventListener("submit",function(e){e.preventDefault();var n=$("gn").value.trim(),a=+$("ga").value,y=+$("gy").value,m=$("gm");
+  if(n.length<2){m.textContent="Name the goal.";return}if(!(a>=1000)){m.textContent="Target must be at least Rs 1,000.";return}if(!(y>=1&&y<=40)){m.textContent="Years must be 1 to 40.";return}
+  G.push([n,a,Math.round(y)]);goals();m.textContent="Added "+n+".";this.reset()});
+ var nv=[].slice.call(document.querySelectorAll(".nv"));nv.forEach(function(b){b.onclick=function(){nv.forEach(function(x){x.classList.toggle("on",x===b)});[].forEach.call(document.querySelectorAll(".view"),function(v){v.classList.toggle("on",v.id==="v-"+b.dataset.v)});$("nvs").classList.remove("open");$("mt").setAttribute("aria-expanded","false")}});
+ $("mt").onclick=function(){$("mt").setAttribute("aria-expanded",$("nvs").classList.toggle("open"))};
+})();
+</script>
+</body>
+</html>

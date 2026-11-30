@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEPOD | A tide instrument for your pocket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#cfcdc4;--o:#ff5a1f;--k:#1a1a18;--g2:#e4e2da;--line:#1a1a18}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'JetBrains Mono',monospace;background:var(--g);color:var(--k);font-size:13px;line-height:1.6}
+a{color:inherit}
+.layout{display:grid;grid-template-columns:280px 1fr}
+aside{position:sticky;top:0;height:100vh;border-right:2px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:var(--g)}
+aside .brand{font:700 40px/.9 'Barlow Condensed';letter-spacing:.04em;text-transform:uppercase}
+aside .brand small{display:block;font:500 11px 'JetBrains Mono';letter-spacing:.1em;margin-top:6px}
+aside nav a{display:flex;justify-content:space-between;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.08em}
+aside nav a:hover,aside nav a.on{color:var(--o)}
+aside nav a.on::after{content:"\25CF"}
+.spec{border:2px solid var(--line);padding:12px}
+.spec div{display:flex;justify-content:space-between;padding:2px 0}
+.spec b{color:var(--o)}
+.mtop{display:none}
+main section{padding:60px 48px;border-bottom:2px solid var(--line)}
+.sec-label{display:inline-block;background:var(--k);color:var(--g);padding:2px 10px;margin-bottom:18px;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+h1{font:700 clamp(56px,9vw,150px)/.85 'Barlow Condensed';text-transform:uppercase;letter-spacing:-.01em}
+h1 span{color:var(--o)}
+h2{font:700 clamp(34px,4.6vw,64px)/.9 'Barlow Condensed';text-transform:uppercase;margin-bottom:20px}
+.lead{max-width:56ch;margin:22px 0 0;font-size:15px}
+.dialbox{display:grid;grid-template-columns:minmax(300px,1.2fr) 1fr;gap:30px;margin-top:40px;align-items:center}
+.dial{background:var(--g2);border:2px solid var(--line);padding:18px}
+.dial svg{width:100%;display:block}
+.ctrl label{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:11px;margin:14px 0 6px}
+.ctrl select{width:100%;font:500 14px 'JetBrains Mono';padding:10px;border:2px solid var(--line);background:var(--g2);color:var(--k);border-radius:0}
+.ctrl input[type=range]{width:100%;accent-color:var(--o)}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--line);margin-top:16px}
+.read div{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.read div:nth-child(2n){border-right:0}
+.read div:nth-last-child(-n+2){border-bottom:0}
+.read b{display:block;font:700 30px/1 'Barlow Condensed'}
+.read span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#555}
+.hows{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:2px solid var(--line)}
+.hows div{padding:22px;border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+.hows div:nth-child(2n){border-right:0}
+.hows div:nth-last-child(-n+2){border-bottom:0}
+.hows b{font:700 24px 'Barlow Condensed';text-transform:uppercase;display:block;color:var(--o)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{text-transform:uppercase;font-size:11px;letter-spacing:.1em;width:38%;background:var(--g2)}
+tr:hover td{background:var(--o);color:#fff}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.order fieldset{border:2px solid var(--line);padding:14px;margin-bottom:14px}
+.order legend{padding:0 8px;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.opt{display:flex;gap:10px;margin:6px 0;align-items:center;cursor:pointer}
+.opt input{accent-color:var(--o)}
+.order input[type=text],.order input[type=email]{width:100%;padding:10px;border:2px solid var(--line);background:var(--g2);font:500 14px 'JetBrains Mono';border-radius:0}
+.order input:focus,.ctrl select:focus{outline:2px solid var(--o)}
+.sumbox{border:2px solid var(--line);padding:18px;background:var(--g2);align-self:start}
+.sumbox div{display:flex;justify-content:space-between;padding:4px 0}
+.sumbox .t{font:700 38px 'Barlow Condensed';border-top:2px solid var(--line);margin-top:8px;padding-top:8px}
+.btn{width:100%;margin-top:12px;padding:15px;background:var(--o);color:var(--k);border:2px solid var(--line);font:700 15px 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--k);color:var(--o)}
+.msg{margin-top:12px;font-weight:700;min-height:22px}
+.msg.err{color:#b02a00}
+footer{padding:22px 48px;font-size:11px;letter-spacing:.06em;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ aside{position:sticky;height:auto;top:0;z-index:20;flex-direction:row;align-items:center;padding:12px 16px;border-right:0;border-bottom:2px solid var(--line)}
+ aside .brand{font-size:26px}aside .brand small,.spec{display:none}
+ aside nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--g);border-bottom:2px solid var(--line);padding:6px 16px}
+ aside nav.open{display:block}
+ .mtop{display:block;background:var(--k);color:var(--g);border:0;padding:8px 14px;font:700 12px 'JetBrains Mono';cursor:pointer}
+ main section{padding:40px 18px}
+ .dialbox,.order{grid-template-columns:1fr}
+ .hows{grid-template-columns:1fr}.hows div{border-right:0!important;border-bottom:2px solid var(--line)!important}.hows div:last-child{border-bottom:0!important}
+ footer{padding:18px;flex-direction:column}
+ th{width:42%}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+ <div class="brand">Tide<br>Pod<small>MODEL TP-1 / REV C</small></div>
+ <button class="mtop" id="mtop" aria-expanded="false" aria-controls="nav">INDEX</button>
+ <nav id="nav"><a href="#intro" class="on">00 Overview</a><a href="#read">01 Live reading</a><a href="#how">02 Principle</a><a href="#specs">03 Specification</a><a href="#order">04 Order</a></nav>
+ <div class="spec"><div>Mass<b>62 g</b></div><div>Rating<b>IP68</b></div><div>Battery<b>14 mo</b></div></div>
+</aside>
+<main>
+ <section id="intro">
+  <span class="sec-label">Instrument 001</span>
+  <h1>Know the<br><span>water</span> before<br>you get there.</h1>
+  <p class="lead">TIDEPOD is a 62 gram pocket instrument that shows the height and direction of the tide at 3,100 ports. It needs no phone, no signal and no subscription. Built in Kochi by a team of four, machined from recycled aluminium, set in orange because you will lose it on a grey beach.</p>
+ </section>
+ <section id="read">
+  <span class="sec-label">01 / Live reading</span>
+  <h2>Pick a port. Drag the hour.</h2>
+  <div class="dialbox">
+   <div class="dial"><svg viewBox="0 0 400 250" id="dial" role="img" aria-label="Tide gauge dial"></svg></div>
+   <div class="ctrl">
+    <label for="port">Port</label><select id="port"></select>
+    <label for="hour">Time of day: <span id="hl">06:00</span></label><input type="range" id="hour" min="0" max="1439" value="360" step="5">
+    <div class="read"><div><b id="rh">0.0 m</b><span>Height</span></div><div><b id="rd">RISING</b><span>Direction</span></div><div><b id="rn">00:00</b><span>Next high</span></div><div><b id="rr">0.0 m</b><span>Range</span></div></div>
+   </div>
+  </div>
+ </section>
+ <section id="how">
+  <span class="sec-label">02 / Principle</span>
+  <h2>Harmonics, not guesswork.</h2>
+  <div class="hows">
+   <div><b>Stored constituents</b>Each port holds 37 harmonic constituents on-device. The tide is computed, not fetched.</div>
+   <div><b>Barometric trim</b>A MEMS barometer corrects height for pressure. One hPa shifts the sea by about 1 cm.</div>
+   <div><b>Ten year clock</b>A temperature-compensated oscillator drifts under two seconds a month.</div>
+   <div><b>One button</b>Turn the bezel to move through time. Press to return to now. That is the whole interface.</div>
+  </div>
+ </section>
+ <section id="specs">
+  <span class="sec-label">03 / Specification</span>
+  <h2>The numbers</h2>
+  <table>
+   <tr><th>Display</th><td>1.1 inch reflective memory LCD, readable in direct sun</td></tr>
+   <tr><th>Case</th><td>Recycled 6061 aluminium, 38 mm, anodised</td></tr>
+   <tr><th>Ports</th><td>3,100 worldwide, 214 in India</td></tr>
+   <tr><th>Accuracy</th><td>Height +/- 12 cm, time +/- 6 min against published tables</td></tr>
+   <tr><th>Battery</th><td>CR2450, about 14 months</td></tr>
+   <tr><th>Water</th><td>IP68, 10 m for 30 minutes</td></tr>
+   <tr><th>Made in</th><td>Kochi, Kerala, India</td></tr>
+  </table>
+ </section>
+ <section id="order">
+  <span class="sec-label">04 / Order</span>
+  <h2>Reserve a TP-1</h2>
+  <form class="order" id="of" novalidate>
+   <div>
+    <fieldset><legend>Finish</legend><label class="opt"><input type="radio" name="fin" value="0" checked> Safety orange, no surcharge</label><label class="opt"><input type="radio" name="fin" value="400"> Raw aluminium, + Rs 400</label><label class="opt"><input type="radio" name="fin" value="800"> Black anodised, + Rs 800</label></fieldset>
+    <fieldset><legend>Strap</legend><label class="opt"><input type="radio" name="str" value="0" checked> Lanyard, included</label><label class="opt"><input type="radio" name="str" value="650"> Sailcloth wrist strap, + Rs 650</label></fieldset>
+    <fieldset><legend>Quantity</legend><label class="opt">Units <input type="number" id="qty" min="1" max="10" value="1" style="width:80px;padding:8px;border:2px solid var(--line);background:var(--g2);font:500 14px 'JetBrains Mono'"></label></fieldset>
+   </div>
+   <div>
+    <div class="sumbox" id="sb"></div>
+    <div style="margin-top:14px"><input type="text" id="oname" placeholder="Full name" aria-label="Full name" style="margin-bottom:8px"><input type="email" id="omail" placeholder="Email" aria-label="Email"></div>
+    <button class="btn" type="submit">Reserve, pay on dispatch</button>
+    <div class="msg" id="om" role="status"></div>
+   </div>
+  </form>
+ </section>
+ <footer><span>TIDEPOD Instruments LLP, Fort Kochi 682001</span><span>Tide data is predictive. Never navigate on it alone.</span></footer>
+</main>
+</div>
+<script>
+(function(){
+ var PORTS=[["Mumbai",2.6,.8,12.42,2.1],["Chennai",.9,.35,12.42,7],["Kochi",.6,.25,12.42,3.4],["Visakhapatnam",1.1,.4,12.42,9],["Kolkata (Haldia)",3.1,1.2,12.42,5.5],["Rotterdam",1.9,.5,12.42,1]];
+ var pr=document.getElementById("port"),hr=document.getElementById("hour"),svg=document.getElementById("dial");
+ PORTS.forEach(function(p,i){var o=document.createElement("option");o.value=i;o.textContent=p[0];pr.appendChild(o)});
+ function h(p,m){var t=m/60;return p[1]/2*(1+Math.sin(2*Math.PI*(t-p[4])/p[3]))+ p[2]*0.2*Math.sin(2*Math.PI*t/24)}
+ function f2(n){return String(Math.floor(n)).padStart(2,"0")}
+ function ft(m){m=((m%1440)+1440)%1440;return f2(m/60)+":"+f2(m%60)}
+ function draw(){var p=PORTS[+pr.value],m=+hr.value,ht=h(p,m),nx=h(p,m+10),up=nx>ht,max=p[1]*1.05+.1;
+  var best=m,bv=-9;for(var k=0;k<=1440;k+=5){var v=h(p,m+k);if(k>10&&v>bv&&v>=h(p,m+k+5)&&v>=h(p,m+k-5)){bv=v;best=m+k;break}}
+  var a=Math.PI*(1-Math.min(Math.max(ht/max,0),1)),cx=200,cy=215,r=150,nxp=cx+Math.cos(a)*(r-18),nyp=cy-Math.sin(a)*(r-18);
+  var s="<path d='M50 215 A150 150 0 0 1 350 215' fill='none' stroke='#1a1a18' stroke-width='3'/>";
+  for(var i=0;i<=20;i++){var aa=Math.PI*(1-i/20),l=i%5===0?22:12;s+="<line x1='"+(cx+Math.cos(aa)*(r))+"' y1='"+(cy-Math.sin(aa)*r)+"' x2='"+(cx+Math.cos(aa)*(r-l))+"' y2='"+(cy-Math.sin(aa)*(r-l))+"' stroke='#1a1a18' stroke-width='2'/>";if(i%5===0)s+="<text x='"+(cx+Math.cos(aa)*(r+18)-8)+"' y='"+(cy-Math.sin(aa)*(r+18)+4)+"' font-family='JetBrains Mono' font-size='11'>"+(max*i/20).toFixed(1)+"</text>"}
+  s+="<line x1='"+cx+"' y1='"+cy+"' x2='"+nxp+"' y2='"+nyp+"' stroke='#ff5a1f' stroke-width='6' stroke-linecap='round'/><circle cx='"+cx+"' cy='"+cy+"' r='12' fill='#1a1a18'/><text x='200' y='188' text-anchor='middle' font-family='Barlow Condensed' font-weight='700' font-size='44' fill='#1a1a18'>"+ht.toFixed(2)+" m</text><text x='200' y='242' text-anchor='middle' font-family='JetBrains Mono' font-size='11'>"+p[0].toUpperCase()+"</text>";
+  svg.innerHTML=s;
+  document.getElementById("hl").textContent=ft(m);document.getElementById("rh").textContent=ht.toFixed(2)+" m";document.getElementById("rd").textContent=up?"RISING":"FALLING";document.getElementById("rn").textContent=ft(best);document.getElementById("rr").textContent=p[1].toFixed(1)+" m"}
+ pr.onchange=draw;hr.oninput=draw;draw();
+ var qty=document.getElementById("qty"),sb=document.getElementById("sb"),UNIT=7900;
+ function sum(){var f=+document.querySelector("[name=fin]:checked").value,s=+document.querySelector("[name=str]:checked").value,q=Math.max(1,Math.min(10,parseInt(qty.value,10)||1)),sub=(UNIT+f+s)*q,gst=sub*.18,ship=sub>15000?0:149;
+  sb.innerHTML="<div><span>Unit</span><span>Rs "+(UNIT+f+s).toLocaleString("en-IN")+"</span></div><div><span>Quantity</span><span>"+q+"</span></div><div><span>GST 18%</span><span>Rs "+Math.round(gst).toLocaleString("en-IN")+"</span></div><div><span>Shipping</span><span>"+(ship?"Rs 149":"Free")+"</span></div><div class='t'><span>Total</span><span>Rs "+Math.round(sub+gst+ship).toLocaleString("en-IN")+"</span></div>";return q}
+ document.getElementById("of").addEventListener("input",sum);sum();
+ var om=document.getElementById("om");
+ document.getElementById("of").addEventListener("submit",function(e){e.preventDefault();var n=oname.value.trim(),em=omail.value.trim(),q=sum();om.className="msg";
+  if(n.length<2){om.textContent="Enter your full name.";om.classList.add("err");return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){om.textContent="Enter a valid email.";om.classList.add("err");return}
+  om.textContent="Reserved: "+q+" x TP-1 for "+n+". Order TP1-"+(2200+Math.floor(Math.random()*700))+". Dispatch in 3 weeks.";this.reset();sum()});
+ var nav=document.getElementById("nav"),mt=document.getElementById("mtop");mt.onclick=function(){mt.setAttribute("aria-expanded",nav.classList.toggle("open"))};
+ var links=[].slice.call(nav.querySelectorAll("a"));links.forEach(function(a){a.onclick=function(){nav.classList.remove("open")}});
+ var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-40% 0px -55% 0px"});
+ links.forEach(function(a){obs.observe(document.querySelector(a.getAttribute("href")))});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perihelion 2027 | Star party at Hanle, Ladakh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0a1230;--g:#e9b949;--w:#f7f4ec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--n);color:var(--w);font:300 17px/1.6 Outfit,sans-serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.w{position:relative;z-index:2}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw}
+.lg{font:700 22px 'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;color:var(--g)}
+.mb{background:none;border:1px solid var(--g);color:var(--g);padding:6px 16px;font:400 13px Outfit;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.hero{min-height:84vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 8vw}
+.hero small{letter-spacing:.4em;text-transform:uppercase;color:var(--g);font-size:13px}
+h1{font:500 clamp(60px,12vw,190px)/.9 'Cormorant Garamond',serif;font-style:italic;margin:14px 0}
+.hero p{max-width:460px;font-size:19px}
+.orb{position:relative;width:min(88vw,520px);aspect-ratio:1;margin:40px auto}
+.orb svg{position:absolute;inset:0;width:100%;height:100%}
+.orb .ring{fill:none;stroke:#e9b94955;stroke-width:1}
+.orb button{position:absolute;transform:translate(-50%,-50%);background:var(--n);border:1px solid var(--g);color:var(--w);padding:8px 14px;border-radius:99px;font:400 13px Outfit;cursor:pointer;letter-spacing:.05em;white-space:nowrap}
+.orb button:hover,.orb button[aria-pressed=true]{background:var(--g);color:var(--n)}
+.orb .sun{position:absolute;left:50%;top:50%;width:70px;height:70px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ffe39a,#e9b949 60%,#c78a1c);box-shadow:0 0 50px #e9b94988}
+.pn{max-width:620px;margin:0 auto;padding:22px 26px;border:1px solid #e9b94966;background:#0a1230ee;min-height:150px}
+.pn h2{font:700 36px 'Cormorant Garamond',serif;color:var(--g)}
+.sec{padding:60px 8vw}
+.sec h2.t{font:500 clamp(36px,5vw,64px)/1 'Cormorant Garamond',serif;margin-bottom:10px}
+.hint{font-size:14px;color:#aab3d0}
+.cons{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.cons button{background:none;color:var(--w);border:1px solid #6e7aa8;padding:6px 14px;font:300 14px Outfit;cursor:pointer;border-radius:99px}
+.cons button:hover,.cons button.on{border-color:var(--g);color:var(--g)}
+#cinfo{min-height:52px;font-style:italic;font-family:'Cormorant Garamond';font-size:22px}
+.reg{background:#0a1230ee;border-top:1px solid #e9b94955}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin-top:20px}
+form .f{min-width:0}form .full{grid-column:1/3}
+label{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);margin-bottom:4px}
+input,select{width:100%;min-width:0;background:#ffffff0d;border:1px solid #6e7aa8;color:var(--w);padding:11px;font:300 17px Outfit;border-radius:2px}
+select option{background:var(--n)}
+input:focus,select:focus{outline:2px solid var(--g);outline-offset:0}
+input.bad,select.bad{border-color:#ff8a73}
+.er{font-size:13px;color:#ff9d88;min-height:17px}
+.go{background:var(--g);color:var(--n);border:0;padding:14px 30px;font:600 14px Outfit;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.go:hover{background:#fff}
+#ok{display:none;margin-top:18px;border:1px solid var(--g);padding:14px 18px;max-width:760px;color:var(--g)}
+#ok.show{display:block}
+footer{padding:26px 8vw;font-size:14px;color:#aab3d0;border-top:1px solid #1e2a58;background:var(--n)}
+.menu{display:none;position:fixed;inset:0;background:#0a1230f5;z-index:20;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.menu.open{display:flex}
+.menu a{font:500 38px 'Cormorant Garamond',serif;color:var(--w);text-decoration:none;font-style:italic}
+.menu a:hover{color:var(--g)}
+.menu button{position:absolute;top:20px;right:5vw}
+@media(max-width:620px){form{grid-template-columns:1fr}form .full{grid-column:auto}.hero{padding:0 6vw}.sec{padding:50px 6vw}.orb button{font-size:11px;padding:6px 9px}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="menu" id="mn"><button class="mb" id="cl">Close</button><a href="#orbit">The sky</a><a href="#cons">Constellations</a><a href="#reg">Register</a></div>
+<div class="w">
+<header><span class="lg">Perihelion</span><button class="mb" id="mb" aria-expanded="false" aria-controls="mn">Menu</button></header>
+<section class="hero"><small>Hanle, Ladakh | 14 to 17 June 2027</small><h1>Four nights under the darkest sky in India.</h1><p>The Himalayan Astronomers' Society hosts its yearly star party at 4,500 metres, beside the Indian Astronomical Observatory. Bring warm clothes. We bring the telescopes.</p></section>
+<section class="sec" id="orbit"><h2 class="t">What you will see</h2><p class="hint">Select a planet to read what is visible in June 2027.</p>
+<div class="orb" id="orb"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="16"/><circle class="ring" cx="50" cy="50" r="28"/><circle class="ring" cx="50" cy="50" r="40"/><circle class="ring" cx="50" cy="50" r="48"/></svg><div class="sun"></div></div>
+<div class="pn" id="pn" aria-live="polite"></div></section>
+<section class="sec" id="cons"><h2 class="t">Name the sky</h2><p class="hint">Choose a constellation. It lights up on the star field behind this page.</p>
+<div class="cons" id="cb"></div><div id="cinfo" aria-live="polite"></div></section>
+<section class="sec reg" id="reg"><h2 class="t">Reserve a place</h2><p>Rs 6,500 per person covers four nights in a homestay, meals and telescope time. Eighty places.</p>
+<form id="rf" novalidate>
+<div class="f"><label for="nm">Name</label><input id="nm" autocomplete="name"><div class="er" id="e-nm"></div></div>
+<div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><div class="er" id="e-em"></div></div>
+<div class="f"><label for="pp">People</label><select id="pp"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option></select><div class="er" id="e-pp"></div></div>
+<div class="f"><label for="sc">Your telescope</label><select id="sc"><option value="">Choose</option><option>I will bring my own</option><option>I will use the society's</option><option>No telescope, just looking</option></select><div class="er" id="e-sc"></div></div>
+<div class="f full"><div id="tot" class="hint"></div></div>
+<div class="f full"><button class="go" type="submit">Reserve</button></div></form><div id="ok" role="status" tabindex="-1"></div></section>
+<footer>Himalayan Astronomers' Society, Leh, Ladakh 194101 | stars@perihelion.example. Altitude sickness is real. We will send an acclimatisation guide.</footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$("sky"),cx=cv.getContext("2d"),W,H,D=window.devicePixelRatio||1,S=[],act=null;
+var C={"Orion":{p:[[.3,.3],[.36,.34],[.42,.38],[.33,.46],[.44,.5],[.5,.56],[.28,.58]],l:[[0,1],[1,2],[3,4],[4,5],[1,3],[2,4],[3,6]],t:"The hunter. Three stars in a row make his belt. Low in the west after dusk in June."},
+"Ursa Major":{p:[[.55,.2],[.62,.22],[.7,.24],[.76,.28],[.78,.36],[.7,.38],[.64,.32]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],t:"The Great Bear. Its Plough points to the Pole Star. High in the north on June evenings."},
+"Scorpius":{p:[[.62,.62],[.66,.68],[.7,.72],[.72,.8],[.68,.86],[.62,.88],[.58,.84]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],t:"A curved tail with red Antares at its heart. Rises in the southeast and owns the late night."},
+"Cassiopeia":{p:[[.15,.14],[.2,.2],[.26,.15],[.32,.22],[.38,.16]],l:[[0,1],[1,2],[2,3],[3,4]],t:"The W in the northern sky. Never sets from Ladakh. The easiest way to find north."}};
+function size(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);S=[];for(var i=0;i<170;i++)S.push([Math.random(),Math.random(),Math.random()*1.4+.3,Math.random()*6])}
+function draw(t){cx.clearRect(0,0,W,H);S.forEach(function(s){cx.globalAlpha=.4+.6*Math.abs(Math.sin(t/1600+s[3]));cx.fillStyle="#fff";cx.beginPath();cx.arc(s[0]*W,s[1]*H,s[2],0,7);cx.fill()});cx.globalAlpha=1;
+ if(act){var c=C[act];cx.strokeStyle="#e9b949";cx.lineWidth=1.5;c.l.forEach(function(l){cx.beginPath();cx.moveTo(c.p[l[0]][0]*W,c.p[l[0]][1]*H);cx.lineTo(c.p[l[1]][0]*W,c.p[l[1]][1]*H);cx.stroke()});cx.fillStyle="#e9b949";c.p.forEach(function(p){cx.beginPath();cx.arc(p[0]*W,p[1]*H,4,0,7);cx.fill()})}
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(draw)}
+addEventListener("resize",size);size();requestAnimationFrame(draw);
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){setInterval(function(){draw(0)},400)}
+var cb=$("cb");Object.keys(C).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=function(){act=k;[].forEach.call(cb.children,function(x){x.classList.toggle("on",x===b)});$("cinfo").textContent=C[k].t;window.scrollTo({top:0,behavior:"smooth"})};b.onmouseenter=function(){act=k};cb.appendChild(b)});
+var P=[["Mercury",16,200,"Low in the dusk glow. Look west 40 minutes after sunset on the 15th."],["Venus",28,320,"Brilliant in the east before dawn. You cannot miss it."],["Mars",40,40,"A small orange dot in the evening sky, fading through the month."],["Jupiter",48,130,"Two moons are visible in binoculars. In a telescope, the cloud bands appear."]];
+var pb=[];P.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.textContent=p[0];b.setAttribute("aria-pressed","false");var a=p[2]*Math.PI/180;b.style.left=(50+p[1]*Math.cos(a))+"%";b.style.top=(50+p[1]*Math.sin(a))+"%";b.onclick=function(){pb.forEach(function(x){x.setAttribute("aria-pressed",x===b)});$("pn").innerHTML="<h2></h2><p></p>";$("pn").querySelector("h2").textContent=p[0];$("pn").querySelector("p").textContent=p[3]};$("orb").appendChild(b);pb.push(b)});
+$("pn").innerHTML="<h2>Select a planet</h2><p>Four planets are in reach of the naked eye or a small telescope that week.</p>";
+function mo(o){$("mn").classList.toggle("open",o);$("mb").setAttribute("aria-expanded",o)}
+$("mb").onclick=function(){mo(true)};$("cl").onclick=function(){mo(false)};[].forEach.call($("mn").querySelectorAll("a"),function(a){a.onclick=function(){mo(false)}});
+function tot(){var n=+$("pp").value;$("tot").textContent=n?"Total: Rs "+(n*6500).toLocaleString("en-IN")+" for "+n+" "+(n>1?"people":"person")+". Payment details follow by email.":""}
+$("pp").onchange=tot;
+$("rf").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,m){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":m;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Enter your name.");c("em",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("em").value),"Enter a valid email.");c("pp",!!$("pp").value,"How many people?");c("sc",!!$("sc").value,"Choose an option.");
+if(bad){document.querySelector("#rf .bad").focus();return}
+var n=+$("pp").value,o=$("ok");o.textContent="Reserved for "+n+". Rs "+(n*6500).toLocaleString("en-IN")+" due. A confirmation is on its way to "+$("em").value+".";o.classList.add("show");o.focus();this.reset();$("tot").textContent=""});
+})();
+</script>
+</body>
+</html>

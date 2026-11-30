@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanpura | Music school, Chennai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--m:#6d1220;--s:#f0a521;--c:#fbf0dc;--d:#2d0a10}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--c);color:var(--d);font:400 17px/1.65 Hind,sans-serif}
+header{background:var(--m);color:var(--c);display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;border-bottom:5px solid var(--s)}
+.lg{font:400 28px 'Tiro Devanagari Sanskrit',serif;color:var(--s)}.lg small{font:400 12px Hind;letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin-left:10px}
+nav{display:flex;gap:24px;font-weight:500}nav a{color:var(--c);text-decoration:none}nav a:hover{color:var(--s)}
+.mb{display:none;background:var(--s);color:var(--d);border:0;padding:7px 16px;font:600 14px Hind;cursor:pointer}
+.hero{padding:50px 5vw 30px;display:grid;grid-template-columns:1.4fr 1fr;gap:4vw;align-items:center}
+h1{font:400 clamp(38px,5.5vw,72px)/1.1 'Tiro Devanagari Sanskrit',serif;color:var(--m)}
+.hero p{margin-top:14px;max-width:520px}
+.hero svg{width:100%;height:auto;max-width:300px;margin:0 auto;display:block}
+.tabs{display:flex;gap:0;border-bottom:3px solid var(--m);padding:0 5vw;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:12px 24px;font:600 16px Hind;cursor:pointer;color:var(--m);border-bottom:5px solid transparent;margin-bottom:-3px}
+.tabs button[aria-selected=true]{background:var(--m);color:var(--s)}
+.tp{padding:30px 5vw 40px;min-height:260px}
+h2{font:400 clamp(28px,3.6vw,42px) 'Tiro Devanagari Sanskrit',serif;color:var(--m);margin-bottom:8px}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
+.gr div{border:2px solid var(--m);padding:16px;background:#fff8e8}
+.gr b{font:400 22px 'Tiro Devanagari Sanskrit',serif;color:var(--m)}
+.rg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.rg button{border:2px solid var(--m);background:var(--c);color:var(--m);padding:7px 18px;font:600 15px Hind;cursor:pointer}
+.rg button[aria-pressed=true]{background:var(--m);color:var(--s)}
+.sw{display:flex;gap:6px;margin:18px 0;flex-wrap:wrap}
+.sw button{width:62px;height:96px;background:var(--m);color:var(--s);border:3px solid var(--d);font:400 22px 'Tiro Devanagari Sanskrit',serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;gap:2px}
+.sw button small{font:500 11px Hind;color:var(--c)}
+.sw button:hover,.sw button.on{background:var(--s);color:var(--d)}
+.sw button.on small{color:var(--d)}
+.ct button.pl{background:var(--d);color:var(--s);border:0;padding:11px 26px;font:600 16px Hind;cursor:pointer;margin-right:8px}
+.ct button.pl:hover{background:var(--m)}
+.ds{margin-top:12px;color:#5a2a30}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:700px}form .w{grid-column:1/3}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:3px}
+input,select{width:100%;min-width:0;padding:11px;border:2px solid var(--m);background:#fff;font:400 17px Hind}
+input:focus,select:focus{outline:4px solid var(--s)}
+.bad{border-color:#d00!important}
+.er{color:#b00;font-size:14px;font-weight:500;min-height:18px}
+.go{background:var(--m);color:var(--s);border:0;padding:13px 30px;font:600 16px Hind;cursor:pointer}
+.go:hover{background:var(--d)}
+#ok{display:none;margin-top:14px;background:var(--s);padding:12px 16px;font-weight:600;max-width:700px}#ok.show{display:block}
+footer{background:var(--d);color:#e6cfa5;padding:20px 5vw;font-size:14px}
+@media(max-width:760px){.mb{display:block}header{position:relative}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--m);flex-direction:column;padding:12px 5vw 18px;z-index:5}nav.open{display:flex}
+ .hero{grid-template-columns:1fr}.hero svg{max-width:180px}.sw button{width:calc(25% - 5px);min-width:54px}form{grid-template-columns:1fr}form .w{grid-column:auto}.tabs button{padding:10px 14px}}
+</style>
+</head>
+<body>
+<header><span class="lg">தம்புரா Tanpura<small>Music school</small></span><button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#top">Learn</a><a href="#join">Join</a></nav></header>
+<section class="hero" id="top"><div><h1>Learn the way it was taught.</h1><p>Tanpura is a Carnatic and Hindustani music school in Mylapore, Chennai, founded in 1994. Small batches, one guru for every six students, and a concert for every term.</p></div>
+<svg viewBox="0 0 200 300" role="img" aria-label="Drawing of a tanpura"><ellipse cx="100" cy="220" rx="70" ry="70" fill="#6d1220" stroke="#2d0a10" stroke-width="5"/><ellipse cx="100" cy="220" rx="22" ry="22" fill="#f0a521" stroke="#2d0a10" stroke-width="4"/><rect x="90" y="20" width="20" height="160" fill="#2d0a10"/><path d="M96 180V290M104 180V290M100 180V290" stroke="#f0a521" stroke-width="1.5"/><circle cx="82" cy="34" r="7" fill="#f0a521"/><circle cx="118" cy="34" r="7" fill="#f0a521"/></svg></section>
+<div class="tabs" role="tablist" id="tb"></div><div class="tp" id="tp" role="tabpanel" aria-live="polite"></div>
+<footer>Tanpura School of Music, 14 Kutchery Road, Mylapore, Chennai 600004 | 044 2495 0110 | tanpura@tanpura.example</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ac=null,gain=null,cur=null,SH=[1,9/8,5/4,4/3,3/2,5/3,15/8,2];
+var R={"Mohanam":[0,1,2,4,5],"Yaman":[0,1,2,3,4,5,6],"Bhupali":[0,1,2,4,5],"Bhairav":[0,1,2,3,4,5,6]};
+var SA=["स","रे","ग","म","प","ध","नि","सां"],EN=["Sa","Re","Ga","Ma","Pa","Dha","Ni","Sa'"];
+var rag="Mohanam",rt=null;
+function ctx(){if(!ac){var A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}return ac}
+function tone(f,d){var a=ctx();if(!a)return;if(a.state==="suspended")a.resume();var o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type="triangle";o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.05)}
+function ratio(i){var r=SH[i];if(rag==="Yaman"&&i===3)r=45/32;if(rag==="Bhairav"){if(i===1)r=16/15;if(i===5)r=8/5}return r}
+function pl(i){var f=130.81*ratio(i);tone(f,.9)}
+var P={Learn:function(){return "<h2>What we teach</h2><div class='gr'><div><b>Carnatic vocal</b><p>Sarali varisai to kritis. Tuesday and Thursday, 5:30 pm.</p></div><div><b>Hindustani vocal</b><p>Alap, bandish and taal. Saturday, 10 am.</p></div><div><b>Veena and violin</b><p>Private lessons by arrangement.</p></div><div><b>Mridangam</b><p>Adi talam to korvai. Sunday, 9 am.</p></div></div>"},
+Listen:function(){return "<h2>Raga scale player</h2><p>Choose a raga. Press a swara to hear it, or play the whole scale. Pitch is based on C as Sa.</p><div class='rg' id='rg'></div><div class='sw' id='sw'></div><div class='ct'><button class='pl' id='up' type='button'>Play ascent</button><button class='pl' id='dn' type='button'>Play descent</button></div><div class='ds' id='ds'></div>"},
+Fees:function(){return "<h2>Fees</h2><div class='gr'><div><b>Group batch</b><p>Rs 1,800 a month. Two classes a week.</p></div><div><b>Private lesson</b><p>Rs 900 for 45 minutes.</p></div><div><b>Admission</b><p>One-time Rs 1,000, including a tanpura app subscription.</p></div></div>"}};
+var tb=$("tb"),names=Object.keys(P);
+function swaras(){var sw=$("sw");sw.innerHTML="";var idx=R[rag];idx.concat([7]).forEach(function(i){var b=document.createElement("button");b.type="button";b.innerHTML=SA[i]+"<small>"+EN[i]+"</small>";b.onclick=function(){pl(i);[].forEach.call(sw.children,function(x){x.classList.toggle("on",x===b)});setTimeout(function(){b.classList.remove("on")},500)};sw.appendChild(b)});
+ $("ds").textContent=rag+": "+idx.length+" notes. "+({Mohanam:"A Carnatic pentatonic raga, bright and calm.",Yaman:"A Hindustani evening raga with sharp Ma.",Bhupali:"A pentatonic raga of evening, open and sweet.",Bhairav:"A morning raga with flat Re and Dha."})[rag]}
+function play(seq){clearInterval(rt);var k=0;var bs=$("sw").children;rt=setInterval(function(){if(k>=seq.length){clearInterval(rt);[].forEach.call(bs,function(x){x.classList.remove("on")});return}var i=seq[k];pl(i);var all=R[rag].concat([7]);[].forEach.call(bs,function(x,j){x.classList.toggle("on",all[j]===i&&(j===k||seq.length===all.length&&false)||(all[j]===i&&seq.length>0&&x===bs[all.indexOf(i)]))});k++},520)}
+function show(n){[].forEach.call(tb.children,function(b){b.setAttribute("aria-selected",b.textContent===n)});$("tp").innerHTML=P[n]();if(n==="Listen"){var rg=$("rg");Object.keys(R).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=k;b.setAttribute("aria-pressed",k===rag);b.onclick=function(){rag=k;[].forEach.call(rg.children,function(x){x.setAttribute("aria-pressed",x===b)});swaras()};rg.appendChild(b)});swaras();$("up").onclick=function(){play(R[rag].concat([7]))};$("dn").onclick=function(){play(R[rag].concat([7]).reverse())}}else clearInterval(rt)}
+names.forEach(function(n){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.textContent=n;b.onclick=function(){show(n)};tb.appendChild(b)});show("Learn");
+var j=document.createElement("section");j.className="tp";j.id="join";j.innerHTML="<h2>Join a batch</h2><form id='jf' novalidate><div><label for='nm'>Student's name</label><input id='nm'><div class='er' id='e-nm'></div></div><div><label for='ph'>Mobile number</label><input id='ph' type='tel'><div class='er' id='e-ph'></div></div><div><label for='sb'>Subject</label><select id='sb'><option value=''>Choose</option><option>Carnatic vocal</option><option>Hindustani vocal</option><option>Mridangam</option><option>Veena or violin</option></select><div class='er' id='e-sb'></div></div><div><label for='lv'>Experience</label><select id='lv'><option value=''>Choose</option><option>Complete beginner</option><option>1 to 3 years</option><option>More than 3 years</option></select><div class='er' id='e-lv'></div></div><div class='w'><button class='go' type='submit'>Request a place</button></div></form><div id='ok' role='status' tabindex='-1'></div>";
+document.body.insertBefore(j,document.querySelector("footer"));
+$("jf").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,x){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":x;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Enter a name.");c("ph",/^[6-9]\d{9}$/.test($("ph").value.replace(/[\s-]/g,"")),"Enter a 10 digit mobile.");c("sb",!!$("sb").value,"Choose a subject.");c("lv",!!$("lv").value,"Choose experience.");
+if(bad){document.querySelector("#jf .bad").focus();return}
+var o=$("ok");o.textContent="Thank you. A place for "+$("nm").value.trim()+" in "+$("sb").value+" is requested. The school office will call "+$("ph").value+" within two days.";o.classList.add("show");o.focus();this.reset()});
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+})();
+</script>
+</body>
+</html>

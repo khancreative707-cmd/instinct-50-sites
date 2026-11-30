@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pgwire | Postgres, from the terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0803;--am:#ffb000;--dm:#9a6b00;--hi:#fff1c4;--er:#ff6a3d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg)}
+body{font-family:'IBM Plex Mono',monospace;color:var(--am);font-size:15px;line-height:1.55;display:flex;flex-direction:column}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 3px);z-index:50}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-bottom:1px solid var(--dm);font-size:13px;gap:10px;flex-wrap:wrap}
+.top b{font:400 26px VT323;letter-spacing:.06em;color:var(--hi)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:none;border:1px solid var(--dm);color:var(--am);font:500 12px 'IBM Plex Mono';padding:4px 10px;cursor:pointer}
+.chips button:hover{background:var(--am);color:var(--bg)}
+#screen{flex:1;overflow-y:auto;padding:18px;scrollbar-width:thin;scrollbar-color:var(--dm) var(--bg)}
+.line{white-space:pre-wrap;word-break:break-word}
+.dim{color:var(--dm)}.hi{color:var(--hi)}.er{color:var(--er)}
+.big{font:400 clamp(40px,8vw,92px)/.85 VT323;color:var(--hi);letter-spacing:.02em;margin:6px 0 10px;text-shadow:0 0 14px rgba(255,176,0,.5)}
+.row{display:flex;gap:8px;align-items:center;border-top:1px solid var(--dm);padding:10px 18px;background:#120d03}
+.row label{color:var(--hi);white-space:nowrap}
+#in{flex:1;background:none;border:0;color:var(--am);font:500 15px 'IBM Plex Mono';caret-color:var(--am);min-width:0}
+#in:focus{outline:none}
+.row button{background:var(--am);color:var(--bg);border:0;font:700 13px 'IBM Plex Mono';padding:6px 14px;cursor:pointer}
+.row button:hover{background:var(--hi)}
+a{color:var(--hi)}
+.cmd{cursor:pointer;color:var(--hi);text-decoration:underline;text-decoration-style:dotted}
+.cmd:hover{background:var(--am);color:var(--bg)}
+table{border-collapse:collapse;margin:6px 0}
+td,th{padding:2px 22px 2px 0;text-align:left;vertical-align:top}
+th{color:var(--hi);border-bottom:1px solid var(--dm)}
+.cur{display:inline-block;width:9px;height:1.1em;background:var(--am);vertical-align:text-bottom;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cur{animation:none}}
+@media(max-width:600px){body{font-size:13px}.row{padding:10px}.top{padding:8px 12px}}
+</style>
+</head>
+<body>
+<div class="top"><b>PGWIRE</b><div class="chips" id="chips"></div></div>
+<div id="screen" aria-live="polite" aria-label="Terminal output"></div>
+<form class="row" id="f" autocomplete="off"><label for="in" id="pr">guest@pgwire:~$</label><input id="in" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Terminal input"><button type="submit">RUN</button></form>
+<script>
+(function(){
+ var scr=document.getElementById("screen"),inp=document.getElementById("in"),pr=document.getElementById("pr");
+ var hist=[],hi=-1,mode=null,tmp={};
+ function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+ function out(html,cls){var d=document.createElement("div");d.className="line "+(cls||"");d.innerHTML=html;scr.appendChild(d);scr.scrollTop=scr.scrollHeight}
+ function c(name){return "<span class='cmd' data-c='"+name+"'>"+name+"</span>"}
+ var BANNER="PGWIRE";
+ var CMDS={
+  help:function(){out("Commands:\n  "+c("about")+"      what pgwire is\n  "+c("features")+"   what it does\n  "+c("install")+"    get it running in 30 seconds\n  "+c("pricing")+"    plans, in rupees and dollars\n  "+c("docs")+"       docs index. Try: docs connect\n  "+c("bench")+"      a live query benchmark\n  "+c("signup")+"     join the beta\n  "+c("whoami")+"    ...\n  "+c("clear")+"      wipe the screen\nTab completes. Up arrow repeats.")},
+  about:function(){out("pgwire is a Postgres client for people who live in terminals.\nOne static binary, 11 MB, no runtime. Written in Rust by four ex-Zerodha engineers in Bengaluru. v2.8.1, released 12 November 2026.\n\nIt connects over the wire protocol directly, caches your schema, and autocompletes columns before you finish typing them.")},
+  features:function(){out("<table><tr><th>feature</th><th>detail</th></tr><tr><td>schema-aware complete</td><td>tables, columns, FK joins</td></tr><tr><td>explain --visual</td><td>plan tree drawn in the terminal</td></tr><tr><td>tunnel</td><td>built-in SSH and AWS SSM tunnels</td></tr><tr><td>snapshots</td><td>save a result set, diff it later</td></tr><tr><td>readonly mode</td><td>safe by default on prod hosts</td></tr></table>")},
+  install:function(){out("$ curl -fsSL https://pgwire.example/install.sh | sh\n$ pgwire connect postgres://app@db.internal:5432/orders\n\n<span class='dim'>macOS (arm64, x86_64), Linux (musl), Windows via winget. Homebrew: brew install pgwire.</span>")},
+  pricing:function(){out("<table><tr><th>plan</th><th>india</th><th>global</th><th>includes</th></tr><tr><td>solo</td><td>Rs 0</td><td>$0</td><td>everything local, 1 saved connection</td></tr><tr><td>team</td><td>Rs 799/seat/mo</td><td>$9/seat/mo</td><td>shared snapshots, audit log, 50 connections</td></tr><tr><td>org</td><td>Rs 2,499/seat/mo</td><td>$29/seat/mo</td><td>SSO, on-prem licence server, support SLA</td></tr></table>\nAnnual billing is 2 months free. Students: "+c("signup")+" with a .edu or .ac.in address and ask for solo+.")},
+  docs:function(a){var D={connect:"pgwire connect URL [--readonly] [--tunnel ssh://bastion]\nReads PGPASSFILE. Respects sslmode=verify-full. Exit with \\q.",complete:"Completion needs a schema cache. Run \\refresh once per database. Cache is stored in ~/.pgwire/cache.",explain:"EXPLAIN is rendered as a tree. Use \\x to toggle expanded view. --visual shows cost bars.",snapshot:"\\snap save name saves the last result. \\snap diff a b prints added and removed rows."};
+   if(!a.length){out("docs topics: "+Object.keys(D).map(c).join(", ")+"\nType docs connect, docs complete, docs explain or docs snapshot.".replace(/docs (\w+)/g,function(m){return m}));return}
+   var t=a[0];if(D[t])out("<span class='hi'>docs/"+t+"</span>\n"+D[t]);else out("no such topic: "+esc(t)+". Try docs without arguments.","er")},
+  bench:function(){out("running 4 queries against orders_db (12.4M rows)...","dim");var q=[["SELECT count(*) FROM orders","38 ms"],["SELECT ... JOIN customers (idx)","54 ms"],["SELECT ... GROUP BY day","211 ms"],["EXPLAIN ANALYZE seq scan","1.9 s"]],i=0;var iv=setInterval(function(){if(i>=q.length){clearInterval(iv);out("done. median 132 ms. pgwire 2.8.1 on an M3 Air.","hi");return}out("  [ok] "+q[i][0].padEnd(34," ")+q[i][1]);i++},350)},
+  whoami:function(){out("guest. Probably someone who reads query plans for fun. Welcome.")},
+  clear:function(){scr.innerHTML=""},
+  signup:function(){mode="email";pr.textContent="email>";out("Beta signup. Enter your work email (or 'cancel'):")}
+ };
+ function banner(){out("<div class='big'>PGWIRE</div>");out("Postgres from the terminal. Type <span class='cmd' data-c='help'>help</span> or tap a command above.\n<span class='dim'>v2.8.1 / built in Bengaluru / MIT-licensed client</span>\n")}
+ function run(raw){var v=raw.trim();out("<span class='dim'>"+esc(pr.textContent)+"</span> "+esc(raw));if(!v)return;
+  if(mode==="email"){if(v==="cancel"){mode=null;pr.textContent="guest@pgwire:~$";out("cancelled.","dim");return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){out("invalid email. Try again or type cancel.","er");return}tmp.e=v;mode="team";pr.textContent="team size>";out("Team size (1 to 5000):");return}
+  if(mode==="team"){var n=parseInt(v,10);if(!(n>=1&&n<=5000)){out("enter a number from 1 to 5000.","er");return}mode=null;pr.textContent="guest@pgwire:~$";var seat=n>=50?"org":n>=5?"team":"solo";out("<span class='hi'>You are in.</span> Invite sent to "+esc(tmp.e)+". With "+n+" seat"+(n>1?"s":"")+" we suggest the <b>"+seat+"</b> plan. Beta key: PGW-"+Math.random().toString(36).slice(2,8).toUpperCase());return}
+  hist.push(v);hi=hist.length;var p=v.split(/\s+/),k=p[0].toLowerCase();if(CMDS[k])CMDS[k](p.slice(1));else out("pgwire: command not found: "+esc(k)+". Try help.","er")}
+ document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var v=inp.value;inp.value="";run(v)});
+ inp.addEventListener("keydown",function(e){if(e.key==="ArrowUp"&&!mode){e.preventDefault();if(hi>0){hi--;inp.value=hist[hi]}}if(e.key==="ArrowDown"&&!mode){e.preventDefault();if(hi<hist.length-1){hi++;inp.value=hist[hi]}else{hi=hist.length;inp.value=""}}
+  if(e.key==="Tab"){e.preventDefault();var m=Object.keys(CMDS).filter(function(k){return k.indexOf(inp.value)===0});if(m.length===1)inp.value=m[0]}});
+ scr.addEventListener("click",function(e){var t=e.target.closest("[data-c]");if(t){inp.value="";run(t.dataset.c);inp.focus()}});
+ var ch=document.getElementById("chips");["help","install","pricing","docs","bench","signup"].forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=function(){mode=null;pr.textContent="guest@pgwire:~$";run(k);inp.focus()};ch.appendChild(b)});
+ banner();run("about");
+ document.addEventListener("click",function(e){if(!e.target.closest("button,a,.cmd")&&getSelection().toString()==="")inp.focus()});
+})();
+</script>
+</body>
+</html>

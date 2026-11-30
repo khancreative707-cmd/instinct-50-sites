@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOCTURNE 26 | Berlin, 17 to 19 July</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#d9d9d4;--k:#000;--y:#e4ff1a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Space Mono',monospace;background:var(--c);color:var(--k);font-size:14px;line-height:1.5;overflow:hidden}
+a{color:inherit}
+.top{position:fixed;top:0;left:0;right:0;height:48px;background:var(--k);color:var(--c);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:10;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.top nav{display:flex;gap:18px}
+.top a{text-decoration:none}
+.top a:hover{color:var(--y)}
+.tmenu{display:none;background:none;border:2px solid var(--c);color:var(--c);font:700 12px 'Space Mono';padding:4px 10px;cursor:pointer}
+.rail{position:fixed;left:0;right:0;bottom:0;height:6px;background:var(--k);z-index:10}
+.rail i{display:block;height:100%;width:0;background:var(--y)}
+#track{position:absolute;top:48px;bottom:6px;left:0;right:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none}
+#track::-webkit-scrollbar{display:none}
+.panel{flex:0 0 auto;height:100%;border-right:4px solid var(--k);padding:32px;overflow-y:auto;scroll-snap-align:start;scrollbar-width:thin}
+.p-hero{width:max(100vw,900px);background:var(--y);position:relative}
+.p-hero h1{font:400 clamp(80px,17vw,300px)/.8 'Rubik Mono One';letter-spacing:-.04em;margin-top:2vh}
+.p-hero h1 span{display:block}
+.p-hero .meta{position:absolute;left:32px;bottom:32px;font-weight:700;font-size:18px;text-transform:uppercase;max-width:34ch}
+.p-hero .stamp{position:absolute;right:40px;bottom:40px;width:170px;height:170px;border:4px solid var(--k);border-radius:50%;display:grid;place-items:center;text-align:center;font:400 22px/1.1 'Rubik Mono One';transform:rotate(-12deg)}
+.p-lineup{width:max(70vw,760px);background:var(--c)}
+h2{font:400 clamp(30px,4vw,56px)/1 'Rubik Mono One';text-transform:uppercase;margin-bottom:18px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters button{font:700 13px 'Space Mono';text-transform:uppercase;border:3px solid var(--k);background:var(--c);padding:6px 12px;cursor:pointer}
+.filters button:hover{background:var(--k);color:var(--y)}
+.filters button.on{background:var(--k);color:var(--y)}
+.filters .sep{width:12px}
+.act{display:grid;grid-template-columns:90px 1fr 120px;gap:12px;padding:10px 0;border-top:3px solid var(--k);align-items:baseline}
+.act b{font:400 clamp(18px,2.2vw,30px) 'Rubik Mono One';text-transform:uppercase}
+.act .t{font-weight:700}
+.act .s{text-align:right;text-transform:uppercase;font-size:12px}
+.act:hover{background:var(--y)}
+.count{margin-top:12px;font-weight:700}
+.p-tix{width:max(48vw,520px);background:var(--k);color:var(--c)}
+.p-tix h2{color:var(--y)}
+.tier{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:14px 0;border-top:2px solid var(--c)}
+.tier h3{font:700 16px 'Space Mono';text-transform:uppercase}
+.tier small{display:block;font-weight:400;opacity:.7}
+.stepper button{width:34px;height:34px;border:2px solid var(--y);background:none;color:var(--y);font:700 18px 'Space Mono';cursor:pointer}
+.stepper button:hover{background:var(--y);color:var(--k)}
+.stepper span{display:inline-block;width:34px;text-align:center;font-weight:700}
+.sum{margin-top:18px;border-top:4px solid var(--y);padding-top:14px;display:grid;grid-template-columns:1fr auto;gap:4px}
+.sum .tot{font:400 32px 'Rubik Mono One';color:var(--y)}
+.promo{display:flex;gap:8px;margin-top:16px}
+.promo input{flex:1;padding:10px;font:700 14px 'Space Mono';border:2px solid var(--c);background:var(--k);color:var(--c);text-transform:uppercase}
+.promo button,.buy{font:700 14px 'Space Mono';text-transform:uppercase;background:var(--y);color:var(--k);border:0;padding:10px 16px;cursor:pointer}
+.promo button:hover,.buy:hover{background:var(--c)}
+.buy{margin-top:16px;width:100%;padding:16px;font-size:16px}
+.note{margin-top:10px;min-height:22px;font-weight:700}
+.p-info{width:max(46vw,520px);background:var(--c)}
+.q{border-top:3px solid var(--k)}
+.q button{display:flex;justify-content:space-between;width:100%;background:none;border:0;font:700 16px 'Space Mono';text-transform:uppercase;padding:14px 0;cursor:pointer;text-align:left}
+.q button:hover{color:#555}
+.q div{display:none;padding:0 0 14px;max-width:52ch}
+.q.open div{display:block}
+.q.open button span{transform:rotate(45deg)}
+.q button span{transition:transform .2s;display:inline-block}
+.p-news{width:max(40vw,460px);background:var(--y)}
+.p-news form{display:grid;gap:14px;max-width:420px}
+.p-news label{font-weight:700;text-transform:uppercase;font-size:12px}
+.p-news input{width:100%;padding:12px;border:3px solid var(--k);background:var(--y);font:700 16px 'Space Mono'}
+.p-news input:focus{outline:none;background:#fff}
+.p-news .go{font:700 16px 'Space Mono';background:var(--k);color:var(--y);border:0;padding:14px;cursor:pointer;text-transform:uppercase}
+.p-news .go:hover{background:#333}
+.p-news .m{font-weight:700;min-height:22px}
+.p-news .addr{margin-top:34px;font-size:13px}
+@media(max-width:860px){
+ body{overflow:auto}
+ .top{position:sticky}
+ .top nav{display:none;position:absolute;top:48px;left:0;right:0;background:var(--k);flex-direction:column;padding:14px 16px;gap:12px}
+ .top nav.open{display:flex}
+ .tmenu{display:block}
+ #track{position:static;display:block;overflow:visible}
+ .panel{width:100%!important;height:auto;border-right:0;border-bottom:4px solid var(--k);overflow:visible;padding:24px 16px}
+ .p-hero{min-height:calc(100vh - 48px)}
+ .p-hero h1{font-size:20vw}
+ .p-hero .stamp{width:120px;height:120px;font-size:15px;right:16px;bottom:100px}
+ .p-hero .meta{left:16px;bottom:24px;font-size:15px}
+ .rail{display:none}
+ .act{grid-template-columns:70px 1fr}
+ .act .s{grid-column:2;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="top"><span>NOCTURNE 26</span><button class="tmenu" id="tmenu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#lineup">Lineup</a><a href="#tickets">Tickets</a><a href="#info">Info</a><a href="#news">List</a></nav></div>
+<main id="track">
+ <section class="panel p-hero" id="top">
+  <h1><span>NOC</span><span>TURNE</span><span>26</span></h1>
+  <p class="meta">17 to 19 July. Funkhaus Nalepastrasse, Berlin. Three nights, two floors, no daylight on the main stage.</p>
+  <div class="stamp">SOLD<br>OUT<br>2025</div>
+ </section>
+ <section class="panel p-lineup" id="lineup">
+  <h2>Lineup</h2>
+  <div class="filters" id="filters"></div>
+  <div id="acts"></div>
+  <div class="count" id="count"></div>
+ </section>
+ <section class="panel p-tix" id="tickets">
+  <h2>Tickets</h2>
+  <div id="tiers"></div>
+  <div class="promo"><input id="promo" placeholder="Promo code" aria-label="Promo code"><button id="apply" type="button">Apply</button></div>
+  <div class="sum" id="sum"></div>
+  <button class="buy" id="buy" type="button">Reserve tickets</button>
+  <div class="note" id="note" role="status"></div>
+ </section>
+ <section class="panel p-info" id="info">
+  <h2>Info</h2>
+  <div id="faq"></div>
+ </section>
+ <section class="panel p-news" id="news">
+  <h2>The list</h2>
+  <form id="nf" novalidate>
+   <div><label for="ne">Email for the presale</label><input id="ne" type="email" autocomplete="email"></div>
+   <div><label for="nc">Home city</label><input id="nc" autocomplete="address-level2"></div>
+   <button class="go" type="submit">Join</button>
+   <div class="m" id="nm" role="status"></div>
+  </form>
+  <p class="addr">NOCTURNE GmbH<br>Nalepastrasse 18 to 50<br>12459 Berlin<br>info@nocturne26.example</p>
+ </section>
+</main>
+<div class="rail"><i id="bar"></i></div>
+<script>
+(function(){
+ var ACTS=[["Fri","23:00","Ilse Marchetti","Main"],["Fri","01:00","Dowsing Rod","Cellar"],["Fri","02:30","KASSEL//KID","Main"],["Fri","04:00","Oona Vale","Cellar"],["Sat","22:00","Hollow Bell","Cellar"],["Sat","00:00","Tomasz Reiter","Main"],["Sat","02:00","BAD GENERATOR","Main"],["Sat","04:30","Pelagia","Cellar"],["Sun","20:00","Mirage Union","Main"],["Sun","22:30","Anselm Roth","Cellar"],["Sun","01:00","Yara Okafor","Main"],["Sun","03:00","Total Eclipse of the Art","Cellar"]];
+ var day="All",stage="All";
+ var fl=document.getElementById("filters"),acts=document.getElementById("acts"),count=document.getElementById("count");
+ function btn(label,grp,val){var b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.g=grp;b.dataset.v=val;b.onclick=function(){if(grp==="d")day=val;else stage=val;draw()};fl.appendChild(b)}
+ ["All","Fri","Sat","Sun"].forEach(function(v){btn(v==="All"?"All days":v,"d",v)});var s=document.createElement("span");s.className="sep";fl.appendChild(s);["All","Main","Cellar"].forEach(function(v){btn(v==="All"?"All stages":v,"s",v)});
+ function draw(){[].forEach.call(fl.children,function(b){if(!b.dataset.g)return;b.classList.toggle("on",(b.dataset.g==="d"?day:stage)===b.dataset.v)});
+  acts.innerHTML="";var n=0;ACTS.forEach(function(a){if((day==="All"||a[0]===day)&&(stage==="All"||a[3]===stage)){n++;var d=document.createElement("div");d.className="act";d.innerHTML="<span class='t'>"+a[0]+" "+a[1]+"</span><b></b><span class='s'>"+a[3]+" floor</span>";d.querySelector("b").textContent=a[2];acts.appendChild(d)}});
+  count.textContent=n?n+" sets shown":"No sets match. Try another day or floor."}
+ draw();
+ var TIERS=[["Day pass","One night of your choice",65,0],["Weekend","All three nights",140,0],["Camp + Weekend","Weekend plus a tent pitch on the Spree",195,0]];
+ var q=[0,0,0],discount=0;var tiers=document.getElementById("tiers"),sum=document.getElementById("sum"),note=document.getElementById("note");
+ TIERS.forEach(function(t,i){var d=document.createElement("div");d.className="tier";d.innerHTML="<h3>"+t[0]+"<small>"+t[1]+"</small></h3><span>\u20AC"+t[2]+"</span><span class='stepper'><button type='button' aria-label='Fewer "+t[0]+"'>-</button><span id='q"+i+"'>0</span><button type='button' aria-label='More "+t[0]+"'>+</button></span>";var bs=d.querySelectorAll("button");bs[0].onclick=function(){q[i]=Math.max(0,q[i]-1);calc()};bs[1].onclick=function(){q[i]=Math.min(8,q[i]+1);calc()};tiers.appendChild(d)});
+ function calc(){var sub=0,n=0;q.forEach(function(v,i){document.getElementById("q"+i).textContent=v;sub+=v*TIERS[i][2];n+=v});var fee=n*4.5,disc=sub*discount;
+  sum.innerHTML="<span>Tickets ("+n+")</span><span>\u20AC"+sub.toFixed(2)+"</span><span>Discount</span><span>-\u20AC"+disc.toFixed(2)+"</span><span>Service fee</span><span>\u20AC"+fee.toFixed(2)+"</span><span class='tot'>Total</span><span class='tot'>\u20AC"+(sub-disc+fee).toFixed(2)+"</span>"}
+ calc();
+ document.getElementById("apply").onclick=function(){var v=document.getElementById("promo").value.trim().toUpperCase();if(v==="NACHT10"){discount=.1;note.textContent="NACHT10 applied. 10% off.";}else{discount=0;note.textContent=v?"Code not recognised.":"Enter a code first."}calc()};
+ document.getElementById("buy").onclick=function(){var n=q[0]+q[1]+q[2];if(!n){note.textContent="Pick at least one ticket.";return}note.textContent="Reserved "+n+" ticket"+(n>1?"s":"")+" for 15 minutes. Reference NCT-"+(40000+Math.floor(Math.random()*9999))+".";};
+ var FAQ=[["Where is it?","Funkhaus Nalepastrasse, a former East German radio complex on the Spree. Tram 21 or S-Bahn Schöneweide, then a 12 minute walk."],["What time are doors?","Friday 22:00, Saturday 21:00, Sunday 19:00. Last entry is 03:00."],["Is there an age limit?","18 and over. Bring photo ID. No ID, no entry, no refund."],["Can I bring a camera?","Phones are fine. Professional cameras and any filming on the dance floor are not."],["Accessibility","Both floors are step free. A quiet room and free carer tickets are available; write to access@nocturne26.example."]];
+ var faq=document.getElementById("faq");
+ FAQ.forEach(function(f){var d=document.createElement("div");d.className="q";d.innerHTML="<button type='button' aria-expanded='false'>"+f[0]+"<span>+</span></button><div></div>";d.querySelector("div").textContent=f[1];d.querySelector("button").onclick=function(e){var o=d.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o)};faq.appendChild(d)});
+ var nf=document.getElementById("nf"),nm=document.getElementById("nm");
+ nf.addEventListener("submit",function(e){e.preventDefault();var em=ne.value.trim(),c=nc.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){nm.textContent="That email does not look right.";return}
+  if(c.length<2){nm.textContent="Add your home city.";return}
+  nm.textContent="You are on the list, "+c+". Presale code arrives 1 March.";nf.reset()});
+ var track=document.getElementById("track"),bar=document.getElementById("bar");
+ track.addEventListener("wheel",function(e){if(innerWidth>860&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){var p=e.target.closest(".panel");if(p&&p.scrollHeight>p.clientHeight+4&&((e.deltaY>0&&p.scrollTop+p.clientHeight<p.scrollHeight-1)||(e.deltaY<0&&p.scrollTop>0)))return;e.preventDefault();track.scrollLeft+=e.deltaY}},{passive:false});
+ track.addEventListener("scroll",function(){var m=track.scrollWidth-track.clientWidth;bar.style.width=(m>0?track.scrollLeft/m*100:0)+"%"});
+ var tm=document.getElementById("tmenu"),nav=document.getElementById("nav");
+ tm.onclick=function(){tm.setAttribute("aria-expanded",nav.classList.toggle("open"))};
+ [].forEach.call(nav.querySelectorAll("a"),function(a){a.onclick=function(e){e.preventDefault();nav.classList.remove("open");var t=document.querySelector(a.getAttribute("href"));if(innerWidth>860)track.scrollTo({left:t.offsetLeft,behavior:"smooth"});else t.scrollIntoView({behavior:"smooth"})}});
+})();
+</script>
+</body>
+</html>

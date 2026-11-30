@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fjord Cabins | Cabin rentals in Hardanger, Norway</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;600;800&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--w:#fbfaf7;--p:#a6784a;--k:#232a2e;--g:#e6e3dc;--d:#8a8f90}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--w);color:var(--k);font:300 18px/1.65 'Source Sans 3',sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 6vw}
+.lg{font:800 20px Epilogue;letter-spacing:-.02em}
+nav{display:flex;gap:28px;font-size:15px;font-weight:400}nav a{color:var(--k);text-decoration:none}nav a:hover{color:var(--p)}
+.mb{display:none;background:none;border:1px solid var(--k);padding:6px 14px;font:400 14px 'Source Sans 3';cursor:pointer}
+.in{padding:60px 6vw 30px;max-width:900px}
+h1{font:800 clamp(40px,6vw,80px)/1 Epilogue;letter-spacing:-.04em}
+.in p{margin-top:16px;max-width:520px;color:#555}
+h2{font:600 clamp(26px,3vw,36px) Epilogue;letter-spacing:-.02em;padding:30px 6vw 10px}
+.list{padding:0 6vw}
+.cb{display:grid;grid-template-columns:90px 1fr auto;gap:20px;padding:22px 0;border-top:1px solid var(--g);align-items:center}
+.cb:last-child{border-bottom:1px solid var(--g)}
+.cb svg{width:90px;height:70px}
+.cb h3{font:600 22px Epilogue}
+.cb p{font-size:16px;color:#666}
+.cb .pr{font:600 20px Epilogue;text-align:right}
+.cb .pr small{display:block;font:300 13px 'Source Sans 3';color:var(--d)}
+.cb button{margin-top:6px;border:1px solid var(--k);background:var(--w);padding:6px 16px;font:400 14px 'Source Sans 3';cursor:pointer;color:var(--k)}
+.cb button:hover,.cb button[aria-pressed=true]{background:var(--k);color:var(--w)}
+.bk{padding:30px 6vw 60px;max-width:760px}
+.cal{border:1px solid var(--g);padding:18px;margin:12px 0}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ch button{background:none;border:1px solid var(--g);padding:4px 12px;cursor:pointer;font:400 16px 'Source Sans 3';color:var(--k)}
+.ch button:hover{border-color:var(--k)}
+.gr{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.gr b{font-weight:400;font-size:12px;color:var(--d);padding:4px 0}
+.gr button{aspect-ratio:1;border:0;background:var(--w);font:400 15px 'Source Sans 3';cursor:pointer;color:var(--k);min-height:34px}
+.gr button:hover:not(:disabled){background:var(--g)}
+.gr button:disabled{color:#c5c5c0;cursor:not-allowed;text-decoration:line-through}
+.gr button.in{background:#ecdfd0}.gr button.end{background:var(--p);color:#fff}
+.sum{font:600 17px Epilogue;margin:8px 0 14px;min-height:28px}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:3px}
+input,select{width:100%;min-width:0;padding:11px;border:1px solid var(--k);background:#fff;font:300 17px 'Source Sans 3'}
+input:focus,select:focus{outline:3px solid var(--p)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}form .w{grid-column:1/3}
+.bad{border-color:#b3261e!important}
+.er{color:#b3261e;font-size:14px;min-height:18px}
+.go{background:var(--k);color:var(--w);border:0;padding:13px 30px;font:600 16px Epilogue;cursor:pointer}
+.go:hover{background:var(--p)}
+#ok{display:none;margin-top:14px;border-left:4px solid var(--p);padding:8px 16px;background:var(--g)}#ok.show{display:block}
+footer{padding:22px 6vw;font-size:14px;color:var(--d);border-top:1px solid var(--g)}
+@media(max-width:700px){.mb{display:block}header{position:relative}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--w);flex-direction:column;padding:14px 6vw;border-bottom:1px solid var(--g);z-index:5}nav.open{display:flex}
+ .cb{grid-template-columns:70px 1fr}.cb svg{width:70px;height:56px}.cb .pr{grid-column:1/3;text-align:left}form{grid-template-columns:1fr}form .w{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><span class="lg">Fjord Cabins</span><button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#cabins">Cabins</a><a href="#book">Book</a></nav></header>
+<section class="in"><h1>Three cabins, one fjord.</h1><p>Timber cabins on the Hardanger fjord, an hour east of Bergen. Wood stoves, wool blankets and a jetty for swimming. Open all year.</p></section>
+<h2 id="cabins">The cabins</h2>
+<div class="list" id="ls"></div>
+<section class="bk" id="book"><h2 style="padding:0">Choose your dates</h2><p id="cn" style="color:#666">Select a cabin above, then your arrival and departure days.</p>
+<div class="cal" id="cal"></div><div class="sum" id="sm" aria-live="polite"></div>
+<form id="bf" novalidate><div><label for="nm">Name</label><input id="nm" autocomplete="name"><div class="er" id="e-nm"></div></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email"><div class="er" id="e-em"></div></div><div><label for="gs">Guests</label><select id="gs"></select></div><div class="w"><div class="er" id="e-bk"></div><button class="go" type="submit">Request booking</button></div></form><div id="ok" role="status" tabindex="-1"></div></section>
+<footer>Fjord Cabins AS, Kinsarvikvegen 14, 5780 Kinsarvik, Norway | Org. nr. 912 345 678 | hei@fjordcabins.example</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var C=[["Bjørk","Two guests. One room, a loft bed, a wood stove.",2,1450,[3,9,10]],["Furu","Four guests. Two bedrooms and a hot tub on the deck.",4,2350,[1,2,15,16]],["Fjell","Six guests. Three bedrooms and a sauna by the water.",6,3400,[5,6,7,20]]];
+var cur=-1,ci=null,co=null,vy,vm;
+var t=new Date();vy=t.getFullYear();vm=t.getMonth();var today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+function nok(n){return Math.round(n).toLocaleString("en-US").replace(/,/g," ")}
+var ls=$("ls"),bt=[];C.forEach(function(c,i){var d=document.createElement("div");d.className="cb";d.innerHTML="<svg viewBox='0 0 90 70' aria-hidden='true'><path d='M5 65V35L45 8L85 35V65Z' fill='none' stroke='#232a2e' stroke-width='3'/><rect x='36' y='42' width='18' height='23' fill='#a6784a'/><rect x='14' y='38' width='12' height='12' fill='none' stroke='#232a2e' stroke-width='2'/></svg><div><h3></h3><p></p></div><div class='pr'>NOK "+nok(c[3])+"<small>per night</small><button type='button' aria-pressed='false'>Choose</button></div>";d.querySelector("h3").textContent=c[0];d.querySelector("p").textContent=c[1];var b=d.querySelector("button");b.onclick=function(){cur=i;ci=co=null;bt.forEach(function(x,k){x.setAttribute("aria-pressed",k===i);x.textContent=k===i?"Chosen":"Choose"});$("cn").textContent=c[0]+" selected. Pick arrival, then departure.";var g=$("gs");g.innerHTML="";for(var n=1;n<=c[2];n++){var o=document.createElement("option");o.textContent=n;g.appendChild(o)}cal()};ls.appendChild(d);bt.push(b)});
+function booked(i,d){return C[cur][4].indexOf(d.getDate())>-1&&d.getMonth()===(t.getMonth()+1)%12}
+function cal(){var M=["January","February","March","April","May","June","July","August","September","October","November","December"],f=new Date(vy,vm,1),n=new Date(vy,vm+1,0).getDate(),off=(f.getDay()+6)%7;
+ var h="<div class='ch'><button type='button' id='pv' aria-label='Previous month'>&lt;</button><b>"+M[vm]+" "+vy+"</b><button type='button' id='nx' aria-label='Next month'>&gt;</button></div><div class='gr'>"+["Mo","Tu","We","Th","Fr","Sa","Su"].map(function(x){return "<b>"+x+"</b>"}).join("");
+ for(var i=0;i<off;i++)h+="<span></span>";for(var d=1;d<=n;d++){var dt=new Date(vy,vm,d),dis=dt<today||cur<0||(cur>=0&&C[cur][4].indexOf(d)>-1),cl="";if(ci&&+dt===+ci)cl="end";else if(co&&+dt===+co)cl="end";else if(ci&&co&&dt>ci&&dt<co)cl="in";h+="<button type='button' data-d='"+(+dt)+"' class='"+cl+"'"+(dis?" disabled":"")+">"+d+"</button>"}
+ $("cal").innerHTML=h+"</div>";$("pv").onclick=function(){vm--;if(vm<0){vm=11;vy--}cal()};$("nx").onclick=function(){vm++;if(vm>11){vm=0;vy++}cal()};
+ [].forEach.call($("cal").querySelectorAll(".gr button"),function(b){b.onclick=function(){var d=new Date(+b.dataset.d);if(!ci||co||d<=ci){ci=d;co=null}else co=d;cal();sum()}});sum()}
+function sum(){if(cur<0){$("sm").textContent="";return}if(ci&&co){var n=Math.round((co-ci)/864e5);$("sm").textContent=n+" night"+(n>1?"s":"")+", NOK "+nok(n*C[cur][3])}else if(ci)$("sm").textContent="Arrival chosen. Pick departure.";else $("sm").textContent=""}
+cal();
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+$("bf").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,x){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":x;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Enter your name.");c("em",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("em").value),"Enter a valid email.");
+var ok=cur>=0&&ci&&co;$("e-bk").textContent=ok?"":"Choose a cabin and both dates.";if(!ok)bad=true;
+if(!bad){var d=new Date(ci);d.setDate(d.getDate()+1);while(d<co){if(C[cur][4].indexOf(d.getDate())>-1){$("e-bk").textContent="Those dates include a booked night. Pick other dates.";bad=true;break}d.setDate(d.getDate()+1)}}
+if(bad){var f=document.querySelector("#bf .bad");if(f)f.focus();return}
+var n=Math.round((co-ci)/864e5),o=$("ok");o.textContent=C[cur][0]+" requested for "+n+" night"+(n>1?"s":"")+", "+ci.toDateString()+" to "+co.toDateString()+". NOK "+nok(n*C[cur][3])+". We confirm to "+$("em").value+" within a day.";o.classList.add("show");o.focus();ci=co=null;cal();this.reset()});
+})();
+</script>
+</body>
+</html>

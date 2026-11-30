@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln &amp; Cloth | Ceramics and textiles, Kyoto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--clay:#b4623a;--indigo:#1f2f4d;--rice:#f4efe4;--ink:#231d18;--sand:#e5dac4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--rice);color:var(--ink);font-size:16px;line-height:1.65}
+a{color:inherit}
+header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:18px 4vw;border-bottom:1px solid var(--ink);position:sticky;top:0;background:var(--rice);z-index:20}
+.lg{font:800 24px 'Shippori Mincho';letter-spacing:.06em;text-decoration:none}
+header nav{display:flex;gap:26px;justify-content:center;font-weight:500}
+header nav a{text-decoration:none}header nav a:hover{color:var(--clay)}
+.cartbtn{background:var(--indigo);color:var(--rice);border:0;font:500 14px 'Zen Kaku Gothic New';padding:9px 16px;cursor:pointer}
+.cartbtn:hover{background:var(--clay)}
+.mb{display:none;background:none;border:1px solid var(--ink);padding:7px 12px;font:500 13px 'Zen Kaku Gothic New';cursor:pointer}
+.intro{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:7vh 4vw 5vh;align-items:end}
+.intro h1{grid-column:1/9;font:800 clamp(44px,8vw,126px)/.98 'Shippori Mincho';letter-spacing:-.02em}
+.intro h1 em{font-style:normal;color:var(--clay)}
+.intro p{grid-column:9/13;max-width:34ch}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 4vw;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.bar button{font:500 14px 'Zen Kaku Gothic New';border:1px solid var(--ink);background:none;padding:6px 14px;cursor:pointer;border-radius:99px}
+.bar button:hover{background:var(--sand)}
+.bar button.on{background:var(--ink);color:var(--rice)}
+.bar .sp{flex:1}
+.bar label{font-size:13px}
+.bar select{font:500 14px 'Zen Kaku Gothic New';padding:6px 10px;border:1px solid var(--ink);background:var(--rice)}
+.cols{columns:4 260px;column-gap:22px;padding:34px 4vw 80px}
+.item{break-inside:avoid;margin-bottom:26px;position:relative}
+.pic{display:block;width:100%;border:0;padding:0;cursor:pointer;background:var(--sand);position:relative;overflow:hidden}
+.pic svg{display:block;width:100%;height:auto;transition:transform .5s}
+.pic:hover svg{transform:scale(1.05)}
+.item h3{font:600 20px 'Shippori Mincho';margin-top:10px}
+.item .m{font-size:13px;color:#6b5f52}
+.item .r{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.pr{font-weight:700}
+.act{display:flex;gap:6px}
+.act button{font:500 13px 'Zen Kaku Gothic New';border:1px solid var(--ink);background:none;padding:5px 10px;cursor:pointer}
+.act button:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+.act .w.on{background:var(--clay);border-color:var(--clay);color:#fff}
+.empty{padding:60px 4vw;font:600 22px 'Shippori Mincho'}
+.story{background:var(--indigo);color:var(--rice);padding:80px 4vw;display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.story h2{grid-column:1/6;font:800 clamp(30px,4vw,56px)/1.05 'Shippori Mincho'}
+.story p{grid-column:7/12;font-size:17px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--rice);border-left:2px solid var(--ink);z-index:60;transform:translateX(100%);transition:transform .35s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer h2{font:800 26px 'Shippori Mincho';padding:20px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center}
+.drawer h2 button{font:500 13px 'Zen Kaku Gothic New';border:1px solid var(--ink);background:none;padding:6px 12px;cursor:pointer}
+.dl{flex:1;overflow:auto;padding:10px 20px}
+.dl .ln{display:grid;grid-template-columns:1fr auto;gap:4px;padding:12px 0;border-bottom:1px dashed var(--ink)}
+.ln .q button{width:26px;height:26px;border:1px solid var(--ink);background:none;cursor:pointer}
+.ln .q span{display:inline-block;width:28px;text-align:center}
+.df{padding:20px;border-top:1px solid var(--ink)}
+.df div{display:flex;justify-content:space-between}
+.df .t{font:800 24px 'Shippori Mincho';margin-top:6px}
+.df input{width:100%;padding:10px;border:1px solid var(--ink);background:#fff;margin:10px 0 0;font:16px 'Zen Kaku Gothic New'}
+.df .go{margin-top:10px;width:100%;background:var(--clay);color:#fff;border:0;padding:13px;font:700 15px 'Zen Kaku Gothic New';cursor:pointer}
+.df .go:hover{background:var(--indigo)}
+.df .msg{min-height:22px;margin-top:8px;font-weight:500}
+.scrim{position:fixed;inset:0;background:rgba(35,29,24,.5);z-index:55;display:none}
+.scrim.on{display:block}
+footer{padding:24px 4vw;border-top:1px solid var(--ink);display:flex;justify-content:space-between;font-size:13px;gap:10px}
+@media(max-width:860px){
+ header{grid-template-columns:1fr auto auto;padding:14px 18px}
+ header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--rice);flex-direction:column;padding:14px 18px;gap:12px;border-bottom:1px solid var(--ink)}
+ header nav.open{display:flex}
+ .mb{display:block}
+ .intro{padding:5vh 18px 4vh}.intro h1,.intro p{grid-column:1/13}
+ .bar{padding:12px 18px}.cols{padding:24px 18px 60px;columns:2 140px;column-gap:14px}
+ .story{padding:50px 18px}.story h2,.story p{grid-column:1/13}
+ footer{flex-direction:column;padding:18px}
+}
+</style>
+</head>
+<body>
+<header><a class="lg" href="#top">窯と布 Kiln &amp; Cloth</a><nav id="nav"><a href="#shop">Shop</a><a href="#story">Studio</a></nav><button class="mb" id="mb" aria-expanded="false" aria-controls="nav">Menu</button><button class="cartbtn" id="cb" type="button">Basket (<span id="cc">0</span>)</button></header>
+<main id="top">
+<section class="intro"><h1>Made by hand, <em>fired</em> and folded.</h1><p>Stoneware from a wood kiln in Shigaraki and linen dyed in indigo vats in Kameoka. Thirty-two pieces a season. When they are gone, they are gone.</p></section>
+<div class="bar" id="shop" role="group" aria-label="Filter and sort"><span id="fl"></span><span class="sp"></span><label for="so">Sort</label><select id="so"><option value="n">Featured</option><option value="a">Price, low to high</option><option value="d">Price, high to low</option></select></div>
+<div class="cols" id="cols"></div>
+<section class="story" id="story"><h2>Two crafts, one studio on Teramachi.</h2><p>Hiro Tanabe throws and fires the ceramics. Sachiko Mori dyes and weaves the cloth. We share a workshop above a tea merchant and a rule: nothing leaves the studio that we would not use ourselves. Visits by appointment, Thursday to Sunday, 11:00 to 17:00. Free worldwide shipping over 30,000 yen, otherwise 1,800 yen.</p></section>
+</main>
+<footer><span>Kiln &amp; Cloth, 214 Teramachi-dori, Nakagyo-ku, Kyoto 604-8042</span><span>+81 75 221 0471</span></footer>
+<div class="scrim" id="sc"></div>
+<aside class="drawer" id="dr" aria-label="Basket"><h2>Basket<button id="cx" type="button">Close</button></h2><div class="dl" id="dl"></div><div class="df" id="df"></div></aside>
+<script>
+(function(){
+ var P=[
+  {id:1,n:"Ash-glaze tea bowl",c:"Ceramics",p:6800,m:"Shigaraki stoneware, 11 cm",t:"bowl"},
+  {id:2,n:"Indigo noren curtain",c:"Textiles",p:14500,m:"Hand-dyed linen, 85 x 150 cm",t:"cloth"},
+  {id:3,n:"Tall sake flask",c:"Ceramics",p:9200,m:"Wood-fired, 18 cm",t:"flask"},
+  {id:4,n:"Linen table runner",c:"Textiles",p:8400,m:"Undyed Omi linen, 40 x 180 cm",t:"runner"},
+  {id:5,n:"Dinner plate, set of 2",c:"Ceramics",p:12600,m:"Iron-slip glaze, 26 cm",t:"plate"},
+  {id:6,n:"Shibori napkins, four",c:"Textiles",p:5600,m:"Indigo shibori cotton, 45 cm",t:"napkin"},
+  {id:7,n:"Flat vase",c:"Ceramics",p:7800,m:"Shino glaze, 22 cm",t:"vase"},
+  {id:8,n:"Kameoka tote",c:"Textiles",p:6200,m:"Heavy cotton, indigo, 36 cm",t:"tote"}
+ ];
+ var COL={Ceramics:["#b4623a","#d7a77c"],Textiles:["#1f2f4d","#4a6491"]};
+ function art(p,i){var c=COL[p.c],a=c[0],b=c[1],h=[260,320,230,300,280,340,250,310][i%8],s="<svg viewBox='0 0 240 "+h+"' xmlns='http://www.w3.org/2000/svg'><rect width='240' height='"+h+"' fill='#e5dac4'/>",cx=120,cy=h/2+10;
+  if(p.t==="bowl")s+="<path d='M50 "+(cy-30)+" H190 Q185 "+(cy+60)+" 120 "+(cy+70)+" Q55 "+(cy+60)+" 50 "+(cy-30)+"Z' fill='"+a+"'/><ellipse cx='120' cy='"+(cy-30)+"' rx='70' ry='12' fill='"+b+"'/>";
+  else if(p.t==="flask")s+="<path d='M104 "+(cy-90)+" H136 V"+(cy-50)+" Q170 "+(cy-20)+" 168 "+(cy+60)+" Q120 "+(cy+80)+" 72 "+(cy+60)+" Q70 "+(cy-20)+" 104 "+(cy-50)+"Z' fill='"+a+"'/>";
+  else if(p.t==="plate")s+="<ellipse cx='120' cy='"+cy+"' rx='86' ry='86' fill='"+a+"'/><ellipse cx='120' cy='"+cy+"' rx='56' ry='56' fill='"+b+"'/>";
+  else if(p.t==="vase")s+="<path d='M80 "+(cy+80)+" Q60 "+cy+" 100 "+(cy-70)+" H140 Q180 "+cy+" 160 "+(cy+80)+"Z' fill='"+a+"'/><path d='M120 "+(cy-70)+" V"+(cy-100)+"' stroke='"+b+"' stroke-width='6'/>";
+  else if(p.t==="cloth"){s+="<rect x='40' y='30' width='160' height='"+(h-60)+"' fill='"+a+"'/>";for(var k=0;k<7;k++)s+="<path d='M40 "+(50+k*34)+" Q120 "+(30+k*34)+" 200 "+(50+k*34)+"' stroke='"+b+"' stroke-width='3' fill='none'/>"}
+  else if(p.t==="runner"){s+="<rect x='30' y='"+(cy-40)+"' width='180' height='80' fill='#f4efe4' stroke='"+a+"' stroke-width='2'/>";for(var q=0;q<9;q++)s+="<path d='M"+(36+q*20)+" "+(cy-40)+" V"+(cy+40)+"' stroke='"+b+"' stroke-width='2'/>"}
+  else if(p.t==="napkin"){for(var z=0;z<4;z++)s+="<rect x='"+(40+z*14)+"' y='"+(40+z*22)+"' width='140' height='140' fill='"+(z%2?b:a)+"' stroke='#f4efe4' stroke-width='2' transform='rotate("+(z*7-10)+" 120 "+cy+")'/>"}
+  else s+="<rect x='60' y='"+(cy-40)+"' width='120' height='110' fill='"+a+"'/><path d='M85 "+(cy-40)+" Q120 "+(cy-110)+" 155 "+(cy-40)+"' stroke='"+b+"' stroke-width='8' fill='none'/>";
+  return s+"</svg>"}
+ var cat="All",sort="n",cart={},wish={};
+ var fl=document.getElementById("fl"),cols=document.getElementById("cols");
+ ["All","Ceramics","Textiles","Wishlist"].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.dataset.c=c;b.onclick=function(){cat=c;draw()};fl.appendChild(b);fl.appendChild(document.createTextNode(" "))});
+ document.getElementById("so").onchange=function(e){sort=e.target.value;draw()};
+ function yen(n){return "\u00A5"+n.toLocaleString("en-US")}
+ function draw(){[].forEach.call(fl.querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.c===cat);if(b.dataset.c==="Wishlist")b.textContent="Wishlist ("+Object.keys(wish).length+")"});
+  var L=P.filter(function(p){return cat==="All"||(cat==="Wishlist"?wish[p.id]:p.c===cat)});if(sort==="a")L.sort(function(a,b){return a.p-b.p});if(sort==="d")L.sort(function(a,b){return b.p-a.p});
+  cols.innerHTML="";if(!L.length){cols.innerHTML="<p class='empty'>"+(cat==="Wishlist"?"Nothing saved yet. Tap Save on a piece.":"Nothing here.")+"</p>";return}
+  L.forEach(function(p,i){var d=document.createElement("article");d.className="item";d.innerHTML="<button class='pic' type='button' aria-label='Add "+p.n+" to basket'>"+art(p,p.id-1)+"</button><h3></h3><div class='m'></div><div class='r'><span class='pr'>"+yen(p.p)+"</span><span class='act'><button type='button' class='w"+(wish[p.id]?" on":"")+"'>"+(wish[p.id]?"Saved":"Save")+"</button><button type='button' class='a'>Add</button></span></div>";
+   d.querySelector("h3").textContent=p.n;d.querySelector(".m").textContent=p.c+". "+p.m;
+   d.querySelector(".w").onclick=function(){if(wish[p.id])delete wish[p.id];else wish[p.id]=1;draw()};
+   var add=function(){cart[p.id]=(cart[p.id]||0)+1;cnt();dr(true)};d.querySelector(".a").onclick=add;d.querySelector(".pic").onclick=add;cols.appendChild(d)})}
+ var dl=document.getElementById("dl"),df=document.getElementById("df"),drw=document.getElementById("dr"),sc=document.getElementById("sc");
+ function cnt(){var n=0;Object.keys(cart).forEach(function(k){n+=cart[k]});document.getElementById("cc").textContent=n;return n}
+ function dr(o){if(o){render();drw.classList.add("open");sc.classList.add("on")}else{drw.classList.remove("open");sc.classList.remove("on")}}
+ function render(){dl.innerHTML="";var sub=0,n=0;Object.keys(cart).forEach(function(k){var p=P.filter(function(x){return x.id==k})[0],q=cart[k];if(!q)return;n+=q;sub+=p.p*q;var d=document.createElement("div");d.className="ln";d.innerHTML="<b></b><span>"+yen(p.p*q)+"</span><span class='q'><button type='button' aria-label='Less'>-</button><span>"+q+"</span><button type='button' aria-label='More'>+</button></span>";d.querySelector("b").textContent=p.n;var bs=d.querySelectorAll("button");bs[0].onclick=function(){cart[k]--;if(!cart[k])delete cart[k];cnt();render();draw()};bs[1].onclick=function(){cart[k]++;cnt();render()};dl.appendChild(d)});
+  if(!n)dl.innerHTML="<p style='padding:20px 0'>Your basket is empty.</p>";
+  var ship=!n?0:sub>=30000?0:1800,tax=Math.round(sub*.1/1.1);
+  df.innerHTML="<div><span>Subtotal</span><span>"+yen(sub)+"</span></div><div><span>Shipping</span><span>"+(ship?yen(ship):"Free")+"</span></div><div><span>Includes 10% tax</span><span>"+yen(tax)+"</span></div><div class='t'><span>Total</span><span>"+yen(sub+ship)+"</span></div><input id='em' type='email' placeholder='Email for the receipt' aria-label='Email'><button class='go' type='button' id='co'>Place order</button><div class='msg' id='ms' role='status'></div>";
+  document.getElementById("co").onclick=function(){var ms=document.getElementById("ms"),em=document.getElementById("em").value.trim();if(!n){ms.textContent="Add something first.";return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){ms.textContent="Enter a valid email.";return}ms.textContent="Order KC-"+(1000+Math.floor(Math.random()*8999))+" placed. Receipt sent to "+em+".";cart={};cnt();setTimeout(function(){dl.innerHTML="<p style='padding:20px 0'>Thank you. Your basket is empty.</p>"},0)}}
+ document.getElementById("cb").onclick=function(){dr(true)};document.getElementById("cx").onclick=function(){dr(false)};sc.onclick=function(){dr(false)};document.addEventListener("keydown",function(e){if(e.key==="Escape")dr(false)});
+ var nav=document.getElementById("nav"),mb=document.getElementById("mb");mb.onclick=function(){mb.setAttribute("aria-expanded",nav.classList.toggle("open"))};[].forEach.call(nav.querySelectorAll("a"),function(a){a.onclick=function(){nav.classList.remove("open")}});
+ draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refill | Zero-waste store, Indiranagar, Bengaluru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1f6b3a;--c:#f3efdf;--i:#16251b;--l:#c7dfa8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--c);color:var(--i);font:400 17px/1.6 Rubik,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;border-bottom:2px solid var(--i)}
+.lg{font:700 24px 'Space Mono',monospace;color:var(--g)}
+nav{display:flex;gap:24px;font:400 14px 'Space Mono',monospace}nav a{color:var(--i);text-decoration:none}nav a:hover{color:var(--g);text-decoration:underline}
+.mb{display:none;border:2px solid var(--i);background:none;padding:6px 14px;font:700 13px 'Space Mono',monospace;cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--i)}
+.hl{padding:60px 5vw;border-right:2px solid var(--i)}
+h1{font:700 clamp(36px,5vw,66px)/1.05 'Space Mono',monospace;color:var(--g)}
+.hl p{margin-top:18px;max-width:480px}
+.hr{background:var(--g);display:flex;align-items:center;justify-content:center;padding:30px}
+.hr svg{width:100%;max-width:300px;height:auto}
+h2{font:700 clamp(26px,3.4vw,40px) 'Space Mono',monospace;margin-bottom:10px}
+section{padding:50px 5vw}
+.ls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:2px solid var(--i);margin-top:20px}
+.ls div{padding:16px;border-right:2px solid var(--i);border-bottom:2px solid var(--i);margin:-1px -1px 0 0}
+.ls b{font:700 16px 'Space Mono',monospace;display:block}.ls span{color:var(--g);font-weight:600}
+.calc{background:var(--l);border-top:2px solid var(--i);border-bottom:2px solid var(--i)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:20px}
+.row{margin-bottom:18px}
+.row label{font:700 13px 'Space Mono',monospace;display:flex;justify-content:space-between;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--g)}
+.res{background:var(--i);color:var(--c);padding:26px}
+.res .n{font:700 clamp(38px,5vw,60px)/1 'Space Mono',monospace;color:var(--l)}
+.res p{margin-top:8px;font-size:15px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:680px;margin-top:16px}form .w{grid-column:1/3}
+label.f{font:700 13px 'Space Mono',monospace;display:block;margin-bottom:4px}
+input[type=text],input[type=email],select{width:100%;min-width:0;padding:11px;border:2px solid var(--i);background:#fff;font:400 16px Rubik}
+input:focus,select:focus{outline:3px solid var(--g)}
+.bad{border-color:#c00!important}.er{color:#b00;font-size:13px;min-height:18px}
+.go{background:var(--g);color:#fff;border:2px solid var(--i);padding:13px 28px;font:700 14px 'Space Mono',monospace;cursor:pointer}.go:hover{background:var(--i)}
+#ok{display:none;margin-top:14px;background:var(--l);border:2px solid var(--i);padding:12px 16px;max-width:680px}#ok.show{display:block}
+footer{background:var(--i);color:#cfd9c4;padding:20px 5vw;font:400 13px 'Space Mono',monospace}
+@media(max-width:760px){.mb{display:block}header{position:relative}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--c);border-bottom:2px solid var(--i);flex-direction:column;padding:12px 5vw 16px;z-index:5}nav.open{display:flex}
+ .hero{grid-template-columns:1fr}.hl{border-right:0;border-bottom:2px solid var(--i);padding:40px 5vw}.hr svg{max-width:180px}.cg{grid-template-columns:1fr}form{grid-template-columns:1fr}form .w{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><span class="lg">refill.</span><button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#stock">What we refill</a><a href="#calc">Savings</a><a href="#bring">Bring a jar</a></nav></header>
+<div class="hero"><div class="hl"><h1>Bring a jar. Leave with less waste.</h1><p>Refill is a zero-waste shop at 12th Main, Indiranagar. Dals, millets, cold-pressed oils, soaps and cleaners, sold by weight into your own containers. Open 9 am to 8 pm, every day.</p></div>
+<div class="hr"><svg viewBox="0 0 200 240" role="img" aria-label="A glass jar being filled with grain"><rect x="50" y="50" width="100" height="170" rx="14" fill="none" stroke="#f3efdf" stroke-width="6"/><rect x="60" y="22" width="80" height="26" rx="4" fill="#f3efdf"/><rect x="56" y="120" width="88" height="94" rx="8" fill="#c7dfa8"/><circle cx="80" cy="150" r="5" fill="#1f6b3a"/><circle cx="110" cy="170" r="5" fill="#1f6b3a"/><circle cx="125" cy="140" r="5" fill="#1f6b3a"/><circle cx="90" cy="190" r="5" fill="#1f6b3a"/></svg></div></div>
+<section id="stock"><h2>What we refill</h2><p>Prices per 100 g or 100 ml, as on the shelf today.</p><div class="ls"><div><b>Toor dal</b><span>Rs 14</span></div><div><b>Ragi flour</b><span>Rs 9</span></div><div><b>Foxtail millet</b><span>Rs 12</span></div><div><b>Groundnut oil</b><span>Rs 24</span></div><div><b>Dish wash liquid</b><span>Rs 8</span></div><div><b>Shikakai shampoo</b><span>Rs 32</span></div></div></section>
+<section class="calc" id="calc"><h2>How much waste will you skip?</h2><p>Packaged groceries use about 28 g of plastic for every kilo. Slide to match your home.</p>
+<div class="cg"><div><div class="row"><label for="kg">Groceries a month <span id="kv"></span></label><input type="range" id="kg" min="2" max="40" value="12"></div><div class="row"><label for="pp">People at home <span id="pv"></span></label><input type="range" id="pp" min="1" max="8" value="3"></div><div class="row"><label for="rf">Share you refill <span id="rv"></span></label><input type="range" id="rf" min="10" max="100" step="10" value="60"></div></div>
+<div class="res" aria-live="polite"><div class="n" id="o1"></div><p id="o2"></p><p id="o3"></p></div></div></section>
+<section id="bring"><h2>Book a refill starter visit</h2><p>We weigh your containers and show you around in 20 minutes. Free.</p>
+<form id="fm" novalidate><div><label class="f" for="nm">Name</label><input type="text" id="nm"><div class="er" id="e-nm"></div></div><div><label class="f" for="em">Email</label><input type="email" id="em"><div class="er" id="e-em"></div></div><div><label class="f" for="dy">Day</label><select id="dy"><option value="">Choose</option><option>Saturday</option><option>Sunday</option><option>Weekday evening</option></select><div class="er" id="e-dy"></div></div><div><label class="f" for="jr">Containers you have</label><select id="jr"><option value="">Choose</option><option>Glass jars</option><option>Steel boxes</option><option>None yet</option></select><div class="er" id="e-jr"></div></div><div class="w"><button class="go" type="submit">Book the visit</button></div></form><div id="ok" role="status" tabindex="-1"></div></section>
+<footer>Refill, 12th Main, HAL 2nd Stage, Indiranagar, Bengaluru 560038 | hello@refill.example</footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function u(){var kg=+$("kg").value,p=+$("pp").value,r=+$("rf").value;$("kv").textContent=kg+" kg";$("pv").textContent=p;$("rv").textContent=r+"%";
+var g=kg*p*28*(r/100)*12;$("o1").textContent=(g/1000).toFixed(1)+" kg";$("o2").textContent="of plastic packaging skipped in a year.";
+var pk=Math.round(kg*p*r/100*12/0.5);var sv=Math.round(kg*p*(r/100)*12*18);$("o3").textContent="About "+pk+" pouches not bought, and roughly Rs "+sv.toLocaleString("en-IN")+" saved on bulk prices."}
+["kg","pp","rf"].forEach(function(i){$(i).addEventListener("input",u)});u();
+$("fm").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,x){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":x;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Enter your name.");c("em",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("em").value.trim()),"Enter a valid email.");c("dy",!!$("dy").value,"Choose a day.");c("jr",!!$("jr").value,"Choose an option.");
+if(bad){document.querySelector("#fm .bad").focus();return}
+var o=$("ok");o.textContent="Booked, "+$("nm").value.trim()+". We will email "+$("em").value.trim()+" to confirm a "+$("dy").value.toLowerCase()+" slot.";o.classList.add("show");o.focus();this.reset()});
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+})();</script>
+</body>
+</html>

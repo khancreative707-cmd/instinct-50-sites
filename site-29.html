@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fable &amp; Fern | Children's bookshop, Dublin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--t:#136f6a;--a:#f6a766;--c:#fff3dc;--k:#1b3331}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--c);color:var(--k);font:500 17px/1.55 Quicksand,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:var(--t);color:var(--c)}
+.lg{font:400 28px 'Chelsea Market'}
+nav{display:flex;gap:22px;font-weight:700}nav a{color:var(--c);text-decoration:none}nav a:hover{color:var(--a)}
+.mb{display:none;background:var(--a);border:0;border-radius:99px;padding:7px 16px;font:700 14px Quicksand;cursor:pointer;color:var(--k)}
+.hero{padding:40px 5vw 20px}
+h1{font:400 clamp(40px,7vw,86px)/1 'Chelsea Market';color:var(--t);max-width:760px}
+.hero p{max-width:520px;margin-top:12px;font-size:19px}
+h2{font:400 clamp(28px,3.6vw,42px) 'Chelsea Market';padding:0 5vw;margin:20px 0 8px}
+.chips{padding:0 5vw;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{border:3px solid var(--t);background:var(--c);color:var(--t);padding:6px 16px;border-radius:99px;font:700 15px Quicksand;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--t);color:var(--c)}
+.shelf{display:flex;gap:16px;overflow-x:auto;padding:16px 5vw 26px;border-bottom:14px solid #b87a42;margin:0 0 20px;scroll-snap-type:x proximity}
+.bk{flex:0 0 190px;scroll-snap-align:start;background:var(--bc);color:#fff;border-radius:6px 14px 14px 6px;padding:14px 14px 14px 22px;min-height:260px;display:flex;flex-direction:column;box-shadow:inset 10px 0 0 rgba(0,0,0,.18);text-align:left;border:0;font:inherit;cursor:default}
+.bk h3{font:400 21px/1.1 'Chelsea Market';margin-bottom:6px}
+.bk small{margin-top:auto;font-size:13px;font-weight:700;opacity:.9}
+.bk .ag{font-size:12px;background:rgba(255,255,255,.22);padding:2px 8px;border-radius:99px;align-self:flex-start;margin-bottom:6px}
+.bk button{margin-top:8px;border:2px solid #fff;background:transparent;color:#fff;border-radius:99px;padding:5px 10px;font:700 13px Quicksand;cursor:pointer}
+.bk button:hover,.bk button.on{background:#fff;color:var(--k)}
+.rl{margin:0 5vw 30px;background:#fff;border:3px solid var(--t);border-radius:20px;padding:22px;max-width:700px}
+.rl ol{margin:10px 0 0 22px}.rl li{padding:4px 0;font-weight:700}
+.rl .em{font-style:italic;font-weight:500}
+.rl .tt{font-weight:700;margin-top:10px}
+form{margin:0 5vw 30px;display:grid;gap:14px;max-width:560px}
+label{display:block;font-weight:700;margin-bottom:3px}
+input,select{width:100%;min-width:0;padding:11px 14px;border:3px solid var(--k);border-radius:14px;background:#fff;font:600 16px Quicksand}
+input:focus,select:focus{outline:4px solid var(--a)}
+.bad{border-color:#c0391b!important}
+.er{color:#b02e12;font-size:14px;font-weight:700;min-height:18px}
+.go{background:var(--a);border:3px solid var(--k);border-radius:99px;padding:12px 28px;font:400 20px 'Chelsea Market';cursor:pointer;color:var(--k);justify-self:start}
+.go:hover{background:#ffc08a}
+#ok{display:none;margin:0 5vw 30px;background:var(--t);color:var(--c);padding:14px 20px;border-radius:16px;max-width:560px;font-weight:700}#ok.show{display:block}
+footer{background:var(--k);color:#cfe3e0;padding:20px 5vw;font-size:14px}
+@media(max-width:700px){.mb{display:block}header{position:relative}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--t);flex-direction:column;padding:12px 5vw 18px;z-index:5}nav.open{display:flex}}
+</style>
+</head>
+<body>
+<header><span class="lg">Fable &amp; Fern</span><button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#shelves">Shelves</a><a href="#list">My list</a><a href="#club">Story club</a></nav></header>
+<section class="hero"><h1>Books for people under four feet.</h1><p>Dublin's independent children's bookshop, on Camden Street since 2014. Picture books, first chapter books, and a very comfortable reading rug.</p></section>
+<h2 id="shelves">Shelves</h2>
+<div class="chips" id="ch"><button aria-pressed="true" data-a="all">All ages</button><button aria-pressed="false" data-a="0 to 4">0 to 4</button><button aria-pressed="false" data-a="5 to 7">5 to 7</button><button aria-pressed="false" data-a="8 to 12">8 to 12</button></div>
+<div class="shelf" id="sf" tabindex="0" aria-label="Books, scroll sideways"></div>
+<div class="rl" id="list"><h2 style="padding:0;margin:0 0 4px">Your reading list</h2><div class="em" id="le">Add books from the shelf.</div><ol id="ll"></ol><div class="tt" id="lt"></div></div>
+<h2 id="club">Join the Saturday story club</h2>
+<form id="cf" novalidate><div><label for="nm">Parent's name</label><input id="nm" autocomplete="name"><div class="er" id="e-nm"></div></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email"><div class="er" id="e-em"></div></div><div><label for="ag">Child's age</label><select id="ag"><option value="">Choose</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select><div class="er" id="e-ag"></div></div><button class="go" type="submit">Save a seat</button></form>
+<div id="ok" role="status" tabindex="-1"></div>
+<footer>Fable &amp; Fern Books, 62 South Great George's Street, Dublin 2, D02 R590 | Tues to Sun, 10 to 6 | 01 555 0142</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var B=[["The Very Muddy Puddle","Aoife Brennan","0 to 4",9.99,"#136f6a"],["Goodnight, Little Fox","Ciaran Doyle","0 to 4",8.5,"#c4572e"],["Bartholomew Bee Can't Sleep","Niamh Walsh","0 to 4",10.95,"#6b4ea0"],["The Lighthouse Cat","Seán Ó Briain","5 to 7",12.99,"#1e5f9c"],["Mabel and the Moon Boat","Aoife Brennan","5 to 7",11.5,"#b0396b"],["Dragon Post","Tom Gallagher","5 to 7",7.99,"#a85c12"],["The Secret of Dunmore Hill","Orla Keane","8 to 12",13.99,"#2e6b2e"],["Pirates of the Liffey","Ciaran Doyle","8 to 12",14.5,"#8a2b2b"],["Ada Builds a Robot","Niamh Walsh","8 to 12",12.5,"#2d5f73"]];
+var f="all",L=[];
+function r(){$("sf").innerHTML="";B.forEach(function(b,i){if(f!=="all"&&b[2]!==f)return;var d=document.createElement("div");d.className="bk";d.style.setProperty("--bc",b[4]);var on=L.indexOf(i)>-1;d.innerHTML="<span class='ag'>Ages "+b[2]+"</span><h3></h3><small></small><button type='button' class='"+(on?"on":"")+"'>"+(on?"On my list":"Add to list")+"</button>";d.querySelector("h3").textContent=b[0];d.querySelector("small").textContent=b[1]+" | EUR "+b[3].toFixed(2);d.querySelector("button").onclick=function(){var k=L.indexOf(i);if(k>-1)L.splice(k,1);else L.push(i);r();list()};$("sf").appendChild(d)})}
+function list(){$("ll").innerHTML="";L.forEach(function(i){var li=document.createElement("li");li.textContent=B[i][0]+" (EUR "+B[i][3].toFixed(2)+")";$("ll").appendChild(li)});$("le").style.display=L.length?"none":"block";var t=0;L.forEach(function(i){t+=B[i][3]});$("lt").textContent=L.length?L.length+" book"+(L.length>1?"s":"")+", EUR "+t.toFixed(2)+(t>=30?". Free gift wrap.":". Spend EUR "+(30-t).toFixed(2)+" more for free gift wrap."):""}
+var cs=[].slice.call($("ch").children);cs.forEach(function(b){b.onclick=function(){cs.forEach(function(x){x.setAttribute("aria-pressed",x===b)});f=b.dataset.a;r()}});r();list();
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+$("cf").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,x){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":x;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Please add your name.");c("em",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("em").value),"Please add a valid email.");c("ag",!!$("ag").value,"Choose an age.");
+if(bad){document.querySelector("#cf .bad").focus();return}
+var o=$("ok");o.textContent="A seat is saved for your "+$("ag").value+" year old, "+$("nm").value.trim().split(" ")[0]+". Story club is Saturdays at 11. Confirmation goes to "+$("em").value+".";o.classList.add("show");o.focus();this.reset()});
+})();
+</script>
+</body>
+</html>

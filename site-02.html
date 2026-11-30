@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Halden | Architecture, Oslo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--r:#e8261a;--k:#0b0b0b;--w:#fff;--g:#8a8a8a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--w);color:var(--k);font-size:15px;line-height:1.45}
+a{color:inherit}
+header{display:grid;grid-template-columns:repeat(12,1fr);gap:0 16px;padding:18px 24px;border-bottom:2px solid var(--k);position:sticky;top:0;background:var(--w);z-index:20}
+header .logo{grid-column:1/4;font:800 15px 'Inter Tight';letter-spacing:.02em}
+header nav{grid-column:7/13;display:flex;gap:28px;justify-content:flex-end;font-weight:500}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--r)}
+.burger{display:none;grid-column:10/13;justify-self:end;background:none;border:2px solid var(--k);font:500 13px Inter;padding:6px 10px;cursor:pointer}
+.intro{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:90px 24px 40px}
+.intro h1{grid-column:1/13;font:800 clamp(56px,12.5vw,210px)/.86 'Inter Tight';letter-spacing:-.045em}
+.intro h1 em{font-style:normal;color:var(--r)}
+.intro p{grid-column:7/12;margin-top:36px;font-size:18px;max-width:42ch}
+.intro .meta{grid-column:1/5;margin-top:36px;color:var(--g)}
+.bar{display:flex;align-items:center;gap:8px;padding:14px 24px;border-top:2px solid var(--k);border-bottom:1px solid var(--k);flex-wrap:wrap}
+.bar span{color:var(--g);margin-right:12px}
+.bar button{font:500 14px Inter;border:1.5px solid var(--k);background:var(--w);padding:6px 14px;cursor:pointer;transition:background .15s,color .15s}
+.bar button:hover{background:var(--k);color:var(--w)}
+.bar button.on{background:var(--r);border-color:var(--r);color:var(--w)}
+.index{position:relative}
+.row{display:grid;grid-template-columns:60px 1fr 160px 90px;gap:16px;align-items:baseline;padding:10px 24px;border-bottom:1px solid var(--k);cursor:pointer;transition:background .2s,padding-left .25s;text-decoration:none}
+.row .n{color:var(--g);font-variant-numeric:tabular-nums}
+.row .t{font:800 clamp(34px,7vw,112px)/.95 'Inter Tight';letter-spacing:-.04em}
+.row .c{color:var(--g)}
+.row .y{text-align:right;font-variant-numeric:tabular-nums}
+.row:hover,.row:focus-visible{background:var(--k);color:var(--w);padding-left:44px;outline:none}
+.row:hover .n,.row:hover .c,.row:focus-visible .n{color:var(--r)}
+.row.hide{display:none}
+.row .detail{display:none}
+#plan{position:fixed;width:340px;height:260px;pointer-events:none;background:var(--w);border:2px solid var(--k);padding:10px;opacity:0;transition:opacity .15s;z-index:30}
+#plan.show{opacity:1}
+#plan svg{width:100%;height:100%}
+#plan div{position:absolute;left:10px;bottom:6px;font-size:12px;font-weight:500}
+.about{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:100px 24px;border-bottom:2px solid var(--k)}
+.about h2{grid-column:1/5;font:800 14px 'Inter Tight';text-transform:uppercase;letter-spacing:.1em}
+.about .body{grid-column:5/12;font:500 clamp(22px,2.8vw,40px)/1.15 'Inter Tight';letter-spacing:-.02em}
+.about .body span{color:var(--g)}
+.contact{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:90px 24px}
+.contact h2{grid-column:1/6;font:800 clamp(40px,6vw,96px)/.9 'Inter Tight';letter-spacing:-.04em}
+.contact form{grid-column:7/13;display:grid;gap:18px;align-content:start}
+label{display:block;font-weight:500;margin-bottom:4px}
+input,select,textarea{width:100%;font:400 17px Inter;padding:10px 0;border:0;border-bottom:2px solid var(--k);background:transparent;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--r)}
+.err{color:var(--r);font-size:13px;min-height:16px;margin-top:3px}
+.send{font:800 18px 'Inter Tight';background:var(--k);color:var(--w);border:0;padding:16px 26px;cursor:pointer;justify-self:start;transition:background .2s}
+.send:hover{background:var(--r)}
+.ok{border:2px solid var(--k);padding:18px;font-weight:500;display:none}
+.addr{grid-column:1/6;margin-top:22px;color:var(--g)}
+footer{padding:20px 24px;border-top:2px solid var(--k);display:flex;justify-content:space-between;color:var(--g);font-size:13px}
+@media(max-width:860px){
+ header nav{display:none;grid-column:1/13;flex-direction:column;gap:10px;padding:14px 0}
+ header nav.open{display:flex}
+ .burger{display:block;grid-row:1}
+ header .logo{grid-column:1/8}
+ .intro{padding-top:50px}
+ .intro p,.intro .meta{grid-column:1/13}
+ .row{grid-template-columns:30px 1fr 56px;padding:10px 16px}
+ .row .c{display:none}
+ .row:hover{padding-left:16px}
+ .row .detail{grid-column:2/4;display:none;font-size:14px;color:inherit}
+ .row.open .detail{display:block}
+ #plan{display:none}
+ .about h2,.about .body,.contact h2,.contact form,.addr{grid-column:1/13}
+ .about,.contact{padding:60px 16px}
+ .intro,.bar{padding-left:16px;padding-right:16px}
+ header{padding:14px 16px}
+ footer{flex-direction:column;gap:6px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Studio Halden</div>
+ <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav id="nav"><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+</header>
+<section class="intro">
+ <h1>Rooms<br>for <em>weather.</em></h1>
+ <div class="meta">Architecture<br>Est. 2011<br>Oslo, Norway</div>
+ <p>Twelve architects and one dog, drawing houses, libraries and boathouses for climates that make demands. We detail for snow load, low sun and long evenings.</p>
+</section>
+<div class="bar" id="work" role="group" aria-label="Filter projects"><span>Filter</span></div>
+<div class="index" id="index"></div>
+<div id="plan" aria-hidden="true"><svg viewBox="0 0 320 240" id="planSvg"></svg><div id="planCap"></div></div>
+<section class="about" id="studio">
+ <h2>Studio</h2>
+ <div class="body">We start with a section drawing, not a render. <span>Every project is built from three decisions: where the light enters, where the weight goes, where people stop. Founded by Ingrid Halden and Tobias Vik in a former tram depot on Akerselva. Winner, Houens Fonds Diploma 2019. Nominee, Mies van der Rohe Award 2023.</span></div>
+</section>
+<section class="contact" id="contact">
+ <h2>Tell us<br>the site.</h2>
+ <form id="form" novalidate>
+  <div><label for="fn">Name</label><input id="fn" autocomplete="name"><div class="err" data-for="fn"></div></div>
+  <div><label for="fe">Email</label><input id="fe" type="email" autocomplete="email"><div class="err" data-for="fe"></div></div>
+  <div><label for="ft">Project type</label><select id="ft"><option value="">Choose</option><option>House</option><option>Culture</option><option>Workplace</option><option>Hospitality</option></select><div class="err" data-for="ft"></div></div>
+  <div><label for="fm">The site and what you want there</label><textarea id="fm" rows="3"></textarea><div class="err" data-for="fm"></div></div>
+  <button class="send" type="submit">Send enquiry</button>
+  <div class="ok" id="ok" role="status"></div>
+ </form>
+ <p class="addr">Akersbakken 14, 0172 Oslo<br>+47 22 36 41 80<br>post@halden.example</p>
+</section>
+<footer><span>&copy; 2026 Studio Halden AS</span><span>Org. nr. 998 214 507</span></footer>
+<script>
+(function(){
+ var P=[
+  ["Lofoten Boathouse","House","2024",'<rect x="40" y="70" width="240" height="100" fill="none" stroke="#0b0b0b" stroke-width="3"/><path d="M40 70 L160 20 L280 70" fill="none" stroke="#e8261a" stroke-width="3"/><path d="M40 130 H280 M120 70 V170" stroke="#0b0b0b" stroke-width="1.5"/>',"Timber frame over a slipway, Reine. 94 m2."],
+  ["Grünerløkka Library","Culture","2023",'<circle cx="160" cy="120" r="80" fill="none" stroke="#0b0b0b" stroke-width="3"/><circle cx="160" cy="120" r="48" fill="none" stroke="#e8261a" stroke-width="3"/><path d="M80 120 H240 M160 40 V200" stroke="#0b0b0b" stroke-width="1.5"/>',"Reading rooms around a daylight well. 2,400 m2."],
+  ["Hardanger Cabin","House","2022",'<path d="M60 190 L60 110 L160 40 L260 110 L260 190 Z" fill="none" stroke="#0b0b0b" stroke-width="3"/><rect x="130" y="130" width="60" height="60" fill="#e8261a"/>',"Turf roof, one stove, one view. 48 m2."],
+  ["Tjuvholmen Offices","Workplace","2021",'<rect x="50" y="40" width="220" height="160" fill="none" stroke="#0b0b0b" stroke-width="3"/><path d="M50 80 H270 M50 120 H270 M50 160 H270 M105 40 V200 M160 40 V200 M215 40 V200" stroke="#0b0b0b" stroke-width="1.5"/><rect x="160" y="80" width="55" height="40" fill="#e8261a"/>',"Six floors of exposed concrete frame. 7,800 m2."],
+  ["Svalbard Guesthouse","Hospitality","2020",'<path d="M40 180 L120 60 L200 180 Z M160 180 L230 90 L290 180 Z" fill="none" stroke="#0b0b0b" stroke-width="3"/><path d="M20 200 H300" stroke="#e8261a" stroke-width="4"/>',"Twenty beds on stilts, Longyearbyen. 640 m2."],
+  ["Telemark Chapel","Culture","2018",'<path d="M110 200 V90 Q160 20 210 90 V200 Z" fill="none" stroke="#0b0b0b" stroke-width="3"/><path d="M160 200 V90" stroke="#e8261a" stroke-width="3"/>',"Pine-lined room for sixty. 120 m2."],
+  ["Bergen Harbour Houses","House","2016",'<path d="M30 190 V120 H90 V190 M100 190 V100 H160 V190 M170 190 V130 H230 V190 M240 190 V110 H295 V190" fill="none" stroke="#0b0b0b" stroke-width="3"/><path d="M20 190 H300" stroke="#e8261a" stroke-width="4"/>',"Four narrow row houses on a quay. 380 m2."]
+ ];
+ var types=["All","House","Culture","Workplace","Hospitality"],cur="All";
+ var bar=document.getElementById("work"),idx=document.getElementById("index"),plan=document.getElementById("plan"),svg=document.getElementById("planSvg"),cap=document.getElementById("planCap");
+ types.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;if(t==="All")b.className="on";b.onclick=function(){cur=t;[].forEach.call(bar.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)});[].forEach.call(idx.children,function(r){r.classList.toggle("hide",t!=="All"&&r.dataset.type!==t)})};bar.appendChild(b)});
+ P.forEach(function(p,i){var r=document.createElement("a");r.className="row";r.href="#contact";r.dataset.type=p[1];
+  r.innerHTML='<span class="n">'+String(i+1).padStart(2,"0")+'</span><span class="t"></span><span class="c">'+p[1]+'</span><span class="y">'+p[2]+'</span><span class="detail">'+p[4]+' <b>Tap again to enquire.</b></span>';
+  r.querySelector(".t").textContent=p[0];
+  r.addEventListener("mouseenter",function(){svg.innerHTML=p[3];cap.textContent=p[0]+", plan";plan.classList.add("show")});
+  r.addEventListener("mousemove",function(e){var x=Math.min(e.clientX+30,innerWidth-370),y=Math.min(Math.max(e.clientY-130,70),innerHeight-290);plan.style.left=x+"px";plan.style.top=y+"px"});
+  r.addEventListener("mouseleave",function(){plan.classList.remove("show")});
+  r.addEventListener("focus",function(){svg.innerHTML=p[3];cap.textContent=p[0]+", plan";plan.style.left="55%";plan.style.top="30%";plan.classList.add("show")});
+  r.addEventListener("blur",function(){plan.classList.remove("show")});
+  r.addEventListener("click",function(e){if(innerWidth<=860&&!r.classList.contains("open")){e.preventDefault();[].forEach.call(idx.children,function(o){o.classList.remove("open")});r.classList.add("open")}});
+  idx.appendChild(r)});
+ var b=document.getElementById("burger"),nav=document.getElementById("nav");
+ b.onclick=function(){b.setAttribute("aria-expanded",nav.classList.toggle("open"))};
+ [].forEach.call(nav.querySelectorAll("a"),function(a){a.onclick=function(){nav.classList.remove("open")}});
+ var f=document.getElementById("form"),ok=document.getElementById("ok");
+ function setErr(id,m){document.querySelector('[data-for="'+id+'"]').textContent=m||""}
+ f.addEventListener("submit",function(e){e.preventDefault();var bad=false;
+  var n=fn.value.trim(),em=fe.value.trim(),t=ft.value,m=fm.value.trim();
+  setErr("fn",n.length<2?"Please enter your name.":"");setErr("fe",/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)?"":"Enter a valid email address.");setErr("ft",t?"":"Choose a project type.");setErr("fm",m.length<20?"A few more words, 20 characters minimum.":"");
+  bad=n.length<2||!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)||!t||m.length<20;
+  ok.style.display="none";if(bad)return;
+  ok.textContent="Thank you, "+n.split(" ")[0]+". Ingrid or Tobias will reply to "+em+" within three working days.";ok.style.display="block";f.reset()});
+})();
+</script>
+</body>
+</html>

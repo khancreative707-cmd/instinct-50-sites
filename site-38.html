@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostrava Rail | A journal of Czech railways</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0a0a0a;--y:#ffd400;--g:#9a9a9a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--k);color:#eee;font:400 17px/1.5 'Roboto Condensed',sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;border-bottom:3px solid var(--y)}
+.lg{font:400 22px 'Share Tech Mono';color:var(--y);letter-spacing:.06em}
+nav{display:flex;gap:22px;font:400 14px 'Share Tech Mono';text-transform:uppercase}nav a{color:#eee;text-decoration:none}nav a:hover{color:var(--y)}
+.mb{display:none;background:var(--y);color:var(--k);border:0;padding:7px 14px;font:400 13px 'Share Tech Mono';cursor:pointer}
+.in{padding:36px 4vw 10px}
+h1{font:700 clamp(36px,6vw,80px)/1 'Roboto Condensed';text-transform:uppercase}
+h1 span{color:var(--y)}
+.in p{max-width:600px;margin-top:12px;color:#ccc}
+.bd{margin:24px 4vw;border:3px solid #333;background:#000}
+.bh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;background:var(--y);color:var(--k);font:400 18px 'Share Tech Mono'}
+.bh select{font:400 16px 'Share Tech Mono';background:var(--k);color:var(--y);border:0;padding:6px 10px}
+.tbl{width:100%;border-collapse:collapse;font:400 18px 'Share Tech Mono'}
+.tbl th{text-align:left;color:var(--g);font-size:13px;padding:10px 16px;border-bottom:2px solid #333;text-transform:uppercase;letter-spacing:.1em}
+.tbl td{padding:12px 16px;border-bottom:1px solid #222;color:var(--y)}
+.tbl td.d{color:#eee}
+.tbl tr:hover td{background:#161616}
+.st{display:inline-block;padding:2px 10px}
+.st.ot{color:#6df08a}.st.dl{color:#ff9f43}.st.bd2{color:var(--y);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.st.bd2{animation:none}}
+.sec{padding:20px 4vw 40px}
+h2{font:700 clamp(26px,3.5vw,38px) 'Roboto Condensed';text-transform:uppercase;margin-bottom:10px}
+.art{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border:3px solid #333;margin-bottom:30px}
+.art article{padding:20px;border-right:3px solid #333}
+.art article:last-child{border-right:0}
+.art small{font:400 13px 'Share Tech Mono';color:var(--y)}
+.art h3{font:700 22px 'Roboto Condensed';margin:6px 0}
+.art p{color:#bbb;font-size:16px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:700px}form .w{grid-column:1/3}
+label{font:400 13px 'Share Tech Mono';text-transform:uppercase;color:var(--g);display:block;margin-bottom:3px}
+input,select{width:100%;min-width:0;background:#111;border:2px solid #444;color:#fff;padding:10px;font:400 16px 'Roboto Condensed'}
+input:focus,select:focus{outline:3px solid var(--y);border-color:var(--y)}
+.bad{border-color:#ff6b57!important}
+.er{color:#ff8f7e;font-size:13px;min-height:16px}
+.go{background:var(--y);color:var(--k);border:0;padding:12px 26px;font:400 16px 'Share Tech Mono';text-transform:uppercase;cursor:pointer}
+.go:hover{background:#fff}
+#ok{display:none;margin-top:14px;border:2px solid var(--y);color:var(--y);padding:12px;font-family:'Share Tech Mono';max-width:700px}#ok.show{display:block}
+footer{padding:20px 4vw;border-top:3px solid var(--y);font:400 13px 'Share Tech Mono';color:var(--g)}
+@media(max-width:760px){.mb{display:block}header{position:relative}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--k);flex-direction:column;padding:12px 4vw;border-bottom:3px solid var(--y);z-index:5}nav.open{display:flex}
+ .tbl th:nth-child(4),.tbl td:nth-child(4){display:none}.tbl td,.tbl th{padding:10px 8px;font-size:15px}.art article{border-right:0;border-bottom:3px solid #333}form{grid-template-columns:1fr}form .w{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><span class="lg">OSTRAVA RAIL</span><button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#board">Departures</a><a href="#notes">Journal</a><a href="#sub">Subscribe</a></nav></header>
+<section class="in"><h1>The Czech railway, <span>in detail.</span></h1><p>Ostrava Rail is a reader-funded journal about timetables, rolling stock and the lines nobody writes about. Edited in Ostrava since 2017. Below: a live-style departure board from Ostrava hlavní nádraží.</p></section>
+<section class="bd" id="board"><div class="bh"><span id="cl">00:00:00</span><label style="color:var(--k);margin:0">Show <select id="fl"><option value="all">All departures</option><option value="Praha">To Praha</option><option value="Brno">To Brno</option><option value="Olomouc">To Olomouc</option></select></label></div>
+<table class="tbl"><thead><tr><th>Time</th><th>Train</th><th>Destination</th><th>Platform</th><th>Status</th></tr></thead><tbody id="bd"></tbody></table></section>
+<section class="sec" id="notes"><h2>From the journal</h2><div class="art"><article><small>12 NOV 2026</small><h3>The last night train to Košice</h3><p>We rode EC 175 end to end and counted every stop. A slow love letter to a fading service.</p></article><article><small>29 OCT 2026</small><h3>Why the Pendolino leans</h3><p>How tilt works on the Praha to Ostrava main line, and what it saves.</p></article><article><small>07 OCT 2026</small><h3>Narrow gauge in the Beskydy</h3><p>A day on the 760 mm line, with a timetable you can actually plan around.</p></article></div>
+<h2 id="sub">Get the monthly letter</h2>
+<form id="sf" novalidate><div><label for="nm">Name</label><input id="nm" autocomplete="name"><div class="er" id="e-nm"></div></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email"><div class="er" id="e-em"></div></div><div class="w"><label for="tp">Favourite kind of train</label><select id="tp"><option value="">Choose</option><option>Express and EuroCity</option><option>Regional local</option><option>Narrow gauge</option><option>Freight</option></select><div class="er" id="e-tp"></div></div><div class="w"><button class="go" type="submit">Subscribe</button></div></form><div id="ok" role="status" tabindex="-1"></div></section>
+<footer>Ostrava Rail, Nádražní 12, 702 00 Ostrava | redakce@ostravarail.example</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var T=[["06:12","R 910","Olomouc","2"],["06:40","EC 130","Praha hl.n.","1"],["07:05","Os 3304","Frýdek-Místek","4"],["07:38","IC 512","Brno hl.n.","3"],["08:15","SC 505","Praha hl.n.","1"],["08:50","R 917","Olomouc","2"],["09:22","IC 514","Brno hl.n.","3"],["10:06","SC 507","Praha hl.n.","1"],["10:44","Os 3308","Bohumín","5"],["11:30","R 919","Brno hl.n.","3"]];
+var S=["On time","On time","On time","Delayed 5 min","Boarding"];
+function nowM(){var d=new Date();return d.getHours()*60+d.getMinutes()}
+function r(){var f=$("fl").value,m=nowM(),rows=T.filter(function(t){return f==="all"||t[2].indexOf(f)>-1}),up=rows.filter(function(t){var p=t[0].split(":");return +p[0]*60+ +p[1]>=m});if(up.length<4)up=rows;
+ $("bd").innerHTML="";up.slice(0,7).forEach(function(t,i){var tr=document.createElement("tr");var p=t[0].split(":"),mn=+p[0]*60+ +p[1]-m,st=mn>=0&&mn<=10?"Boarding":i%4===3?"Delayed 5 min":"On time",c=st==="Boarding"?"bd2":st==="On time"?"ot":"dl";tr.innerHTML="<td class='d'>"+t[0]+"</td><td class='d'></td><td></td><td>"+t[3]+"</td><td><span class='st "+c+"'>"+st+"</span></td>";tr.cells[1].textContent=t[1];tr.cells[2].textContent=t[2];$("bd").appendChild(tr)})}
+function clock(){var d=new Date();$("cl").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+":"+("0"+d.getSeconds()).slice(-2)}
+$("fl").onchange=r;r();clock();setInterval(clock,1000);setInterval(r,60000);
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+$("sf").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,x){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":x;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Enter your name.");c("em",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("em").value),"Enter a valid email.");c("tp",!!$("tp").value,"Choose one.");
+if(bad){document.querySelector("#sf .bad").focus();return}
+var o=$("ok");o.textContent="SUBSCRIBED: "+$("em").value+". First letter arrives on the first of next month.";o.classList.add("show");o.focus();this.reset()});
+})();
+</script>
+</body>
+</html>

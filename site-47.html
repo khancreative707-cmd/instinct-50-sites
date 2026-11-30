@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bao Hours | Dumpling bar, Taipei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#ff3d8b;--k:#0a0a0c;--w:#f4eef0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--k);color:var(--w);font:400 17px/1.6 Barlow,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;border-bottom:1px solid #2a2a30}
+.lg{font:400 22px Monoton,cursive;color:var(--p)}
+nav{display:flex;gap:26px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:14px}nav a{color:var(--w);text-decoration:none}nav a:hover{color:var(--p)}
+.mb{display:none;border:2px solid var(--p);background:none;color:var(--p);padding:6px 14px;font:700 13px Barlow;cursor:pointer;letter-spacing:.1em}
+.hero{padding:70px 5vw 50px;text-align:left}
+.neon{font:400 clamp(44px,11vw,150px)/1 Monoton,cursive;color:#ffd1e5;text-shadow:0 0 6px #ff3d8b,0 0 18px #ff3d8b,0 0 42px #ff3d8b,0 0 80px #c4125e;animation:fl 5s infinite;word-break:break-word}
+@keyframes fl{0%,18%,22%,60%,64%,100%{opacity:1}20%,62%{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.neon{animation:none}}
+.sub{margin-top:20px;font:500 20px Barlow;max-width:560px;color:#d9c9cf}
+.open{display:inline-block;margin-top:22px;border:2px solid var(--p);padding:6px 16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:var(--p)}
+.open.closed{border-color:#666;color:#888}
+section{padding:50px 5vw;border-top:1px solid #2a2a30}
+h2{font:700 clamp(28px,3.6vw,44px) Barlow;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}h2 span{color:var(--p)}
+.ob{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;margin-top:20px}
+.it{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed #3a3a42}
+.it b{font-weight:600;font-size:18px}.it small{display:block;color:#a99ba1;font-size:14px}
+.q{display:flex;align-items:center;gap:10px}
+.q button{width:36px;height:36px;border:2px solid var(--p);background:none;color:var(--p);font:700 20px Barlow;cursor:pointer}
+.q button:hover{background:var(--p);color:var(--k)}.q span{min-width:20px;text-align:center;font-weight:700}
+.tk{background:var(--w);color:var(--k);padding:24px;align-self:start;position:sticky;top:20px;font-family:'Courier New',monospace}
+.tk h3{font:700 20px Barlow;text-transform:uppercase;letter-spacing:.1em;border-bottom:2px dashed var(--k);padding-bottom:8px;margin-bottom:10px}
+.tk li{list-style:none;display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+.tk .tt{border-top:2px dashed var(--k);margin-top:10px;padding-top:10px;font-weight:700;display:flex;justify-content:space-between;font-size:18px}
+.tk .em{font-size:15px;color:#555}
+form{margin-top:16px}
+.tk label{display:block;font:700 13px Barlow;text-transform:uppercase;letter-spacing:.1em;margin:14px 0 4px}
+.tk input,.tk select{width:100%;min-width:0;padding:10px;border:2px solid var(--k);background:#fff;font:400 16px Barlow}
+.tk input:focus,.tk select:focus{outline:3px solid var(--p)}
+.bad{border-color:#d00!important}.er{color:#c00;font:500 13px Barlow;min-height:16px}
+.go{margin-top:14px;width:100%;background:var(--p);color:var(--k);border:0;padding:13px;font:700 16px Barlow;text-transform:uppercase;letter-spacing:.12em;cursor:pointer}.go:hover{background:var(--k);color:var(--p)}
+#ok{display:none;margin-top:14px;background:var(--p);color:var(--k);padding:12px;font-weight:600}#ok.show{display:block}
+.hr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:16px;border:1px solid #3a3a42}
+.hr div{padding:14px;border-right:1px solid #3a3a42;border-bottom:1px solid #3a3a42;margin:0 -1px -1px 0}.hr b{color:var(--p);display:block}
+footer{padding:22px 5vw;border-top:1px solid #2a2a30;color:#a99ba1;font-size:14px}
+@media(max-width:760px){.mb{display:block}header{position:relative}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--k);border-bottom:1px solid var(--p);flex-direction:column;padding:14px 5vw 18px;z-index:5}nav.open{display:flex}
+ .ob{grid-template-columns:1fr}.tk{position:static}}
+</style>
+</head>
+<body>
+<header><span class="lg">Bao Hours</span><button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#order">Order</a><a href="#hours">Hours</a></nav></header>
+<div class="hero"><div class="neon">Bao Hours</div><p class="sub">Handmade xiaolongbao and pork buns, steamed to order until the last train. 28 Lane 12, Yongkang Street, Da'an District, Taipei.</p><div class="open" id="st"></div></div>
+<section id="order"><h2>Build your <span>order</span></h2><p>Pickup at the counter. Taipei time. Pay when you collect.</p>
+<div class="ob"><div id="mn"></div>
+<div class="tk"><h3>Your ticket</h3><ul id="tl"></ul><div class="tt"><span>Total</span><span id="tot">NT$0</span></div>
+<form id="fm" novalidate><label for="nm">Name for the order</label><input id="nm"><div class="er" id="e-nm"></div><label for="pu">Pickup in</label><select id="pu"><option value="">Choose</option><option>15 minutes</option><option>30 minutes</option><option>45 minutes</option></select><div class="er" id="e-pu"></div><div class="er" id="e-it"></div><button class="go" type="submit">Send to the kitchen</button></form><div id="ok" role="status" tabindex="-1"></div></div></div></section>
+<section id="hours"><h2>Open <span>late</span></h2><div class="hr"><div><b>Mon to Thu</b>5 pm to 2 am</div><div><b>Fri and Sat</b>5 pm to 4 am</div><div><b>Sunday</b>3 pm to midnight</div></div></section>
+<footer>Bao Hours, 28 Lane 12 Yongkang Street, Da'an District, Taipei 106 | +886 2 2391 0088</footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var M=[["Pork xiaolongbao","6 pieces, ginger vinegar",180],["Crab roe xiaolongbao","6 pieces",260],["Pan-fried pork bun","4 pieces, sesame",150],["Veggie bao","2 pieces, shiitake and tofu",110],["Hot and sour soup","Bowl, white pepper",90],["Soy milk, iced","No sugar or less sugar",60]];
+var Q=M.map(function(){return 0});
+function mn(){$("mn").innerHTML=M.map(function(m,i){return "<div class='it'><div><b>"+m[0]+"</b><small>"+m[1]+" | NT$"+m[2]+"</small></div><div class='q'><button type='button' data-i='"+i+"' data-d='-1' aria-label='Remove one "+m[0]+"'>-</button><span id='q"+i+"'>0</span><button type='button' data-i='"+i+"' data-d='1' aria-label='Add one "+m[0]+"'>+</button></div></div>"}).join("")}
+function tl(){var t=0,h="";Q.forEach(function(q,i){$("q"+i).textContent=q;if(q){t+=q*M[i][2];h+="<li><span>"+q+" x "+M[i][0]+"</span><span>"+q*M[i][2]+"</span></li>"}});$("tl").innerHTML=h||"<li class='em'>Nothing yet. Add something to the left.</li>";$("tot").textContent="NT$"+t;return t}
+mn();tl();
+$("mn").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i;Q[i]=Math.max(0,Math.min(20,Q[i]+ +b.dataset.d));tl();$("e-it").textContent=""});
+$("fm").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,x){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":x;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>0,"Enter a name.");c("pu",!!$("pu").value,"Choose a pickup time.");
+var t=tl();if(t===0){$("e-it").textContent="Add at least one item.";bad=true}
+if(bad)return;var o=$("ok");o.textContent="Order in, "+$("nm").value.trim()+". NT$"+t+", ready in "+$("pu").value+". Pay at the counter.";o.classList.add("show");o.focus();Q=Q.map(function(){return 0});tl();this.reset()});
+function st(){var d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Taipei"})),h=d.getHours(),w=d.getDay();
+var on=h>=17||(w===0?h>=15:false)||(h<(w===6||w===0?4:2)&&w!==1&&!(w===0&&false));if(w===0&&h>=15)on=true;$("st").textContent=on?"Open now":"Closed. Opens at 5 pm";$("st").classList.toggle("closed",!on)}
+st();
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+})();</script>
+</body>
+</html>

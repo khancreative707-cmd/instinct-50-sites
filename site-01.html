@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaapi Kendra | Filter coffee, Malleshwaram, Bengaluru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f3e6cc;--tomato:#c8402a;--ink:#2a1b12;--teal:#1f5b57;--line:rgba(42,27,18,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Karla,sans-serif;background:var(--cream);color:var(--ink);font-size:17px;line-height:1.5}
+a{color:inherit}
+.wrap{display:grid;grid-template-columns:minmax(320px,42%) 1fr;min-height:100vh}
+.left{position:sticky;top:0;height:100vh;background:var(--tomato);color:var(--cream);padding:40px 44px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.left nav{display:flex;gap:22px;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.left nav a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;transition:border-color .2s}
+.left nav a:hover{border-color:var(--cream)}
+.menu-btn{display:none;background:none;border:2px solid var(--cream);color:var(--cream);font:700 13px Karla;letter-spacing:.12em;padding:8px 14px;cursor:pointer}
+h1{font-family:'Rozha One',serif;font-weight:400;font-size:clamp(64px,9vw,148px);line-height:.88;letter-spacing:-.01em}
+h1 span{display:block;color:var(--ink)}
+.tumbler{position:absolute;right:-30px;bottom:90px;width:230px;opacity:.95;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.left:hover .tumbler{transform:rotate(-6deg) translateY(-8px)}
+.left p.tag{max-width:26ch;font-size:18px}
+.right{padding:40px 56px 80px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-family:'Rozha One',serif;font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1;margin-bottom:22px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--tomato);margin-bottom:14px;display:block}
+.story p{max-width:56ch;margin-bottom:14px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:6px 28px;margin-top:20px;font-weight:500}
+.hours dt{font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:8px;border-bottom:2px solid var(--ink)}
+.tabs button{font:700 14px Karla;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;padding:12px 20px 12px 0;margin-right:20px;cursor:pointer;color:var(--ink);opacity:.5;position:relative}
+.tabs button[aria-selected=true]{opacity:1}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:20px;bottom:-2px;height:4px;background:var(--tomato)}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px dashed var(--line)}
+.item h3{font-size:19px;font-weight:700}
+.item small{display:block;font-weight:400;opacity:.75;font-size:15px}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+.add{background:var(--ink);color:var(--cream);border:0;font:700 13px Karla;letter-spacing:.08em;padding:9px 16px;cursor:pointer;transition:background .2s,transform .2s}
+.add:hover{background:var(--tomato);transform:translateX(3px)}
+.cart{margin-top:36px;background:var(--ink);color:var(--cream);padding:28px}
+.cart h3{font-family:'Rozha One',serif;font-weight:400;font-size:28px;margin-bottom:12px}
+.cart ul{list-style:none}
+.cart li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(243,230,204,.2)}
+.qty button{width:28px;height:28px;border:1px solid var(--cream);background:none;color:var(--cream);cursor:pointer;font-size:16px}
+.qty button:hover{background:var(--cream);color:var(--ink)}
+.qty span{display:inline-block;min-width:26px;text-align:center}
+.totals{margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:4px 20px}
+.totals .grand{font-weight:700;font-size:22px;border-top:2px solid var(--cream);padding-top:8px;margin-top:4px}
+.cart form{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.cart input{flex:1;min-width:180px;padding:11px 12px;border:2px solid var(--cream);background:transparent;color:var(--cream);font:500 16px Karla}
+.cart input::placeholder{color:rgba(243,230,204,.6)}
+.cart .go{background:var(--tomato);color:var(--cream);border:0;font:700 14px Karla;letter-spacing:.1em;padding:12px 22px;cursor:pointer}
+.cart .go:hover{background:var(--cream);color:var(--tomato)}
+.msg{margin-top:12px;min-height:22px;font-weight:700}
+.msg.err{color:#ffb4a3}.msg.ok{color:#bfe8c2}
+.empty{opacity:.7}
+.visit address{font-style:normal;font-size:20px;line-height:1.4}
+.visit .map{margin-top:20px;border:2px solid var(--ink);background:var(--cream)}
+footer{padding-top:30px;font-size:14px;opacity:.75}
+@media(max-width:860px){
+ .wrap{grid-template-columns:1fr}
+ .left{position:relative;height:auto;min-height:62vh;padding:26px 22px}
+ .tumbler{width:130px;right:-14px;bottom:24px}.left p.tag{max-width:16ch;font-size:16px}
+ .left nav{display:none;flex-direction:column;gap:14px;margin-top:16px}
+ .left nav.open{display:flex}
+ .menu-btn{display:inline-block;align-self:flex-start}
+ .topbar{display:flex;flex-direction:column}
+ .right{padding:20px 22px 60px}
+ .item{grid-template-columns:1fr auto}
+ .item .add{grid-column:1/-1;justify-self:start}
+}
+@media(min-width:861px){.topbar{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="left">
+ <div class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">MENU</button>
+  <nav id="nav"><a href="#story">Story</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+ </div>
+ <h1>Kaapi<span>Kendra</span></h1>
+ <p class="tag">Decoction poured at 5 a.m. Every day since 1987. 14th Cross, Malleshwaram.</p>
+ <svg class="tumbler" viewBox="0 0 200 200" aria-hidden="true">
+  <ellipse cx="100" cy="150" rx="78" ry="14" fill="#2a1b12" opacity=".25"/>
+  <path d="M40 70 H160 L150 150 Q100 170 50 150 Z" fill="#f3e6cc" stroke="#2a1b12" stroke-width="5"/>
+  <path d="M30 70 H170" stroke="#2a1b12" stroke-width="8" stroke-linecap="round"/>
+  <path d="M52 100 H148" stroke="#c8402a" stroke-width="6"/>
+  <path d="M70 40 q-10 -14 0 -26 M100 40 q-10 -14 0 -26 M130 40 q-10 -14 0 -26" stroke="#f3e6cc" stroke-width="5" fill="none" stroke-linecap="round"/>
+ </svg>
+</aside>
+<main class="right">
+ <section id="story" class="story">
+  <span class="eyebrow">Since 1987</span>
+  <h2>Chicory, jaggery-free, honest.</h2>
+  <p>Kaapi Kendra opened as a six-seat counter beside the Sampige Road bus stop. Our decoction is a 70:30 blend of Chikmagalur peaberry and Coorg chicory, dripped through brass filters for four hours and served in a steel davara-tumbler before the milk loses its heat.</p>
+  <p>No syrups, no flavoured foam. Just coffee that wakes up the neighbourhood and a plate of something fried to go with it.</p>
+  <dl class="hours"><dt>Mon to Sat</dt><dd>5:30 a.m. to 9:30 p.m.</dd><dt>Sunday</dt><dd>6:00 a.m. to 1:00 p.m.</dd><dt>Closed</dt><dd>Ugadi and Deepavali morning</dd></dl>
+ </section>
+ <section id="menu">
+  <span class="eyebrow">Order at the counter or build your tray</span>
+  <h2>The menu</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="items" role="tabpanel"></div>
+  <div class="cart" id="cart">
+   <h3>Your tray</h3>
+   <div id="cartBody"></div>
+   <form id="orderForm" novalidate>
+    <input id="oname" name="name" placeholder="Name for the token" aria-label="Name for the token" autocomplete="name">
+    <input id="ophone" name="phone" placeholder="Mobile (10 digits)" aria-label="Mobile number" inputmode="numeric" autocomplete="tel">
+    <button class="go" type="submit">Place pickup order</button>
+   </form>
+   <div class="msg" id="msg" role="status"></div>
+  </div>
+ </section>
+ <section id="visit" class="visit">
+  <span class="eyebrow">Find the steel tumblers</span>
+  <h2>Visit</h2>
+  <address>Kaapi Kendra<br>No. 27, 14th Cross, Sampige Road<br>Malleshwaram, Bengaluru 560003<br>+91 80 2331 0087</address>
+  <svg class="map" viewBox="0 0 520 220" role="img" aria-label="Sketch map: Kaapi Kendra on 14th Cross between Sampige Road and 8th Main">
+   <rect width="520" height="220" fill="#f3e6cc"/>
+   <g stroke="#2a1b12" stroke-width="2" fill="none"><path d="M0 70 H520"/><path d="M0 150 H520"/><path d="M130 0 V220"/><path d="M390 0 V220"/></g>
+   <g font-family="Karla" font-size="12" font-weight="700" fill="#2a1b12"><text x="140" y="62">SAMPIGE ROAD</text><text x="10" y="142">14th CROSS</text><text x="400" y="62">8th MAIN</text></g>
+   <circle cx="130" cy="150" r="12" fill="#c8402a"/><text x="150" y="190" font-family="Karla" font-weight="700" font-size="14" fill="#c8402a">Kaapi Kendra</text>
+   <rect x="300" y="160" width="70" height="40" fill="#1f5b57"/><text x="305" y="184" font-family="Karla" font-size="11" fill="#f3e6cc">Bus stop</text>
+  </svg>
+ </section>
+ <footer>&copy; 1987 to 2026 Kaapi Kendra. Prices include no GST; 5% is added at the tray.</footer>
+</main>
+</div>
+<script>
+(function(){
+ var MENU={
+  "Coffee":[["Filter Kaapi","Davara set, strong, with chicory",35],["Degree Kaapi","Full cream, no water in the milk",45],["Black Decoction","Unsweetened, two sips of courage",25],["Cold Kaapi","Over ice, jaggery syrup",65]],
+  "Tiffin":[["Benne Masale Dosa","Butter-crisp, potato palya, coconut chutney",90],["Khara Bath","Semolina, green chilli, a curl of ghee",60],["Idli Vada","Two idli, one vada, sambar",70],["Akki Roti","Rice flour, dill and onion",75]],
+  "Fried":[["Maddur Vada","Onion, rava, curry leaf",40],["Bonda Soup","Moong bonda in warm coconut soup",55],["Nippattu","Rice crackers, peanuts, a pinch of hing",30]],
+  "Sweet":[["Mysore Pak","Ghee-heavy, melts first",50],["Rava Kesari","Saffron, cashew",45],["Holige","Jaggery and chana dal, served warm",60]]
+ };
+ var cart={};var tab="Coffee";
+ var tabs=document.getElementById("tabs"),items=document.getElementById("items"),cartBody=document.getElementById("cartBody"),msg=document.getElementById("msg");
+ function rs(n){return "\u20B9"+n.toFixed(2)}
+ function drawTabs(){tabs.innerHTML="";Object.keys(MENU).forEach(function(k){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",k===tab);b.textContent=k;b.onclick=function(){tab=k;drawTabs();drawItems()};tabs.appendChild(b)})}
+ function drawItems(){items.innerHTML="";MENU[tab].forEach(function(it){var d=document.createElement("div");d.className="item";d.innerHTML="<h3></h3><span class='price'></span>";d.querySelector("h3").innerHTML=it[0]+"<small>"+it[1]+"</small>";d.querySelector(".price").textContent="\u20B9"+it[2];var b=document.createElement("button");b.className="add";b.type="button";b.textContent="ADD";b.onclick=function(){cart[it[0]]=cart[it[0]]||{p:it[2],q:0};cart[it[0]].q++;drawCart();msg.textContent=""};d.appendChild(b);items.appendChild(d)})}
+ function drawCart(){var keys=Object.keys(cart).filter(function(k){return cart[k].q>0});
+  if(!keys.length){cartBody.innerHTML="<p class='empty'>Nothing yet. Add a Degree Kaapi and see where it goes.</p>";return}
+  var sub=0,ul=document.createElement("ul");
+  keys.forEach(function(k){var c=cart[k];sub+=c.p*c.q;var li=document.createElement("li");li.innerHTML="<span></span><span class='qty'><button type='button' aria-label='Remove one'>&minus;</button><span>"+c.q+"</span><button type='button' aria-label='Add one'>+</button></span><span>"+rs(c.p*c.q)+"</span>";li.firstChild.textContent=k;var bs=li.querySelectorAll("button");bs[0].onclick=function(){c.q--;drawCart()};bs[1].onclick=function(){c.q++;drawCart()};ul.appendChild(li)});
+  var gst=sub*0.05;cartBody.innerHTML="";cartBody.appendChild(ul);
+  var t=document.createElement("div");t.className="totals";t.innerHTML="<span>Subtotal</span><span>"+rs(sub)+"</span><span>GST 5%</span><span>"+rs(gst)+"</span><span class='grand'>Total</span><span class='grand'>"+rs(sub+gst)+"</span>";cartBody.appendChild(t)}
+ document.getElementById("orderForm").addEventListener("submit",function(e){e.preventDefault();
+  var n=document.getElementById("oname").value.trim(),p=document.getElementById("ophone").value.replace(/\s/g,"");
+  var has=Object.keys(cart).some(function(k){return cart[k].q>0});
+  msg.className="msg";
+  if(!has){msg.textContent="Add something to your tray first.";msg.classList.add("err");return}
+  if(n.length<2){msg.textContent="Tell us a name for the token.";msg.classList.add("err");return}
+  if(!/^[6-9]\d{9}$/.test(p)){msg.textContent="Enter a valid 10-digit mobile number.";msg.classList.add("err");return}
+  var tok="K"+(100+Math.floor(Math.random()*899));
+  msg.textContent="Token "+tok+" for "+n+". Ready in about 8 minutes at the counter.";msg.classList.add("ok");cart={};drawCart();e.target.reset()});
+ var mb=document.getElementById("menuBtn"),nav=document.getElementById("nav");
+ mb.onclick=function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+ nav.querySelectorAll("a").forEach(function(a){a.onclick=function(){nav.classList.remove("open");mb.setAttribute("aria-expanded","false")}});
+ drawTabs();drawItems();drawCart();
+})();
+</script>
+</body>
+</html>

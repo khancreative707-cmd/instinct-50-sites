@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Vera | Fisioterapia e medicina dentária, Lisboa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#b9c4a7;--sage-d:#6f7f5c;--oat:#efe6d3;--terra:#c46a4a;--ink:#2d3226}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,sans-serif;background:var(--oat);color:var(--ink);font-size:17px;line-height:1.55}
+a{color:inherit}
+.hero{position:relative;padding:34px 6vw 90px;background:var(--sage);overflow:hidden;border-radius:0 0 60% 8% / 0 0 14vw 4vw}
+.hero nav{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.logo{font:400 26px 'Young Serif',serif}
+.logo b{color:var(--terra);font-weight:400}
+.links{display:flex;gap:26px;font-weight:500}
+.links a{text-decoration:none;padding:4px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.links a:hover{background-size:100% 2px}
+.mb{display:none;font:600 14px Figtree;background:var(--ink);color:var(--oat);border:0;border-radius:99px;padding:9px 18px;cursor:pointer}
+.hero h1{font:400 clamp(44px,8vw,120px)/.98 'Young Serif',serif;margin:11vh 0 24px;max-width:13ch;position:relative;z-index:2}
+.hero h1 i{font-style:normal;color:var(--terra)}
+.hero p{max-width:44ch;font-size:19px;position:relative;z-index:2}
+.cta{display:inline-block;margin-top:28px;background:var(--terra);color:#fff;text-decoration:none;font-weight:600;padding:15px 30px;border-radius:99px;position:relative;z-index:2;transition:transform .25s,box-shadow .25s}
+.cta:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 0 -4px var(--ink)}
+.blob{position:absolute;right:-6vw;top:8vh;width:min(56vw,640px);z-index:1;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-16px,22px) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.blob{animation:none}}
+.services{padding:80px 6vw 40px}
+.services h2,.book h2{font:400 clamp(32px,4.6vw,62px)/1.05 'Young Serif',serif;margin-bottom:34px;max-width:16ch}
+.acc{border-radius:36px;margin-bottom:-18px;padding:0 34px;position:relative;box-shadow:0 -4px 0 rgba(45,50,38,.06)}
+.acc:nth-child(1){background:#dfe6d1}.acc:nth-child(2){background:#f1d3c4}.acc:nth-child(3){background:#d6dcc2}.acc:nth-child(4){background:#e8dcc0}
+.acc button{display:grid;grid-template-columns:50px 1fr auto;gap:16px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:30px 0;font:400 clamp(24px,3vw,38px) 'Young Serif',serif;cursor:pointer;color:var(--ink)}
+.acc button .n{font:600 14px Figtree;opacity:.6}
+.acc button .pl{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:500 22px Figtree;transition:transform .3s,background .3s}
+.acc button:hover .pl{background:var(--ink);color:var(--oat)}
+.acc.open .pl{transform:rotate(45deg)}
+.acc .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.acc.open .panel{grid-template-rows:1fr}
+.acc .panel>div{overflow:hidden}
+.acc .in{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;padding:0 0 48px 66px}
+.acc ul{list-style:none}
+.acc li{padding:9px 0;border-bottom:1px solid rgba(45,50,38,.2);display:flex;justify-content:space-between;gap:14px}
+.acc li span{font-weight:600;white-space:nowrap}
+.book{padding:100px 6vw 80px;margin-top:20px;display:grid;grid-template-columns:1fr 1.2fr;gap:6vw}
+.book form{background:#fff8ea;border-radius:36px;padding:34px;display:grid;gap:18px}
+fieldset{border:0}
+legend,label{font-weight:600;margin-bottom:8px;display:block}
+select,input{width:100%;font:500 17px Figtree;padding:13px 16px;border-radius:14px;border:2px solid #cfc6af;background:#fff;color:var(--ink)}
+select:focus,input:focus{outline:none;border-color:var(--sage-d)}
+.days,.slots{display:flex;flex-wrap:wrap;gap:8px}
+.days button,.slots button{font:600 15px Figtree;padding:10px 14px;border-radius:14px;border:2px solid #cfc6af;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.days button:hover,.slots button:hover:not(:disabled){border-color:var(--sage-d)}
+.days button.on,.slots button.on{background:var(--sage-d);color:#fff;border-color:var(--sage-d)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.err{color:#a3321a;font-weight:600;min-height:22px}
+.sub{background:var(--ink);color:var(--oat);border:0;border-radius:99px;font:600 17px Figtree;padding:16px;cursor:pointer;transition:background .2s}
+.sub:hover{background:var(--terra)}
+.done{background:var(--sage);border-radius:24px;padding:20px;font-weight:500;display:none}
+.info p{margin-bottom:12px;max-width:40ch}
+.info address{font-style:normal;margin-top:20px;font-weight:500}
+footer{padding:30px 6vw;display:flex;justify-content:space-between;border-top:2px solid var(--ink);margin:0 6vw;font-size:14px}
+@media(max-width:860px){
+ .links{display:none;position:absolute;top:56px;left:0;right:0;flex-direction:column;background:var(--oat);padding:18px 22px;border-radius:24px;gap:12px}
+ .links.open{display:flex}
+ .mb{display:block}
+ .hero{padding:24px 22px 70px}
+ .hero h1{margin-top:8vh}
+ .blob{width:92vw;top:30vh;opacity:.6}
+ .services{padding:50px 16px 20px}
+ .acc{padding:0 20px;border-radius:26px}
+ .acc button{grid-template-columns:1fr auto}
+ .acc button .n{display:none}
+ .acc .in{grid-template-columns:1fr;padding:0 0 30px}
+ .book{grid-template-columns:1fr;padding:60px 16px}
+ .book form{padding:22px;border-radius:26px}
+ footer{flex-direction:column;gap:6px;margin:0 16px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <nav><div class="logo">Clínica <b>Vera</b></div><button class="mb" id="mb" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="#servicos">Serviços</a><a href="#marcar">Marcar</a><a href="#onde">Onde</a></div></nav>
+ <h1>Cuidar do corpo, <i>sem pressa.</i></h1>
+ <p>Fisioterapia e medicina dentária numa casa com jardim na Estrela. Consultas de 45 minutos, uma equipa que lembra o seu nome.</p>
+ <a class="cta" href="#marcar">Marcar consulta</a>
+ <svg class="blob" viewBox="0 0 600 600" aria-hidden="true"><path fill="#c46a4a" opacity=".9" d="M432 90c70 54 120 146 90 236s-132 150-232 164c-97 14-198-36-224-124S28 150 120 92 362 36 432 90z"/><path fill="#efe6d3" opacity=".85" d="M400 170c46 38 70 98 44 150s-90 86-154 90c-62 4-130-30-146-84s14-114 66-150 144-44 190-6z"/><circle cx="300" cy="300" r="46" fill="#6f7f5c"/></svg>
+</header>
+<main>
+<section class="services" id="servicos">
+ <h2>Quatro áreas, um só plano de tratamento</h2>
+ <div id="acc"></div>
+</section>
+<section class="book" id="marcar">
+ <div class="info">
+  <h2>Marque online em dois minutos</h2>
+  <p>Escolha o serviço, o dia e a hora. Confirmamos por SMS no próprio dia útil. Cancelamento gratuito até 24 horas antes.</p>
+  <p>Primeira consulta de fisioterapia: 45 euros. Avaliação dentária: 35 euros, desconto em planos de higiene.</p>
+  <address id="onde">Rua da Estrela 48, r/c<br>1200-669 Lisboa<br>213 960 417<br>Segunda a sexta 8h às 19h, sábado 9h às 13h</address>
+ </div>
+ <form id="bf" novalidate>
+  <div><label for="svc">Serviço</label><select id="svc"></select></div>
+  <fieldset><legend>Dia</legend><div class="days" id="days"></div></fieldset>
+  <fieldset><legend>Hora</legend><div class="slots" id="slots"></div></fieldset>
+  <div><label for="nm">Nome completo</label><input id="nm" autocomplete="name"></div>
+  <div><label for="tel">Telemóvel</label><input id="tel" inputmode="tel" placeholder="9XX XXX XXX" autocomplete="tel"></div>
+  <div class="err" id="err" role="alert"></div>
+  <button class="sub" type="submit">Confirmar marcação</button>
+  <div class="done" id="done" role="status"></div>
+ </form>
+</section>
+</main>
+<footer><span>&copy; 2026 Clínica Vera, Lda. NIF 514 330 218</span><span>Direção clínica: Dra. Inês Vera, cédula OM 38711</span></footer>
+<script>
+(function(){
+ var S=[["Fisioterapia","Reabilitação, coluna, desporto",[["Avaliação inicial","45 \u20AC"],["Sessão de 45 minutos","38 \u20AC"],["Pack 10 sessões","340 \u20AC"]],"Duas fisioterapeutas, um ginásio de reabilitação e exercício personalizado para a semana."],
+ ["Medicina dentária","Prevenção, restauro, ortodontia",[["Avaliação e radiografia","35 \u20AC"],["Destartarização","55 \u20AC"],["Restauração","a partir de 70 \u20AC"]],"Consultório com luz natural e música baixa. Sedação consciente disponível mediante marcação."],
+ ["Pilates clínico","Grupos de quatro pessoas",[["Aula experimental","15 \u20AC"],["Mensal, 2 aulas por semana","68 \u20AC"],["Aula individual","32 \u20AC"]],"Equipamento Reformer, grupos pequenos, plano orientado por fisioterapeuta."],
+ ["Saúde da mulher","Pré e pós-parto, pavimento pélvico",[["Consulta de avaliação","50 \u20AC"],["Programa de 6 sessões","270 \u20AC"],["Preparação para o parto","90 \u20AC"]],"Acompanhamento em sala privada, com tempo para perguntas."]];
+ var acc=document.getElementById("acc"),svc=document.getElementById("svc");
+ S.forEach(function(s,i){var d=document.createElement("div");d.className="acc"+(i===0?" open":"");
+  d.innerHTML="<button type='button' aria-expanded='"+(i===0)+"'><span class='n'>0"+(i+1)+"</span><span>"+s[0]+"</span><span class='pl'>+</span></button><div class='panel'><div><div class='in'><div><p style='margin-bottom:14px'><b>"+s[1]+".</b> "+s[3]+"</p></div><ul>"+s[2].map(function(r){return "<li>"+r[0]+"<span>"+r[1]+"</span></li>"}).join("")+"</ul></div></div></div>";
+  d.querySelector("button").onclick=function(e){var o=!d.classList.contains("open");[].forEach.call(acc.children,function(x){x.classList.remove("open");x.querySelector("button").setAttribute("aria-expanded","false")});if(o){d.classList.add("open");e.currentTarget.setAttribute("aria-expanded","true")}};
+  acc.appendChild(d);var op=document.createElement("option");op.textContent=s[0];svc.appendChild(op)});
+ var days=document.getElementById("days"),slots=document.getElementById("slots"),dsel=null,ssel=null;
+ var WD=["dom","seg","ter","qua","qui","sex","sáb"],MO=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+ var start=new Date(2026,11,1);var list=[];
+ for(var i=0;list.length<7;i++){var d=new Date(start.getTime()+i*864e5);if(d.getDay()!==0)list.push(d)}
+ function taken(d,h){return (d.getDate()*7+parseInt(h))%5===0}
+ var H=["09:00","10:00","11:00","12:00","14:00","15:00","16:00","17:00","18:00"];
+ function drawSlots(){slots.innerHTML="";ssel=null;H.forEach(function(h){var b=document.createElement("button");b.type="button";b.textContent=h;b.disabled=!dsel||taken(dsel,h)||(dsel.getDay()===6&&parseInt(h)>=13);b.onclick=function(){ssel=h;[].forEach.call(slots.children,function(x){x.classList.toggle("on",x===b)})};slots.appendChild(b)})}
+ list.forEach(function(d){var b=document.createElement("button");b.type="button";b.textContent=WD[d.getDay()]+" "+d.getDate()+" "+MO[d.getMonth()];b.onclick=function(){dsel=d;[].forEach.call(days.children,function(x){x.classList.toggle("on",x===b)});drawSlots()};days.appendChild(b)});
+ drawSlots();
+ var err=document.getElementById("err"),done=document.getElementById("done");
+ document.getElementById("bf").addEventListener("submit",function(e){e.preventDefault();done.style.display="none";
+  var n=document.getElementById("nm").value.trim(),t=document.getElementById("tel").value.replace(/[\s-]/g,"");
+  if(!dsel){err.textContent="Escolha um dia.";return}
+  if(!ssel){err.textContent="Escolha uma hora disponível.";return}
+  if(n.split(/\s+/).length<2){err.textContent="Indique nome e apelido.";return}
+  if(!/^(\+351)?9[1236]\d{7}$/.test(t)){err.textContent="Número de telemóvel inválido. Exemplo: 912 345 678.";return}
+  err.textContent="";done.style.display="block";
+  done.textContent="Marcado, "+n.split(" ")[0]+". "+svc.value+", "+WD[dsel.getDay()]+" "+dsel.getDate()+" "+MO[dsel.getMonth()]+" às "+ssel+". Enviamos um SMS de confirmação para "+t+".";
+  this.reset();dsel=null;[].forEach.call(days.children,function(x){x.classList.remove("on")});drawSlots()});
+ var mb=document.getElementById("mb"),ln=document.getElementById("links");
+ mb.onclick=function(){mb.setAttribute("aria-expanded",ln.classList.toggle("open"))};
+ [].forEach.call(ln.querySelectorAll("a"),function(a){a.onclick=function(){ln.classList.remove("open")}});
+})();
+</script>
+</body>
+</html>

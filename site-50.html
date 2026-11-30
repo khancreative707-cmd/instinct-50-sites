@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Evening Edition | A daily newsletter from New York</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,800;1,500&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#f4efe4;--k:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--p);color:var(--k);font:400 17px/1.6 'Source Serif 4',serif}
+.w{max-width:1180px;margin:0 auto;padding:0 5vw}
+.bar{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid var(--k);padding:8px 0;text-transform:uppercase;letter-spacing:.1em;gap:10px;flex-wrap:wrap}
+.mast{text-align:center;padding:18px 0 10px;border-bottom:4px double var(--k)}
+.mast h1{font:800 clamp(38px,8.6vw,108px)/1 'Playfair Display',serif;letter-spacing:-.01em}
+.mast p{font-style:italic;font-size:15px}
+nav{display:flex;justify-content:center;gap:30px;border-bottom:1px solid var(--k);padding:10px 0;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+nav a{color:var(--k);text-decoration:none}nav a:hover{text-decoration:underline}
+.mb{display:none;margin:8px auto;border:1px solid var(--k);background:none;padding:6px 18px;font:600 13px 'Source Serif 4';text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+.cols{column-count:3;column-gap:34px;column-rule:1px solid var(--k);padding:26px 0}
+.cols h2{font:800 clamp(26px,3vw,38px)/1.1 'Playfair Display',serif;margin-bottom:8px;break-after:avoid}
+.cols p{margin-bottom:12px;text-align:justify;hyphens:auto}
+.cols p:first-of-type:first-letter{font:800 64px/.8 'Playfair Display';float:left;padding:6px 8px 0 0}
+.cols .kk{font:italic 500 14px 'Playfair Display';text-transform:uppercase;letter-spacing:.1em;border-top:2px solid var(--k);padding-top:6px;margin:16px 0 4px;break-after:avoid}
+.sub{border-top:4px double var(--k);border-bottom:4px double var(--k);padding:30px 0;display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+h3{font:800 clamp(28px,3.4vw,42px)/1.1 'Playfair Display',serif;margin-bottom:8px}
+form{display:grid;gap:12px}
+label{font:600 13px 'Source Serif 4';text-transform:uppercase;letter-spacing:.1em}
+input[type=email],input[type=text]{width:100%;min-width:0;padding:11px;border:1px solid var(--k);background:#fff;font:400 17px 'Source Serif 4'}
+.ck{display:flex;gap:16px;flex-wrap:wrap}.ck label{text-transform:none;letter-spacing:0;font-size:16px;font-weight:400;display:flex;gap:6px;align-items:center}.ck input{accent-color:var(--k);width:18px;height:18px}
+input:focus{outline:3px solid var(--k);outline-offset:1px}.bad{border-width:3px!important}.er{font-size:14px;font-style:italic;min-height:18px}
+.go{background:var(--k);color:var(--p);border:0;padding:13px 26px;font:600 15px 'Source Serif 4';text-transform:uppercase;letter-spacing:.12em;cursor:pointer;justify-self:start}.go:hover{background:#444}
+#ok{display:none;margin-top:12px;border:2px solid var(--k);padding:12px 16px}#ok.show{display:block}
+.ar{padding:30px 0 40px}.ar h3{margin-bottom:14px}
+.ai{display:grid;grid-template-columns:90px 1fr auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--k);align-items:baseline}
+.ai time{font:italic 500 15px 'Playfair Display'}.ai b{font:800 20px 'Playfair Display'}
+.ai button{border:1px solid var(--k);background:none;padding:5px 14px;font:600 13px 'Source Serif 4';cursor:pointer;text-transform:uppercase;letter-spacing:.08em}.ai button:hover{background:var(--k);color:var(--p)}
+.rd{display:none;border:1px solid var(--k);background:#fff;padding:14px 18px;margin:8px 0 14px}.rd.on{display:block}
+footer{border-top:4px double var(--k);padding:16px 0 26px;font-size:14px;text-align:center}
+@media(max-width:900px){.cols{column-count:2}}
+@media(max-width:640px){.cols{column-count:1;column-rule:0}.sub{grid-template-columns:1fr}.ai{grid-template-columns:1fr auto}.ai time{grid-column:1/3}
+ .mb{display:block}nav{display:none;flex-direction:column;align-items:center;gap:12px;padding:14px 0}nav.open{display:flex}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="bar"><span id="dt"></span><span>New York, delivered at 5 pm Eastern</span><span>Free to read</span></div>
+<div class="mast"><h1>The Evening Edition</h1><p>Five stories, one email, every weekday evening.</p></div>
+<button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Sections</button>
+<nav id="nv"><a href="#today">Today</a><a href="#join">Subscribe</a><a href="#arch">Archive</a></nav>
+<div class="cols" id="today">
+<h2>The city says yes to a night train</h2>
+<p>The Metropolitan Transportation Authority will run the L line every twenty minutes between 1 and 5 am from January, ending a decade of weekend-only overnight service. Riders at Bedford Avenue on Monday said they would believe it when they saw it.</p>
+<p>Officials say the pilot costs $11 million a year and will be reviewed after six months. Nurses, bakers and bar staff are expected to be the largest group of riders.</p>
+<div class="kk">Business</div>
+<h2>Corner shops count the cost of cards</h2>
+<p>Swipe fees now take close to three cents of every dollar spent at independent grocers in Queens, according to a survey of 140 shop owners. Many say they would drop cards for small sales if their customers let them.</p>
+<div class="kk">Culture</div>
+<h2>A quiet library hour, packed</h2>
+<p>The Jefferson Market branch has begun a silent hour each weekday at 4 pm. Within a week it had a waiting list. Librarians say the average age of those queuing is twenty-six.</p>
+<div class="kk">Weather</div>
+<p>Clear tonight, low of 38. Rain arrives Wednesday after 3 pm and clears by Thursday morning.</p>
+<div class="kk">One good thing</div>
+<p>A 91 year old crossing guard in Sunset Park has walked children over 43rd Street for forty years and has just been given the key to the borough.</p>
+</div>
+<div class="sub" id="join"><div><h3>Get it before you leave work.</h3><p>Join 41,000 readers. One email, five stories, under six minutes. Unsubscribe in one click.</p></div>
+<div><form id="fm" novalidate><div><label for="nm">First name</label><input type="text" id="nm"><div class="er" id="e-nm"></div></div><div><label for="em">Email</label><input type="email" id="em"><div class="er" id="e-em"></div></div><div><label>Send me</label><div class="ck"><label><input type="radio" name="f" value="weekdays" checked> Weekdays</label><label><input type="radio" name="f" value="Friday only"> Friday only</label></div></div><button class="go" type="submit">Subscribe</button></form><div id="ok" role="status" tabindex="-1"></div></div></div>
+<div class="ar" id="arch"><h3>The archive</h3><div id="al"></div></div>
+<footer>The Evening Edition, 214 West 29th Street, New York NY 10001 | tips@eveningedition.example</footer>
+</div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+$("dt").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+var A=[["Nov 27","Black Friday, the quiet version","Foot traffic on Fulton Street was down 9 percent on last year, while online orders picked up from Brooklyn addresses. Shop owners described it as the first Black Friday they could breathe."],["Nov 26","The Thanksgiving float inspector","Nine people check every balloon for leaks before the parade. This year one of them is a retired sailmaker from Staten Island."],["Nov 25","Rents, again","Median asking rent in Manhattan crossed $4,300 for the first time. In the Bronx, it rose 7 percent."],["Nov 24","A ferry route returns","The Rockaway ferry gets its winter schedule back after a two year gap, with six crossings a day."]];
+$("al").innerHTML=A.map(function(a,i){return "<div class='ai'><time>"+a[0]+"</time><b>"+a[1]+"</b><button type='button' data-i='"+i+"' aria-expanded='false'>Read</button></div><div class='rd' id='r"+i+"'><p>"+a[2]+"</p></div>"}).join("");
+$("al").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var r=$("r"+b.dataset.i),on=r.classList.toggle("on");b.setAttribute("aria-expanded",on);b.textContent=on?"Close":"Read"});
+$("fm").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,x){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":x;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>0,"Tell us your first name.");c("em",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("em").value.trim()),"That email does not look right.");
+if(bad){document.querySelector("#fm .bad").focus();return}
+var f=document.querySelector("input[name=f]:checked").value;var o=$("ok");o.textContent="Welcome, "+$("nm").value.trim()+". Your first edition, "+f.toLowerCase()+", goes to "+$("em").value.trim()+" at 5 pm Eastern.";o.classList.add("show");o.focus();this.reset()});
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+})();</script>
+</body>
+</html>

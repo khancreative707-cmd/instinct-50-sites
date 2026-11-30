@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoltRun | Running shoes built for the road</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0a0a0a;--v:#d4ff1a;--w:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--k);color:var(--w);font:500 16px/1.5 Barlow,sans-serif;overflow-x:hidden}
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;mix-blend-mode:normal}
+.lg{font:400 30px Anton;letter-spacing:.02em;background:var(--k);padding:0 10px;border:2px solid var(--v);color:var(--v);text-decoration:none}
+nav{display:flex;gap:6px}
+nav a{background:var(--k);color:var(--w);padding:6px 14px;font:700 14px Barlow;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;border:2px solid var(--k)}
+nav a:hover{border-color:var(--v);color:var(--v)}
+.mb{display:none;background:var(--v);color:var(--k);border:0;padding:8px 16px;font:700 14px Barlow;text-transform:uppercase;cursor:pointer}
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero .l{background:var(--v);color:var(--k);clip-path:polygon(0 0,100% 0,62% 100%,0 100%);padding:130px 4vw 60px;display:flex;flex-direction:column;justify-content:flex-end;grid-column:1/3;grid-row:1}
+.hero .r{grid-column:1/3;grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding:130px 4vw 60px;text-align:right}
+h1{font:400 clamp(70px,14vw,230px)/.85 Anton;text-transform:uppercase}
+.hero .r p{max-width:300px;font-size:18px;font-weight:600}
+.shoe{position:absolute;right:6vw;top:20vh;width:min(46vw,640px);transform:rotate(-8deg)}
+.shoe svg{width:100%;height:auto;display:block}
+.tick{background:var(--k);border-top:3px solid var(--v);border-bottom:3px solid var(--v);overflow:hidden;white-space:nowrap}
+.tick div{display:inline-block;padding:10px 0;font:400 28px Anton;color:var(--v);text-transform:uppercase;animation:t 22s linear infinite}
+@keyframes t{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tick div{animation:none}}
+.calc{display:grid;grid-template-columns:1fr 1fr;background:var(--w);color:var(--k)}
+.calc>div{padding:60px 4vw}
+.calc h2{font:400 clamp(44px,6vw,86px)/.9 Anton;text-transform:uppercase;margin-bottom:12px}
+.calc .l2{background:var(--k);color:var(--w)}
+.row{margin:20px 0}
+.row label{display:flex;justify-content:space-between;font:700 14px Barlow;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.row output{font:400 24px Anton;color:var(--v)}
+.calc .l2 input[type=range]{width:100%;accent-color:var(--v)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{background:transparent;border:2px solid var(--w);color:var(--w);padding:6px 14px;font:700 14px Barlow;cursor:pointer;text-transform:uppercase}
+.seg button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:var(--k)}
+.res{border:4px solid var(--k);padding:22px;margin-top:6px}
+.res .big{font:400 clamp(54px,8vw,110px)/1 Anton}
+.res .big small{font-size:.3em}
+.res p{font-weight:600}
+.table{width:100%;border-collapse:collapse;margin-top:14px;font-weight:600}
+.table td{border-bottom:2px solid var(--k);padding:6px 0}.table td:last-child{text-align:right;font-family:Anton;font-size:20px}
+.shoes{display:grid;grid-template-columns:repeat(3,1fr);background:var(--v);color:var(--k)}
+.shoes article{padding:36px 4vw;border-right:3px solid var(--k)}
+.shoes article:last-child{border-right:0}
+.shoes h3{font:400 44px Anton;text-transform:uppercase}
+.shoes .pr{font:400 28px Anton}
+.shoes .pick{margin-top:12px;background:var(--k);color:var(--v);border:0;padding:10px 20px;font:700 14px Barlow;text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+.shoes .pick.on{background:var(--w);color:var(--k)}
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:50px 4vw;background:var(--k)}
+.fin form{display:grid;gap:10px}
+.fin h2{font:400 clamp(40px,5vw,70px)/.9 Anton;text-transform:uppercase}
+.fin input{padding:12px;background:#1a1a1a;border:2px solid #555;color:var(--w);font:600 16px Barlow;width:100%;min-width:0}
+.fin input:focus{outline:3px solid var(--v)}
+.fin input.bad{border-color:#ff5a3d}
+.fin .er{color:#ff8a73;font-size:13px;min-height:16px}
+.fin button.go{background:var(--v);border:0;color:var(--k);font:400 24px Anton;text-transform:uppercase;padding:12px;cursor:pointer}
+#ok{display:none;border:3px solid var(--v);padding:14px;color:var(--v);font-weight:700}
+#ok.show{display:block}
+footer{padding:20px 4vw 30px;background:var(--k);font-size:13px;color:#999;border-top:1px solid #333}
+@media(max-width:820px){
+ .mb{display:block}
+ nav{display:none;position:absolute;top:100%;right:4vw;flex-direction:column;background:var(--k);padding:10px}
+ nav.open{display:flex}
+ .hero{display:flex;flex-direction:column;min-height:auto;background:var(--v);color:var(--k)}
+ .hero .l{position:relative;clip-path:none;padding:90px 4vw 3vw;grid-column:auto}
+ h1{font-size:23vw}
+ .shoe{position:relative;top:auto;left:auto;right:auto;width:80vw;margin:-6vw auto 0;align-self:center;transform:rotate(-8deg)}
+ .hero .r{position:relative;align-items:flex-start;text-align:left;padding:20px 4vw 40px;background:var(--k);color:var(--w);grid-column:auto}
+ .calc,.fin{grid-template-columns:1fr}.shoes{grid-template-columns:1fr}.shoes article{border-right:0;border-bottom:3px solid var(--k)}
+}
+</style>
+</head>
+<body>
+<header><a class="lg" href="#top">BOLTRUN</a><button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#calc">Pace</a><a href="#shoes">Shoes</a><a href="#club">Run club</a></nav></header>
+<section class="hero" id="top"><div class="l"><h1>Run<br>fast.<br>Run far.</h1></div><div class="r"><p>Road shoes designed in Bengaluru, tested on the Cubbon Park loop every morning at 5:45.</p></div>
+<div class="shoe"><svg viewBox="0 0 520 230" role="img" aria-label="Side view of a BoltRun shoe"><path d="M20 160 C20 110 60 90 110 92 L170 60 C190 50 210 60 220 78 L250 110 C300 112 380 120 440 142 C490 158 505 170 505 188 L505 200 C505 206 500 210 494 210 L35 210 C26 210 20 204 20 196Z" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="6"/><path d="M20 176 L505 176 L505 204 C505 208 500 210 494 210 L35 210 C26 210 20 204 20 196Z" fill="#fff"/><path d="M150 112 L230 140 M175 98 L250 128 M200 86 L270 118" stroke="#d4ff1a" stroke-width="8" stroke-linecap="round"/><path d="M330 130 L470 160" stroke="#d4ff1a" stroke-width="14" stroke-linecap="round"/></svg></div></section>
+<div class="tick" aria-hidden="true"><div>Cubbon Park 5K &nbsp; // &nbsp; Sunday 6 am &nbsp; // &nbsp; Free to join &nbsp; // &nbsp; Cubbon Park 5K &nbsp; // &nbsp; Sunday 6 am &nbsp; // &nbsp; Free to join &nbsp; // &nbsp; Cubbon Park 5K &nbsp; // &nbsp; Sunday 6 am &nbsp; // &nbsp; Free to join &nbsp; // &nbsp; Cubbon Park 5K &nbsp; // &nbsp; Sunday 6 am &nbsp; // &nbsp; Free to join &nbsp; // &nbsp;</div></div>
+<section class="calc" id="calc"><div class="l2"><h2>Find your pace</h2><p>Enter a recent 5K time. We work out training paces and your shoe size.</p>
+<div class="row"><label for="mi">5K minutes <output id="oi"></output></label><input type="range" id="mi" min="15" max="45" value="28"></div>
+<div class="row"><label for="se">Seconds <output id="os"></output></label><input type="range" id="se" min="0" max="59" value="0"></div>
+<div class="row"><label for="fl">Foot length, mm <output id="of"></output></label><input type="range" id="fl" min="220" max="320" value="265"></div></div>
+<div><div class="res" aria-live="polite"><div class="big" id="pc"></div><p id="pt"></p><table class="table" id="tb"></table></div></div></section>
+<section class="shoes" id="shoes"><article><h3>Bolt 1</h3><p>Daily trainer. Firm, light, 245 g.</p><p class="pr">Rs 6,499</p><button class="pick" data-n="Bolt 1">Mark as mine</button></article><article><h3>Surge</h3><p>Tempo and race day. Carbon plate, 205 g.</p><p class="pr">Rs 10,999</p><button class="pick" data-n="Surge">Mark as mine</button></article><article><h3>Monsoon</h3><p>Grippy outsole for wet roads. 270 g.</p><p class="pr">Rs 7,299</p><button class="pick" data-n="Monsoon">Mark as mine</button></article></section>
+<section class="fin" id="club"><div><h2>Join the Sunday run</h2><p style="margin-top:12px">5K from the Cubbon Park bandstand, 6 am. Three pace groups. No fee. Tell us who is coming.</p></div>
+<div><form id="cf" novalidate><div><input id="nm" placeholder="Name" aria-label="Name" autocomplete="name"><div class="er" id="e-nm"></div></div><div><input id="em" type="email" placeholder="Email" aria-label="Email" autocomplete="email"><div class="er" id="e-em"></div></div><div><input id="pace" type="text" placeholder="Usual 5K pace, like 6:15" aria-label="Usual pace"><div class="er" id="e-pace"></div></div><button class="go" type="submit">Save my spot</button></form><div id="ok" role="status" tabindex="-1"></div></div></section>
+<footer>BoltRun Sports Pvt Ltd, 14 Church Street, Bengaluru 560001 | run@boltrun.example</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function fmt(s){s=Math.round(s);var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r}
+function size(mm){var uk=(mm+ 8 -  0)/ 8.46 - 20.1 ;return Math.round(((mm+10)/8.467-23)*2)/2}
+var shoe="";
+function calc(){var m=+$("mi").value,s=+$("se").value,f=+$("fl").value;$("oi").textContent=m+" min";$("os").textContent=s+" s";$("of").textContent=f+" mm";
+ var t=m*60+s,p=t/5;$("pc").innerHTML=fmt(p)+"<small> /km</small>";var uk=Math.round(((f+10)/8.467-23)*2)/2;
+ $("pt").textContent="Race pace for 5K. Your estimated 10K time is "+fmt(t*2.09*1)+" ("+Math.floor(t*2.09/3600)+" h "+Math.floor(t*2.09%3600/60)+" min). UK shoe size "+uk+(shoe?". You picked "+shoe+".":".");
+ $("tb").innerHTML=[["Easy run",p*1.28],["Long run",p*1.2],["Tempo",p*1.07],["Intervals (400 m)",p*.94]].map(function(r){return "<tr><td>"+r[0]+"</td><td>"+fmt(r[1])+" /km</td></tr>"}).join("")}
+["mi","se","fl"].forEach(function(i){$(i).oninput=calc});calc();
+var pk=[].slice.call(document.querySelectorAll(".pick"));pk.forEach(function(b){b.onclick=function(){var on=b.classList.toggle("on");pk.forEach(function(x){if(x!==b){x.classList.remove("on");x.textContent="Mark as mine"}});b.textContent=on?"Picked":"Mark as mine";shoe=on?b.dataset.n:"";calc()}});
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+$("cf").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,m){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":m;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Enter your name.");c("em",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("em").value),"Enter a valid email.");c("pace",/^[3-9]:[0-5]\d$/.test($("pace").value.trim()),"Use the format 6:15.");
+if(bad){document.querySelector("#cf .bad").focus();return}
+var pc=$("pace").value.trim().split(":"),sec=+pc[0]*60+ +pc[1],g=sec<330?"Group A (under 5:30)":sec<400?"Group B (5:30 to 6:40)":"Group C (over 6:40)";
+var o=$("ok");o.textContent="You are in, "+$("nm").value.trim().split(" ")[0]+". See you Sunday at 6 am. You are in "+g+".";o.classList.add("show");o.focus();this.reset()});
+})();
+</script>
+</body>
+</html>

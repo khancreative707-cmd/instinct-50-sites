@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haldi | Turmeric from Erode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Mulish:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--t:#e0a100;--c:#fff6df;--d:#4a2e05;--o:#b9650c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--c);color:var(--d);font:400 17px/1.6 Mulish,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw}
+.lg{font:400 30px 'Yeseva One',serif;color:var(--o)}
+nav{display:flex;gap:26px;font-weight:700;font-size:14px}nav a{color:var(--d);text-decoration:none}nav a:hover{color:var(--o)}
+.mb{display:none;background:var(--t);border:0;padding:8px 16px;font:700 14px Mulish;border-radius:99px;cursor:pointer;color:var(--d)}
+.sp{display:grid;grid-template-columns:1fr 1fr;min-height:80vh}
+.sp .l{padding:50px 5vw;display:flex;flex-direction:column;justify-content:center}
+.sp .r{background:var(--t);display:flex;align-items:center;justify-content:center;padding:30px}
+.sp .r svg{width:min(80%,420px);height:auto}
+h1{font:400 clamp(44px,6vw,86px)/1 'Yeseva One',serif}
+h1 em{color:var(--o);font-style:normal}
+.sp p{max-width:440px;margin:16px 0 22px;font-size:18px}
+.btn{display:inline-block;background:var(--d);color:var(--c);padding:13px 28px;border-radius:99px;text-decoration:none;font-weight:700;align-self:flex-start}
+.btn:hover{background:var(--o)}
+.bb{padding:50px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start;background:#ffeab0}
+h2{font:400 clamp(30px,4vw,50px)/1.1 'Yeseva One',serif;margin-bottom:10px}
+.ing{display:grid;gap:10px;margin-top:16px}
+.ing label{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:var(--c);padding:12px 14px;border-radius:14px;cursor:pointer;align-items:center}
+.ing b{font-weight:700}
+.ing small{grid-column:1;color:#7a5a24}
+.ing .q{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:6px}
+.ing .q button{width:30px;height:30px;border-radius:50%;border:2px solid var(--d);background:transparent;font:700 17px Mulish;cursor:pointer;color:var(--d)}
+.ing .q button:hover{background:var(--t)}
+.ing .q span{min-width:44px;text-align:center;font-weight:700}
+.jar{background:var(--c);border-radius:24px;padding:24px;position:sticky;top:12px}
+.jar h3{font:400 24px 'Yeseva One',serif}
+.fill{height:26px;border-radius:99px;background:#f3e2b0;overflow:hidden;margin:12px 0;display:flex}
+.fill i{display:block;height:100%;transition:width .3s}
+.jar dl{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:16px}
+.jar .tot{border-top:2px dashed var(--o);margin-top:10px;padding-top:10px;font:400 26px 'Yeseva One';display:flex;justify-content:space-between}
+.jar .msg{font-size:14px;color:#7a5a24;margin-top:6px}
+form{display:grid;gap:12px;margin-top:14px}
+label.f{font-weight:700;font-size:13px;display:block;margin-bottom:2px}
+input,select{width:100%;min-width:0;padding:11px 14px;border:2px solid var(--d);border-radius:12px;background:#fff;font:400 16px Mulish}
+input:focus,select:focus{outline:4px solid var(--t)}
+.bad{border-color:#c0261a!important}
+.er{color:#a31b0f;font-size:13px;font-weight:700;min-height:16px}
+.go{background:var(--d);color:var(--c);border:0;padding:13px 28px;border-radius:99px;font:700 16px Mulish;cursor:pointer}
+.go:hover{background:var(--o)}
+#ok{display:none;background:var(--t);padding:12px 16px;border-radius:14px;font-weight:700;margin-top:12px}#ok.show{display:block}
+.fa{padding:50px 5vw}
+.fa .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
+.fa article{border-top:4px solid var(--t);padding-top:10px}
+footer{padding:22px 5vw;background:var(--d);color:#e8d6ab;font-size:14px}
+@media(max-width:820px){.mb{display:block}header{position:relative}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--c);flex-direction:column;padding:14px 5vw;z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.1)}nav.open{display:flex}
+ .sp,.bb{grid-template-columns:1fr}.sp .r{padding:40px 0}.jar{position:static}}
+</style>
+</head>
+<body>
+<header><span class="lg">Haldi</span><button class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv"><a href="#blend">Blend builder</a><a href="#farm">The farm</a></nav></header>
+<section class="sp"><div class="l"><h1>Turmeric, <em>straight from Erode.</em></h1><p>We grow, dry and grind Erode turmeric with 4.2% curcumin, twice the supermarket average. Stone-ground in small batches and packed the same week.</p><a class="btn" href="#blend">Build your blend</a></div>
+<div class="r"><svg viewBox="0 0 300 300" role="img" aria-label="Illustration of a turmeric jar with a root beside it"><rect x="70" y="80" width="130" height="170" rx="22" fill="#fff6df" stroke="#4a2e05" stroke-width="6"/><rect x="82" y="56" width="106" height="30" rx="8" fill="#4a2e05"/><rect x="92" y="130" width="86" height="70" rx="6" fill="#e0a100"/><path d="M215 250Q240 180 270 170Q280 200 250 250Z" fill="#b9650c" stroke="#4a2e05" stroke-width="5"/><path d="M225 215H262M232 235H258" stroke="#4a2e05" stroke-width="3"/></svg></div></section>
+<section class="bb" id="blend"><div><h2>Build a 100 g blend</h2><p>Start with turmeric. Add what your body likes. Each ingredient is a share of the jar.</p><div class="ing" id="ig"></div></div>
+<div class="jar"><h3>Your jar</h3><div class="fill" id="fl" aria-hidden="true"></div><dl id="dl"></dl><div class="tot"><span>Price</span><span id="pr">Rs 0</span></div><div class="msg" id="ms"></div>
+<form id="of" novalidate><div><label class="f" for="nm">Name</label><input id="nm" autocomplete="name"><div class="er" id="e-nm"></div></div><div><label class="f" for="pc">Pincode</label><input id="pc" inputmode="numeric" maxlength="6" autocomplete="postal-code"><div class="er" id="e-pc"></div></div><div class="er" id="e-bl"></div><button class="go" type="submit">Order this jar</button></form><div id="ok" role="status" tabindex="-1"></div></div></section>
+<section class="fa" id="farm"><h2>The farm</h2><div class="g"><article><b>Perundurai, Erode</b><p>Our fields sit on red loam by the Cauvery. Harvest is January to March.</p></article><article><b>Boiled and sun-dried</b><p>Fingers are boiled, then dried on cement floors for ten days. No colour is added.</p></article><article><b>Stone ground</b><p>Ground cool on granite so the oil stays in the powder.</p></article></div></section>
+<footer>Haldi Spices Pvt Ltd, 118 Perundurai Road, Erode, Tamil Nadu 638011 | FSSAI 12418001000123 | order@haldi.example</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var I=[["Erode turmeric","Base. Earthy and warm.",30,"#e0a100",40],["Black pepper","Helps the body take up curcumin.",12,"#3a2a1a",5],["Dry ginger","Sharp and warming.",20,"#c9a36a",10],["Cinnamon","Sweet and woody.",18,"#9b4a1e",10],["Cardamom","Floral and cool.",40,"#7ca36b",5]];
+var q=I.map(function(x){return x[4]});
+var ig=$("ig");
+I.forEach(function(x,i){var l=document.createElement("div");l.className="";var d=document.createElement("label");d.innerHTML="<b></b><small></small><span class='q'><button type='button' aria-label='Less'>-</button><span></span><button type='button' aria-label='More'>+</button></span>";d.querySelector("b").textContent=x[0];d.querySelector("small").textContent=x[1]+" Rs "+x[2]+" per 100 g.";var bt=d.querySelectorAll("button");bt[0].onclick=function(e){e.preventDefault();q[i]=Math.max(0,q[i]-5);u()};bt[1].onclick=function(e){e.preventDefault();var t=q.reduce(function(a,b){return a+b},0);if(t>=100)return;q[i]+=5;u()};d.setAttribute("data-i",i);ig.appendChild(d)});
+function u(){[].forEach.call(ig.children,function(d,i){d.querySelector(".q span").textContent=q[i]+" g"});var t=q.reduce(function(a,b){return a+b},0),p=0;
+ $("fl").innerHTML="";I.forEach(function(x,i){var s=document.createElement("i");s.style.width=q[i]+"%";s.style.background=x[3];$("fl").appendChild(s);p+=q[i]/100*x[2]});
+ $("dl").innerHTML=I.map(function(x,i){return q[i]?"<dt>"+x[0]+"</dt><dd>"+q[i]+" g</dd>":""}).join("")+"<dt>Total</dt><dd>"+t+" of 100 g</dd>";
+ $("pr").textContent="Rs "+Math.round(p);$("ms").textContent=t<100?"Add "+(100-t)+" g to fill the jar.":"Jar is full. Rs 40 shipping, free above Rs 499."}
+u();
+$("mb").onclick=function(){$("mb").setAttribute("aria-expanded",$("nv").classList.toggle("open"))};
+[].forEach.call($("nv").children,function(a){a.onclick=function(){$("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+$("of").addEventListener("submit",function(e){e.preventDefault();var bad=false;function c(id,ok,x){$(id).classList.toggle("bad",!ok);$("e-"+id).textContent=ok?"":x;if(!ok)bad=true}
+c("nm",$("nm").value.trim().length>1,"Enter your name.");c("pc",/^[1-9]\d{5}$/.test($("pc").value),"Enter a 6 digit pincode.");
+var t=q.reduce(function(a,b){return a+b},0);$("e-bl").textContent=t===100?"":"Fill the jar to exactly 100 g.";if(t!==100)bad=true;
+if(bad){var f=document.querySelector("#of .bad");if(f)f.focus();return}
+var o=$("ok");o.textContent="Thank you, "+$("nm").value.trim().split(" ")[0]+". Your blend ("+$("pr").textContent+") ships to "+$("pc").value+" within 3 days.";o.classList.add("show");o.focus();this.reset()});
+})();
+</script>
+</body>
+</html>
